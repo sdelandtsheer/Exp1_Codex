@@ -55,6 +55,7 @@ def run(root,state,cfg):
     from . import viz,supplement
     attempt('geometry_strata',lambda:supplement.geometry(root,cfg['seed']))
     attempt('nuclear_pairs',lambda:supplement.paired(root,cfg['seed']))
+    attempt('benchmark_summary',lambda:supplement.benchmark(root,cfg['seed']))
     if (base/'E0/tables/summary.tsv').exists():
         attempt('Fig1',lambda:viz.toy(root))
     if (base/'E1/tables/clone_geometry.parquet').exists() or (base/'E2/tables/spillover.tsv').exists():
@@ -74,7 +75,7 @@ def run(root,state,cfg):
                        for k,r in state['steps'].items()])
     steps.to_csv(base/'steps.tsv',sep='\t',index=False)
     g2 = gates[2].get('inputs',{})
-    e3 = pd.DataFrame(g2.get('platforms',[])).drop(columns='candidates',errors='ignore')
+    e3 = pd.DataFrame(g2.get('platforms',[])).drop(columns=['candidates','exact_strata','fpr_rows'],errors='ignore')
     primary = e3[e3.state=='released'] if len(e3) else e3
     scale = read('E3/tables/scale.json')
     checks = tsv('E3/tables/instrument_check.tsv')
@@ -92,6 +93,9 @@ def run(root,state,cfg):
                         ('Incomplete reference distributions','E4/tables/failures.tsv')]:
         frame = attempt(label.replace(' ',''),lambda:tsv(table),pd.DataFrame())
         if len(frame):
+            if 'reason' in frame:
+                # Full dependency diagnostics can be many thousands of characters.
+                frame['reason'] = frame.reason.map(lambda s:s if len(s)<=200 else s[:200]+'…')
             deviations.append(f'## {label}\n\nFull table in [{table}](../results/{table}).\n\n'+md(frame.head(30)))
     if errors:
         deviations.append('Report component errors logged under results/FINALISE/logs for '+', '.join(errors))
@@ -103,8 +107,10 @@ def run(root,state,cfg):
             return f"On {r.platform}, {r.gene_class} rejection was {r.rate:.1%} (95% interval {r.lo:.1%}–{r.hi:.1%})."
         r=tsv('E0/tables/summary.tsv').query('arch=="regional" and genes==5 and kind=="10x" and rho==.1 and size==100 and method=="naive"').iloc[0]
         return f"In simulated regional tissue, rejection was {r.rate:.1%} (95% interval {r.lo:.1%}–{r.hi:.1%})."
+    verification = read('verification.json')
     sections = ['# SPACECLONES run report',f"Outcome **{state['outcome']}**. The protocol selected direction **{state['direction']}**. "+attempt('headline',key_number),
-                '## Execution',md(steps),'Scale selection in [pilot results](../results/E3/tables/scale.json). '+str(scale),
+                '## Execution',md(steps),'Scale selection in [pilot results](../results/E3/tables/scale.json). '+str(scale) if scale else 'No pilot available.',
+                verification.get('test_summary','Test results have not been recorded.'),
                 (base/'environment.txt').read_text(encoding='utf8') if (base/'environment.txt').exists() else 'Hardware record unavailable.',
                 '## Dataset admission',md(adm),'## Decisions']
     for i,gate in gates.items():
@@ -137,6 +143,22 @@ def run(root,state,cfg):
         if i==0:
             sections.append(attempt('toytable',lambda:md(tsv('E0/tables/summary.tsv').query(
                 'genes==5 and kind=="10x" and size==100 and rho==.1 and effect==0'))))
+        if i==3:
+            for name,caption in [('discoveries','Adjusted discoveries and direction of marginal foreign calls'),
+                                 ('paired_sensitivity','Exploratory paired contrasts, separate from G2'),
+                                 ('by_geometry','Generators by gene class and platform'),
+                                 ('interaction_summary','Neighbour interactions per null label')]:
+                linked = 'E3/tables/'+name+'.tsv'
+                if (base/linked).exists():
+                    sections.append(f'[{caption}](../results/{linked}).')
+                    if name in ['discoveries','paired_sensitivity']:
+                        sections.append(md(tsv(linked)))
+        if i==4 and gates[3].get('inputs',{}).get('rows'):
+            rows = pd.DataFrame(gates[3]['inputs']['rows'])
+            sections += ['Coverage and calibration by platform. An absent estimate indicates that no eligible placements contributed.',
+                         md(rows[rows.scenario=='base'])]
+        if i==5 and (base/'E5/tables/calls.parquet').exists():
+            sections.append('[All reproduced statistics and local sensitivity results](../results/E5/tables/calls.parquet).')
         for j in {0:[1],2:[2],3:[3,4],4:[5],5:[6],7:[7]}.get(i,[]):
             sections.append(f'![Figure {j}]({figures[j]})' if figures[j] else
                             f'Figure {j} omitted. No corresponding figure available for this run.')

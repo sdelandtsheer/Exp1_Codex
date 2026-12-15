@@ -275,4 +275,6 @@ def run(root=ROOT,until='FINALISE',refresh=False):
         save(root,state)
         if rec['status']=='failed':
             fallback(root,state)
+        else:
+            (root/'results/run.json').write_text(json.dumps(state,indent=2),encoding='utf8')
     return state

@@ -71,3 +71,82 @@ def paired(root,seed):
                      mean_released=pairs.released.mean(),mean_nuclear=pairs.nuclear.mean(),
                      mean_difference=delta.mean(),lo=lo,hi=hi,lower=int((delta<0).sum())))
     pd.DataFrame(rows).to_csv(base/'nuclear_pairs.tsv',sep='\t',index=False)
+
+def benchmark(root, seed):
+    """Secondary estimands. These never feed the gates or model choice."""
+    import json
+    from .gates import pooled
+    base = root/'results/E3/tables'
+    if not (base/'clone_metrics.parquet').exists():
+        return
+    gate = json.loads((root/'results/gates/G2.json').read_text())
+    frame = pd.read_parquet(base/'clone_metrics.parquet')
+    frame = frame[frame.test.isin(['T1','T2']) & (frame['size']>=100)]
+    if frame.empty:
+        return
+    frame = frame[frame.test==frame.groupby(['dataset','section_id']).test.transform('max')]
+    keys = ['dataset','section_id','size','clone']
+    # Preserve tested platforms even when there were no eligible foreign markers.
+    raw = frame[frame.state=='released']
+    records = []
+    for (platform,gen,label),part in raw.groupby(['platform','generator','gene_class']):
+        records.append(dict(platform=platform,generator=gen,gene_class=label,clones=len(part),
+                            **pooled(part,seed)))
+    pd.DataFrame(records).to_csv(base/'by_geometry.tsv',sep='\t',index=False)
+    subset = frame[frame.generator==gate['generator']]
+    if subset.empty:
+        return
+    raw = subset[subset.state=='released']
+    calls = []
+    for platform,part in raw.groupby('platform'):
+        masks = part.drop_duplicates(keys)
+        fg = part[part.gene_class=='foreign']
+        denom = fg.reject.sum()
+        calls.append(dict(platform=platform,sections=len(masks[['dataset','section_id']].drop_duplicates()),
+                          masks=len(masks),median=masks.hits.median(),p90=masks.hits.quantile(.9),
+                          any_call=int((masks.hits>0).sum()),any_fraction=(masks.hits>0).mean(),
+                          lower=int(fg.lower.sum()),significant=int(denom),
+                          share_lower=fg.lower.sum()/denom if denom else np.nan))
+    pd.DataFrame(calls).to_csv(base/'discoveries.tsv',sep='\t',index=False)
+    rows = []
+    def paired_contrast(a,b,label):
+        def rate(tab):
+            x = tab.groupby(keys)[['reject','genes']].sum()
+            return x.reject/x.genes
+        both = pd.concat([rate(a).rename('first'),rate(b).rename('second')],axis=1).dropna()
+        if both.empty:
+            return
+        av = both.groupby(level=[0,1]).mean()
+        test = av if len(av)>=3 else both
+        delta = (test['first']-test.second).to_numpy()
+        rng = np.random.default_rng(seed)
+        dist = np.concatenate([rng.choice(delta,(100,len(delta))).mean(1) for _ in range(20)])
+        lo,hi = np.quantile(dist,[.025,.975])
+        rows.append(dict(contrast=label,sections=len(av),masks=len(both),unit='section' if len(av)>=3 else 'clone',
+                    first=test['first'].mean(),second=test.second.mean(),difference=delta.mean(),lo=lo,hi=hi))
+    for group,which in [('outer thirds',['high','low']),('upper third',['high']),('lower third',['low'])]:
+        paired_contrast(raw[raw.gene_class=='foreign'], raw[raw.gene_class.isin(which)],'foreign minus '+group)
+    for state in sorted(set(subset.state)-{'released'}):
+        for label in ['foreign','score','high','low']:
+            z = subset[subset.gene_class==label]
+            paired_contrast(z[z.state=='released'], z[z.state==state], 'released minus '+state+', '+label)
+    if rows:
+        pd.DataFrame(rows).to_csv(base/'paired_sensitivity.tsv',sep='\t',index=False)
+    lrpath = base/'interactions.parquet'
+    if lrpath.exists():
+        lr = pd.read_parquet(lrpath)
+        out = []
+        for (p,g,s,n,t,status),grp in lr.groupby(['platform','generator','state','size','target','status'],dropna=False):
+            valid = grp[grp.tested>0]
+            row = dict(platform=p,generator=g,state=s,size=n,target=t,status=status,
+                       sections=len(grp[['dataset','section_id']].drop_duplicates()),
+                       attempts=len(grp),evaluable=len(valid))
+            if len(valid):
+                section = valid.groupby(['dataset','section_id']).calls.mean()
+                unit = section if len(section)>=3 else valid.calls
+                rng = np.random.default_rng(seed)
+                v = np.concatenate([rng.choice(unit.to_numpy(),(100,len(unit))).mean(1) for _ in range(20)])
+                lo,hi = np.quantile(v,[.025,.975])
+                row.update(mean=unit.mean(),lo=lo,hi=hi,unit='section' if len(section)>=3 else 'clone')
+            out.append(row)
+        pd.DataFrame(out).to_csv(base/'interaction_summary.tsv',sep='\t',index=False)

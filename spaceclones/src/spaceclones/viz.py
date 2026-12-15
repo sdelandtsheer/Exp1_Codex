@@ -108,7 +108,8 @@ def benchmark(root):
     gate = __import__('json').loads((root/'results/gates/G2.json').read_text())
     gen = gate['generator']
     tab = pd.read_parquet(base/'clone_metrics.parquet')
-    tab = tab[(tab.generator==gen)&(tab['size']>=100)&(tab.state=='released')]
+    all_states = tab[(tab.generator==gen)&(tab['size']>=100)]
+    tab = all_states[all_states.state=='released']
     if not len(tab):
         return
     qq = pd.read_parquet(base/'qq.parquet')
@@ -134,55 +135,102 @@ def benchmark(root):
         for q,m in zip([.5,.9],['o','|']):
             b.plot(r[q],j,m,color=ORANGE,ms=7)
     b.set_yticks(range(len(summary)),[p+' · '+t for p,t in summary.index])
-    b.invert_yaxis()
+    b.set_ylim(len(summary)-.5,-.5)
+    b.tick_params(axis='y',labelsize=9)
+    a.tick_params(axis='y',labelsize=9)
     b.set_xlabel('BH discoveries per clone   ·   dot median, bar 90th percentile')
     c.plot([0,1],[0,1],ls='--',c=GRAY)
     keep = qq[qq.test.isin(['T1','T2'])].groupby(['platform','test','expected'])['observed'].mean().reset_index()
     keep.to_csv(base/'Fig3c.tsv',sep='\t',index=False)
     for (p,t),g in keep.groupby(['platform','test']):
         c.plot(g.expected,g.observed,color=ORANGE if t=='T2' else GRAY,label=p+' '+t,
-               marker='o^sDv'[plat.index(p)%5],markevery=14,ms=4)
+               marker='o^sDvP*X'[plat.index(p)%8],markevery=14,ms=4)
     c.set(xlabel='Uniform quantile',ylabel='Mean empirical quantile')
     c.legend(frameon=False,fontsize=7)
-    d.axhline(.05,ls='--',color=GRAY)
+    slot = d.get_subplotspec()
+    d.remove()
+    ax_size,ax_compact = [fig.add_subplot(x) for x in slot.subgridspec(1,2)]
     subset = tab[tab.test.isin(['T1','T2'])]
-    subset = subset[subset.test==subset.groupby(['dataset','section_id']).test.transform('max')]
+    subset = subset[subset.test==subset.groupby(['dataset','section_id']).test.transform('max')].copy()
     size = subset.groupby(['platform','size']).agg({'reject':'sum','genes':'sum','same':'mean'}).reset_index()
     size['rate']=size.reject/size.genes
     size.to_csv(base/'Fig3d.tsv',sep='\t',index=False)
-    for i,(p,g) in enumerate(size.groupby('platform')):
-        d.plot(g['size'],g.rate,marker='o^sDv'[i%5],color=ORANGE,ls=['-',':','--','-.'][i%4],label=p)
+    # Summarise along the observed distribution without rounding small fractions to zero.
+    subset['bin'] = pd.cut(subset['same'],[-.001,0,.01,.025,.05,.1,.2,.4,.6,.8,1.001])
+    geom = subset.groupby(['platform','bin'],observed=True).agg(
+        reject=('reject','sum'),genes=('genes','sum'),same=('same','mean'),
+        sections=('section_id','nunique')).reset_index()
+    geom['rate'] = geom.reject/geom.genes
+    geom.to_csv(base/'Fig3e.tsv',sep='\t',index=False)
+    for ax,points,col,label in [(ax_size,size,'size','Cells per clone'),
+                                 (ax_compact,geom,'same','Within-clone fraction')]:
+        ax.axhline(.05,ls='--',color=GRAY,lw=1)
+        for p,g in points.groupby('platform'):
+            i=plat.index(p)
+            ax.plot(g[col],g.rate,marker='o^sDvP*X'[i%8],color=ORANGE,ls=['-',':','--','-.'][i%4],label=p,ms=5)
+        ax.set_xlabel(label)
+        ax.yaxis.set_major_formatter(PercentFormatter(1))
+        ax.set_ylim(bottom=0)
     if not size.empty:
-        d.set_xscale('log')
-        d.set_xticks(sorted(size['size'].unique()),[str(i) for i in sorted(size['size'].unique())])
-        d.minorticks_off()
-    d.set_xlabel('Cells per clone')
-    d.yaxis.set_major_formatter(PercentFormatter(1))
-    d.legend(frameon=False,fontsize=8)
+        ax_size.set_xscale('log')
+        ax_size.set_xticks(sorted(size['size'].unique()),[str(i) for i in sorted(size['size'].unique())])
+        ax_size.minorticks_off()
+    ax_size.legend(frameon=False,fontsize=7)
     n = len(tab[['dataset','section_id']].drop_duplicates())
-    for axis,label in zip(axes.ravel(),['A   Rejections (%) at nominal 5%','B   False discoveries',
-                                       'C   Null quantiles','D   Rejection by clone size']):
-        axis.set_title(f'{label}  /  {n} sections',size=11)
+    for axis,label in zip([a,b,c,ax_size,ax_compact],['A   Rejections (%) at nominal 5%','B   False discoveries',
+                                       'C   Null quantiles','D   Size','E   Contact']):
+        axis.set_title(f'{label}  /  {n} sections',size=10)
     fig.suptitle(f'Released counts   ·   {gen}   ·   sizes ≥ 100',size=15,weight='bold')
     save(fig,root,3)
-    if subset.empty:
+    mechanism_panels(root,all_states)
+
+
+def mechanism_panels(root, frame):
+    """Use exactly the mask contrasts and weighting used at G2."""
+    frame = frame[frame.test.isin(['T1','T2'])].copy()
+    frame = frame[frame.test==frame.groupby(['dataset','section_id']).test.transform('max')]
+    keys = ['dataset','section_id','platform','size','clone']
+    raw = frame[frame.state=='released']
+    def frequency(tab):
+        s = tab.groupby(keys,observed=True)[['reject','genes']].sum()
+        return s.reject/s.genes
+    pairs = []
+    def add(a,b,label,left,right):
+        x = pd.concat([frequency(a).rename('left'),frequency(b).rename('right')],axis=1).dropna()
+        if x.empty:
+            return
+        y = x.groupby(level=[0,1,2]).mean()
+        y['masks'] = x.groupby(level=[0,1,2]).size()
+        pairs.append(y.reset_index().assign(contrast=label,first=left,second=right))
+    for state in sorted(set(frame.state)-{'released'}):
+        add(raw,frame[frame.state==state],'Measurement','Released',
+            'Nucleus only' if state=='nuclear' else state)
+    add(raw[raw.gene_class.isin(['high','middle','low'])],raw[raw.gene_class=='foreign'],
+        'Gene class','Intrinsic','Foreign')
+    if not pairs:
         return
-    rows = subset.groupby(['platform','dataset','section_id','gene_class'])[['reject','genes']].sum()
-    rates = (rows.reject/rows.genes).unstack()
-    if 'foreign' in rates and 'high' in rates:
-        pair = rates[['high','foreign']].dropna()
-        if len(pair):
-            pair.to_csv(base/'Fig4.tsv',sep='\t')
-            fig,ax = plt.subplots(figsize=(7,4.6),layout='constrained')
-            for (p,ds,s),r in pair.iterrows():
-                ax.plot([0,1],r.values,marker='o^sDv'[plat.index(p)%5],c=ORANGE,lw=1,alpha=.7)
-                ax.text(1.04,r.foreign,ds,va='center',fontsize=8)
-            ax.axhline(.05,ls='--',c=GRAY)
-            ax.set(xticks=[0,1],xticklabels=['Intrinsic, high Moran’s I','Foreign'],xlim=(-.2,1.3),
-                   ylabel='False-positive rate')
-            ax.yaxis.set_major_formatter(PercentFormatter(1))
-            ax.set_title(f'Paired gene classes   /   {len(pair)} sections')
-            save(fig,root,4)
+    all_pairs = pd.concat(pairs,ignore_index=True)
+    all_pairs.to_csv(root/'results/E3/tables/Fig4.tsv',sep='\t',index=False)
+    fig,axes = plt.subplots(1,len(pairs),figsize=(5*len(pairs)+.8,4.7),sharey=True,squeeze=False)
+    platforms = sorted(all_pairs.platform.unique())
+    marks = 'o^sDvP*X'
+    for i,(ax,part) in enumerate(zip(axes.ravel(),pairs)):
+        for r in part.itertuples():
+            j = platforms.index(r.platform)
+            ax.plot([0,1],[r.left,r.right],marker=marks[j%len(marks)],c=ORANGE,
+                    ms=5,mec='white',mew=.35,lw=1,alpha=.72)
+        ax.axhline(.05,ls='--',c=GRAY,lw=1)
+        ax.set(xticks=[0,1],xticklabels=[part['first'].iat[0],part.second.iat[0]],xlim=(-.28,1.28))
+        ax.yaxis.set_major_formatter(PercentFormatter(1))
+        ax.set_title(f'{chr(65+i)}   {part.contrast.iat[0]}   /   {len(part)} paired sections',fontsize=11)
+        ax.tick_params(axis='x',length=0,pad=9)
+    axes[0,0].set_ylabel('Mean rejection rate per null clone')
+    axes[0,0].set_ylim(bottom=0,top=max(.085,all_pairs[['left','right']].max().max()*1.08))
+    handles = [Line2D([],[],color=ORANGE,marker=marks[j%len(marks)],label=p)
+               for j,p in enumerate(platforms)]
+    fig.legend(handles=handles,loc='lower center',frameon=False,fontsize=9,ncol=min(len(handles),3))
+    fig.subplots_adjust(left=.1 if len(pairs)>1 else .17,right=.975,bottom=.22,top=.88,wspace=.12)
+    save(fig,root,4)
 
 
 def reanalysis(root):

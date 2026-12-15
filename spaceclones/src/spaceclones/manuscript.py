@@ -40,7 +40,8 @@ def run(root,state,figures,gates,limitations):
         if figures.get(i):
             add(f'![Figure {i}]({figures[i]})')
             add(f'**Figure {i}.** '+caption,src,rows,i)
-    design = json.loads((base/'design.json').read_text())
+    from .design import read_design
+    design = read_design(base/'design.json')
     direction = state.get('direction') or 'T'
     v = state['verdicts']
     flags = state['flags']
@@ -56,28 +57,36 @@ def run(root,state,figures,gates,limitations):
     inputs = gates[2].get('inputs',{})
     selection = gates[3].get('inputs',{})
     changes = gates[4].get('inputs',{}).get('changes',[])
-    tested = table('E3/tables/masks.parquet') if (base/'E3/tables/masks.parquet').exists() else pd.DataFrame()
+    mask_file = base/'E3/tables/masks.parquet'
+    tested = pd.read_parquet(mask_file,columns=['dataset','section_id','generator','platform','size']) if mask_file.exists() else pd.DataFrame()
     add('# '+TITLES[direction])
     add('*Independent methods benchmark · Research draft · Human review pending*')
     add('## Abstract')
     summary = ('Descendants often occupy a common region. A clone contrast can therefore measure a shared neighbourhood even when lineage has no effect on expression. ')
     sources = [oper,'design.json']
     if len(tested):
-        summary += (f"We tested {len(tested):,} synthetic labels across {tested.platform.nunique()} platforms and "
-                    f"{len(tested[['dataset','section_id']].drop_duplicates())} sections using cell-level mean or rank tests. ")
+        summary += (f"We placed {len(tested):,} synthetic labels on {len(tested[['dataset','section_id']].drop_duplicates())} sections "
+                    f"across {tested.platform.nunique()} platforms. ")
         sources.append('E3/tables/masks.parquet')
     if primary:
-        summary += 'At the nominal '+f"{design['alpha']:.0%} level, "+' and '.join(
-            f"{r['platform']} showed {rate(r)} rejection for {r['gene_class']} endpoints" for r in primary)+'. '
+        summary += (f"Mean or rank tests at nominal {design['alpha']:.0%} gave evaluable primary results on "
+                    f"{len(primary)} platforms. Rejection reached ")+', '.join(
+            f"{rate(r)} on {r['platform']} ({r['gene_class']})" for r in primary)+'. '
+        summary += f"Cross-platform inflation was {v['H2'].replace('_',' ')}. "
         sources.append('gates/G2.json')
     elif len(focal):
         summary += f"In simulated regional tissue, the naive test rejected {rate(sim('naive'))} of compact null labels. "
         summary += "The primary real-tissue comparison could not be evaluated. "
         sources.append(simsrc)
-    summary += f"The misassignment hypothesis was {v['H3'].replace('_',' ')}. "
+    summary += f"The evidence for misassignment as a driver was {v['H3'].replace('_',' ')} under the decision rule. "
     selected = flags.get('selected_null')
     if selected:
         summary += f"{selected} met the {flags['null_quality']} criterion. "
+        power = gates[4].get('inputs',{}).get('power',{})
+        if selected in power and 'N0' in power:
+            summary += (f"Detection of a {selection['power_condition']['effect']:.0%} spike was "
+                        f"{power[selected]:.1%} versus {power['N0']:.1%} with scrambling. ")
+            sources.append('gates/G4.json')
         if flags.get('too_conservative') is True:
             summary += 'It failed the power or retention safeguard. '
         sources.append('gates/G3.json')
@@ -110,7 +119,7 @@ def run(root,state,figures,gates,limitations):
     if geometry:
         add(' '.join(f"{r['dataset']} contributed {r['clones']:,} qualifying clone records in {r['sections']} sections. Its median fraction of same-clone neighbours was {r['median']:.3f} ({r['lo']:.3f}–{r['hi']:.3f})." for r in geometry)+
             f" The compactness hypothesis was {v['H1'].replace('_',' ')}."+
-            (' The interval overlaps a decision threshold.' if gates[1]['borderline'] else ''),'gates/G1.json','inputs, all primary rows',2)
+            (' This was borderline because the interval overlaps a decision threshold.' if gates[1]['borderline'] else ''),'gates/G1.json','inputs, all primary rows',2)
     strata = table('E1/tables/geometry_strata.tsv')
     if len(strata):
         pooled = strata.query('dataset=="D2" and graph=="released" and confidence=="all"')
@@ -150,23 +159,32 @@ def run(root,state,figures,gates,limitations):
         add('The primary cross-platform endpoint could not be estimated. Missing combinations cannot be interpreted as zero false discoveries.',oper,'H2')
     if len(tested):
         shown = tested[(tested.generator==gates[2]['generator'])&(tested['size']>=100)]
-        fig(3,f"Null tests for {len(shown):,} primary mask placements on {shown.section_id.nunique()} sections, pooling sizes from the primary analysis. Heatmaps give per-test rejection. Discovery counts adjust across individual genes. Quantile curves average section and size summaries. The size panel includes all measured classes.",'E3/tables/masks.parquet|E3/tables/fpr.parquet','primary generator and size window')
+        discoveries = table('E3/tables/discoveries.tsv')
+        if len(discoveries):
+            number = discoveries.any_call.sum()
+            denominator = discoveries.masks.sum()
+            add(f"With Benjamini–Hochberg adjustment across individual genes, {number:,} of {denominator:,} primary placements ({number/denominator:.1%}) had any discovery. Across platforms the median number per label ranged from {discoveries['median'].min():g} to {discoveries['median'].max():g}. This analysis includes panels that lacked identifiable foreign genes.",'E3/tables/discoveries.tsv','pooled counts of masks with at least one discovery, range of medians',3)
+            if discoveries.significant.sum()>0:
+                below,total = discoveries.lower.sum(),discoveries.significant.sum()
+                add(f"Of {total:,} nominally significant foreign gene comparisons, {below:,} ({below/total:.1%}) had lower mean expression inside the label. Summed scores and adjusted discoveries are excluded from this direction count.",'E3/tables/discoveries.tsv','lower and significant, sum over all platforms',3)
+        fig(3,f"Null tests for {len(shown):,} primary mask placements on {len(shown[['dataset','section_id']].drop_duplicates())} sections. Heatmaps give rejection percentages for each admitted test. Blank entries are unavailable. Discovery counts adjust across individual genes. Quantile curves average section and size summaries. The size and contact panels pool gene classes using the primary test within each section. Contact is the fraction of immediate neighbours with the same label, averaged over members.",'E3/tables/masks.parquet|E3/tables/fpr.parquet','primary generator and size window')
     contrasts = inputs.get('mechanism',[])
     if contrasts:
         add('### What can be attributed to misassignment?')
         for c in contrasts:
             add(f"The contrast {c['contrast']} was {100*c['difference']:.2f} percentage points (95% interval {100*c['lo']:.2f} to {100*c['hi']:.2f}) across {c['n_sections']} sections."+
-                (' Its interval crossed the directional decision boundary.' if c['borderline'] else ''),'gates/G2.json',c['contrast'],4)
+                (' The contrast was borderline because the interval included zero.' if c['borderline'] else ''),'gates/G2.json',c['contrast'],4)
         add('The mechanism hypothesis was '+v['H3'].replace('_',' ')+'. The foreign-gene contrast can also reflect baseline abundance and spatial structure.','gates/G2.json','H3',4)
         if figures[4]:
             z=table('E3/tables/Fig4.tsv')
-            fig(4,f"Paired rates from {len(z)} sections. The visual comparison uses the upper spatial-autocorrelation stratum. The formal mechanism contrast pools intrinsic strata.",'E3/tables/Fig4.tsv','paired sections')
+            pairs = ', '.join(f"{name.lower()} in {len(g)} sections" for name,g in z.groupby('contrast',sort=False))
+            fig(4,f"Matched contrasts for {pairs}. Each line joins section means for the same placements. The gene comparison pools all intrinsic strata. The measurement comparison pools individual genes and their derived scores. The dashed line marks nominal rejection.",'E3/tables/Fig4.tsv','section pairs by contrast')
     if selection:
         add('### Calibration, applicability and detection')
         evidence = selection['rows']
         add(' '.join(f"{method} was classified as {quality.replace('_',' ')}." for method,quality in selection['quality'].items())+
             ' Incomplete coverage indicates that a candidate could not be assessed across all required settings. It does not show excess rejection in the settings without results.'+
-            (' At least one interval included a calibration boundary.' if selection.get('borderline') else ''),'gates/G3.json','quality and coverage',5)
+            (' At least one estimate was borderline because its interval included a calibration boundary.' if selection.get('borderline') else ''),'gates/G3.json','quality and coverage',5)
         for method in ['N0','N1','N2','N3','N4']:
             rates = [r for r in evidence if r['null']==method and r['scenario']=='base' and 'rate' in r]
             if rates:
@@ -200,38 +218,223 @@ def run(root,state,figures,gates,limitations):
     if v['H1']=='refuted':
         add('The compact patches used in the simulation poorly represented the typical observed clade. This limits the external validity of the largest simulated rejection rates. A low same-label fraction can coexist with clustering on a larger scale. A lineage spread across a tumour region can encounter a distinct microenvironment even when most immediate neighbours belong to other lineages.','gates/G1.json','observed compactness',2)
     if len(check):
-        add('Discrete p-values limit the interpretation of a small number of adjusted discoveries. With the chosen Monte Carlo resolution, the two-sided mean test cannot attain a p-value below 0.01. The range test cannot cross its original strict Bonferroni threshold when more than 120 genes are tested. Marginal calibration and adjusted discovery counts answer different questions.','design.json|E3/tables/instrument_check.tsv','MC resolution and T3 shuffles')
+        res = design['resolution']
+        add(f"Discrete p-values complicate interpretation of adjusted discoveries. With the chosen Monte Carlo resolution, the two-sided mean test cannot attain a p-value below {res['t2_floor']:g}. The range test cannot cross its original strict Bonferroni threshold with {res['t3_first_unreachable']} or more genes. Marginal calibration and adjusted discovery counts answer different questions.",'design.json|E3/tables/instrument_check.tsv','resolution and T3 shuffles')
     add('The scattered-label control asks whether randomly selected cells are unusual. A compact lineage samples a different distribution of neighbourhoods. When counts vary over space, a test based on arbitrary cells can have a narrower reference distribution than a test based on equally clustered cells. Summing markers can amplify this difference by reducing the contribution of independent counting noise.')
     add('The distinction matters for interpretation of SpaceBar and PEtracer. A scrambled-label score and a phylogenetic autocorrelation describe different statistics. A rejection frequency for a single synthetic group cannot be directly substituted for either published error rate. The local comparison in SpaceBar illustrates how to check for a shared neighbourhood. Mitchel et al. address contamination at the molecule level, whereas smiDE models expression dependence. Neither operation creates independent observations of the same lineage at different locations.',bib,'Kinsler, Koblan, Mitchel, Vasconcelos')
     add('The practical question is which counterfactual locations are credible. A relabelled patch may land in a biologically inaccessible compartment. A tightly matched comparison can instead discard nearly every cell in the patch interior. Both procedures change the population being compared. We recommend reporting match coverage, an empirical null and sensitivity to the size of the clone together.')
     add(limitations)
 
     add('## Methods')
-    add(f"An autonomous AI agent planned implementation details and executed the study under the supplied SPACECLONES protocol, version {design['protocol']}. The protocol established the decision rules before real-data results. The master seed was {design['seed']}. Deterministic substreams use the section, experiment and condition identifiers. The simulation uses seed {design['toy_seed']}.", 'design.json','protocol, seed, toy_seed')
+    cfg = design['config']
+    toy = design['lattice']
+    a, admission, e2, e4 = (cfg[k] for k in ('analysis','admission','e2','e4'))
+    measurement, screen, rules = (design[k] for k in ('measurement','screen','rules'))
+
+    def numbers(values):
+        return ', '.join(f'{v:,}' for v in values)
+
+    def percentages(values):
+        return ', '.join(f'{v:.0%}' for v in values)
+
+    def band(bounds):
+        return f'{bounds[0]:.0%}–{bounds[1]:.0%}'
+
+    add(f"An autonomous AI agent planned implementation details and executed the study under SPACECLONES "
+        f"protocol version {design['protocol']}. The protocol fixed the decision rules before real-data results. "
+        f"The master seed was {design['seed']}. Deterministic substreams use the section, experiment and condition "
+        f"identifiers. The lattice simulation used seed {design['toy_seed']}.",
+        'design.json','protocol, seed, toy_seed')
     add('### Lattice benchmark')
-    add(f"We simulated {design['n']} tissues per architecture on a periodic {design['width']} × {design['width']} grid. Islands occupy the upper 30% of a Gaussian-smoothed noise field (scale 2.5 cells). For regional tissue, we smoothed at scale 8 cells, standardized the field, and set stromal probabilities to 0.20 plus 0.10 times the field, clipped to 0.02–0.38. Independent Poisson means were 20 counts per stromal gene and either 2 or zero per epithelial gene. Each molecule moved with the specified probability to a uniformly chosen cardinal neighbour. The growth graph used epithelial edges with independent unit exponential passage times. Each tissue shared one edge realization among all founders.",'design.json|E0/tables/reference_local.json','simulation design and labels',1)
-    add(f"The first {', '.join(map(str,design['sizes']))} cells reached from each founder defined nested clones. We compared the clone mean to other epithelial cells using the supplied normal approximation to sampling without replacement. Independent random priorities gave the scattered controls. A second test ranked the first clone among all {design['m']} placements, doubling the smaller inclusive tail and capping at unity. Adding signal before transfer provided the toy power analysis. Tissue bootstrap intervals resample complete simulated tissues, retaining all overlapping placements and pairing the methods.",'design.json','sizes, m',1)
+    add(f"We simulated {design['n']} tissues per architecture on a periodic {toy['height']} × {design['width']} "
+        f"grid. Islands occupied the upper {toy['stroma_fraction']:.0%} of a Gaussian-smoothed white noise field "
+        f"(standard deviation {toy['island_sigma']} cells). For regional tissue we smoothed at "
+        f"{toy['regional_sigma']} cells, standardized the field and set the stromal probability to "
+        f"{toy['regional_intercept']:.2f} plus {toy['regional_slope']:.2f} times the field, clipped to "
+        f"{toy['regional_clip'][0]:.2f}–{toy['regional_clip'][1]:.2f}. Poisson means per gene were "
+        f"{toy['stroma_mean']} in stroma and either {toy['epithelial_means'][0]} or {toy['epithelial_means'][1]} "
+        f"in epithelium. We summed independent genes (set sizes {numbers(toy['gene_counts'])}). At each fixed "
+        f"transfer probability ({percentages(toy['transfers'])}), molecules moved independently to uniformly "
+        f"chosen destinations among the {toy['neighbours']} cardinal neighbours.",
+        'design.json','n, width, lattice',1)
+    add(f"We retained tissues whose largest epithelial component had at least {toy['min_component']} cells. "
+        f"Founders were sampled uniformly from this component with replacement. All founders in a tissue shared "
+        f"independent exponential edge times with mean {toy['passage_mean']}. First arrivals defined nested clones "
+        f"of sizes {numbers(design['sizes'])}. A normal approximation to sampling without replacement compared "
+        f"the clone mean with the remaining epithelium. Random priorities generated size-matched scattered "
+        f"labels. For growth-matched tests we ranked the first clone among all {design['m']} placements, "
+        f"doubling the smaller inclusive tail and capping the result at unity. For power we added independent "
+        f"Poisson counts to the first clone of {design['size']} cells. The increments averaged "
+        f"{percentages(design['effects'])} of the baseline epithelial expectation for the {design['signal']}-gene "
+        f"enriched score, before transfer at {design['rho']:.0%}. We bootstrapped complete tissues, keeping "
+        f"placements together and methods paired.",
+        'design.json','lattice, sizes, size, signal, m, effects, rho',1)
     if len(adm):
         add('### Data admission and measurement')
-        add('We required open processed counts, spatial positions convertible to micrometres, section identifiers and at least 1,000 eligible cells in a section. We retained depositor annotations where possible, then used the most correlated log-normalized dissociated type centroid on shared genes with a minimum correlation of 0.2. The eligible population was malignant, epithelial or the most frequent type in that order. Untyped sections contributed only where cell-type information was unnecessary. We used raw counts, excluding individual genes detected in fewer than 20 eligible cells or with zero variance. Foreign scores sum the full reference-defined sets.','design.json|admission.tsv','admission and benchmark rules')
-    if geometry or len(spill):
-        add('We connected Delaunay neighbours after pruning edges longer than three times the median nearest-neighbour distance. The sensitivity graph symmetrized six-neighbour edges. For each label, we averaged the within-label fraction of neighbours over members with positive degree. We recorded heterotypic contact, connected components, radius of gyration relative to an equal-density disc and a standardized join count. For PEtracer we considered seeded tumours and tree cuts nearest the planned median sizes, removing duplicate memberships within a section from primary counts.','design.json','analysis and geometry')
-        add('A gene was foreign if mean expression in the eligible type was below 1% of the maximum across other types and fewer than 2% of eligible reference cells expressed it. We varied the mean cutoff to 0.5% and 5%. When no suitable dissociated reference was available, the reference used cells surrounded by their own type out to two graph steps. We regressed each cell’s foreign count on summed adjacent foreign counts with an intercept. This slope has no direct interpretation as a molecular transfer probability.','design.json','analysis and e2')
+        add(f"We required open processed counts, spatial positions convertible to micrometres, section identifiers "
+            f"and at least {measurement['min_eligible']:,} eligible cells or spots in a section. We retained depositor "
+            f"annotations where possible. For label transfer we scaled each shared-gene library to "
+            f"{admission['transfer_log1p_shared_library']:,}, applied the log of one plus the count and selected the "
+            f"reference type centroid with the highest Pearson correlation. Correlations below "
+            f"{admission['transfer_min_correlation']} left cells unassigned. We chose malignant cells, epithelial "
+            f"cells or the most frequent type in that order. Untyped sections contributed only where type was "
+            f"unnecessary. The null-label benchmark used raw counts, excluding individual genes with no variance "
+            f"or detected in fewer than {a['min_nonzero_eligible']} eligible cells on the released matrix.",
+            'design.json|admission.tsv','measurement.min_eligible, config.admission, config.analysis, admitted rows')
+    if geometry or len(spill) or len(check):
+        add(f"We discarded Delaunay edges longer than {a['max_edge_median_nn']} times the median nearest-neighbour "
+            f"distance.",'design.json','config.analysis.max_edge_median_nn')
+    if geometry:
+        add(f"The sensitivity graph symmetrized links to the {a['knn']} nearest neighbours. For labels "
+            f"of at least {measurement['min_clone']} members, we averaged the within-label neighbour fraction over "
+            f"members with positive degree, retaining all neighbours in the denominator. We recorded heterotypic "
+            f"contact, connected components, radius of gyration relative to an equal-density disc and a join count "
+            f"standardized against fixed-size random labelling of eligible cells. We estimated local density as "
+            f"{a['geometry']['density_numerator']} divided by the disc area enclosing the nearest "
+            f"{a['geometry']['reference_radius_neighbor']} neighbours.",
+            'design.json','config.analysis, config.analysis.geometry, measurement.min_clone')
+        if any(s['dataset']=='D2' for s in geometry):
+            add(f"For PEtracer we considered seeded tumours and tree depths with median clade sizes nearest "
+                f"{numbers(measurement['clade_targets'])} cells. Duplicate memberships within a section counted "
+                f"once in the primary summaries.",'design.json|gates/G1.json','measurement.clade_targets, D2')
+    if len(spill):
+        lower, upper = e2['mean_ratio_sensitivity']
+        if 'D2' in set(valid.dataset):
+            add(f"PEtracer required at least {measurement['d2_reference_types']} non-malignant types with "
+                f"at least {measurement['d2_reference_min']} cells each for an external reference to qualify.",
+                'design.json|admission.tsv','measurement.d2_reference_types, measurement.d2_reference_min, D2')
+        add(f"A gene was foreign if its mean in the eligible reference type was below {a['foreign_ratio']:.0%} "
+            f"of the maximum across other types and fewer than {a['foreign_detection']:.0%} of eligible reference "
+            f"cells expressed it. We varied the mean cutoff to {lower:.1%} and {upper:.0%}. We assigned each marker "
+            f"to the type with highest mean expression and summed its full marker set to form a score. When no "
+            f"suitable dissociated reference was available, the reference used cells surrounded by their own type "
+            f"out to {e2['interior_steps']} graph steps. We grouped cells into {e2['bins']} bins of heterotypic "
+            f"contact and resampled sections for pooled curves. We regressed each cell’s foreign count on summed "
+            f"adjacent foreign counts with an intercept. This slope does not identify a transfer probability.",
+            'design.json','config.analysis.foreign_ratio, config.analysis.foreign_detection, config.e2')
+        if (spill.segmentation=='nuclear').any():
+            add(f"For the Xenium nuclear arm we retained transcripts assigned to a matrix cell, overlapping "
+                f"the nucleus and passing a minimum quality value of {admission['xenium_transcript_min_qv']}. "
+                f"Cell identities and the reference marker sets remained fixed.",
+                'design.json|E2/tables/spillover.tsv','config.admission.xenium_transcript_min_qv, nuclear rows')
     if len(check):
-        scale = json.loads((base/'E3/tables/scale.json').read_text()) if (base/'E3/tables/scale.json').exists() else {}
         add('### Null labels and calibration')
-        if scale:
-            add(f"Timing the first usable section selected {scale['level']}. Dispersed null labels were sampled uniformly without replacement. We grew compact labels on connected components large enough to hold them, dispersing a fraction by local swaps where scheduled. For transplants we sampled a nearest available template at least as large as the target and randomly subsampled excess members. We rotated the centred coordinates, translated to a uniform eligible anchor and assigned the nearest unused eligible cell. We rejected placements with more than 10% of distances exceeding twice the median eligible nearest-neighbour distance. This conditioning favours regions in which a template fits.",'E3/tables/scale.json|design.json','scale and placement')
-        add('We screened each method on 200 scattered labels of size 100 within a section, retaining rejection frequencies of 3–7% among individual genes at the 5% level. The screen assessed marginal p-values before multiple-testing adjustment. We used a tie-corrected rank sum (T1), a permutation of the difference in means (T2), the range of group means relative to its scrambled expectation (T3), a within-label Moran statistic (T4), a predictive t contrast against disjoint background pseudobulks (T5) and a quadratic coordinate regression with adjacent other-type expression (T6). The single-label T3 comparison used the complement as its second group with 12,000 scrambles. The original score required a ratio of at least 2 and a Bonferroni-adjusted tail below 0.01. T4 used a clique without loops. The background pools in T5 are synthetic and provide no independent biological replication.','design.json|E3/tables/instrument_check.tsv','instrument and test definitions')
-        add('We stratified non-foreign genes by thirds of Moran’s I on the induced eligible graph. We applied Benjamini–Hochberg correction across individual genes per label. Scheduled interaction tests used the LIANA CellPhoneDB implementation on clone cells and immediate non-eligible neighbours, with separate human and mouse resources. The interaction endpoint did not enter the primary decision.','design.json','benchmark and eligibility')
-        add(f"With {design['draws']} reference draws, two-sided mean tests double the smaller of the inclusive upper and lower tail proportions after including the observed statistic. We used the same reference bank for labels of a given size within a section. We sampled {design['boot']:,} bootstrap replicates, resampling sections when at least three contributed and label placements otherwise. Intervals are percentile intervals. They are conditional on the observed reference banks and the winning class. No multiplicity correction was applied to the descriptive intervals.",'design.json','draws, boot')
+        schedule = screen.get('schedule')
+        if schedule:
+            add(f"Timing the first usable section selected {schedule['level']}, targeting up to "
+                f"{schedule['max_sections']} sections per {schedule['grouping']} and {schedule['masks']} labels "
+                f"per section, generator and size ({numbers(schedule['sizes'])} cells). We sampled scattered "
+                f"labels uniformly without replacement. For first-passage growth, we sampled founders uniformly "
+                f"among eligible cells in components large enough to hold the clone. Each clone used fresh "
+                f"exponential edge times. Where scheduled, we attempted local replacement of each member with "
+                f"probability {screen['dispersed'][0]:.0%} or {screen['dispersed'][1]:.0%}, sampling unused eligible cells within "
+                f"{a['dispersion_radius_median_nn']} times the median eligible nearest-neighbour distance.",
+                'E3/tables/scale.json|design.json','level, screen.schedule, screen.dispersed, config.analysis')
+            if not flags.get('synthetic_shapes_only'):
+                add(f"For each transplant we sampled uniformly among the smallest available templates at least "
+                    f"as large as the target and subsampled excess members at random. After a uniform rotation "
+                    f"and translation to a random eligible anchor, we assigned points to nearest unused eligible "
+                    f"cells. We rejected placements when more than {screen['max_far_fraction']:.0%} of distances "
+                    f"exceeded {screen['far_distance_multiplier']} times the median eligible nearest-neighbour "
+                    f"distance. We allowed up to {a['transplant_attempts']} attempts for each of up to "
+                    f"{cfg['benchmark']['transplant_retry_templates']} template draws per label. This conditions "
+                    f"the comparison on tissue regions where the template fits.",
+                    'design.json','config.benchmark, config.analysis.transplant_attempts, screen')
+        add(f"We screened each method on {screen['clones']} scattered labels of size {screen['size']} per "
+            f"section. We retained methods with marginal rejection frequencies of {band(screen['rejection_band'])} "
+            f"among individual genes in released counts at the {design['alpha']:.0%} level. T1 was a tie-corrected "
+            f"rank sum. T2 compared the difference in means with {a['t2_draws']} unrestricted draws. T3 divided "
+            f"the range of the clone and complement means by its average over {a['t3_shuffles']:,} scrambles. "
+            f"The original call required a ratio of at least {screen['t3_ratio']} and a Bonferroni-adjusted "
+            f"upper-tail probability strictly below {screen['t3_alpha']}. T4 tested positive Moran autocorrelation "
+            f"on a within-clone clique without self-links. T5 used a predictive t contrast against up to "
+            f"{screen['t5_max_pools']} disjoint, equally sized background pools. These synthetic pools supply "
+            f"no independent biological replication. T6 fitted a quadratic coordinate trend and adjusted for "
+            f"adjacent other-type expression of the same gene.",
+            'design.json|E3/tables/instrument_check.tsv','screen, config.analysis, alpha, all instrument rows')
+        add(f"Non-foreign genes were split into {screen['intrinsic_strata']} strata by Moran’s I on the induced "
+            f"eligible graph. We estimated rejection at {design['alpha']:.0%} and {screen['strict_alpha']:.0%} "
+            f"and applied Benjamini–Hochberg correction across individual genes per label. For scheduled "
+            f"interaction testing (T7), LIANA’s CellPhoneDB implementation compared clone cells to adjacent "
+            f"non-eligible types with at least {screen['t7_min_neighbours']} neighbours. We log-transformed "
+            f"counts after scaling libraries to {screen['t7_library']:,} and used species-specific resources. "
+            f"This endpoint did not enter the primary decision.",
+            'design.json','screen, alpha, config.benchmark')
+        add(f"Two-sided mean tests double the smaller of the inclusive tail proportions after including the "
+            f"observed statistic. Labels of the same size within a section shared a reference bank. For pooled "
+            f"error rates we drew {design['boot']:,} bootstrap replicates, resampling sections when at least "
+            f"{screen['section_bootstrap_min']} contributed and labels otherwise. The {a['confidence']:.0%} "
+            f"percentile intervals condition on the reference banks and the winning class. We did not adjust "
+            f"descriptive intervals for multiplicity.",
+            'design.json','config.analysis.confidence, boot, screen.section_bootstrap_min')
     if selection:
-        add('We compared unrestricted randomization (N0), model-based regrowth (N1), rigid relocation (N2), translation with reflection at bounding-box edges (N3) and disjoint local pairs with random sign flips (N4). For N3 we shifted each available synthetic mask separately. Matching used standardized contact and neighbouring foreign expression. Sensitivity conditions included local dispersal, placement of real templates, boundary swaps and altered type eligibility where possible. Variogram matching (N5) was a stretch analysis and was not run. We added Poisson increments scaled to the mean of each cell and its graph neighbours for a seeded subset of intrinsic genes. A relocated mask retained any overlapping injected counts.','design.json|E4/tables/selection.json','nulls and power')
-    if len(fidelity):
-        first = fidelity.iloc[0]
-        add(f"In the expanded PEtracer specimen we connected cells sharing an ancestor within ten days in the collapsed tree. Spatial edges joined malignant cells within 100 μm in a section. We omitted isolates and evaluated raw-count Moran statistics with {first.draws:,} permutations, controlling the false discovery rate across genes. The study-specific local analysis matched cells from different families within that radius on proximity, heterotypic contact and neighbouring foreign expression. Swaps were restricted to disjoint pairs. We repeated the lineage analysis at higher observed-site coverage.",'E5/tables/fidelity.tsv|design.json','D2 local permutations')
-    add('### Decision rules')
-    add('Compactness required a median within-clone fraction of at least 0.5 for labels with at least 25 members in two datasets. The primary error endpoint pooled sizes of 100 or more on released tissue, preferring T2 to T1. It used the larger rejection rate across foreign genes and scores, switching to the highest intrinsic third only when foreign references were unavailable throughout. Support required at least 15% rejection on two platforms. Refutation required at most 7.5% throughout at least two platforms. Mechanism required two predicted contrasts whose intervals excluded zero. Calibration required 3–7% across platforms and perturbations, with 2–10% classified as approximate. Power at size 100 and a 20% increment ranked qualifying methods. Re-analysis required successful fidelity and at least five reproduced calls. Loss of 25% in a qualifying study supported change. Missing endpoints were left unevaluated.','design.json','protocol thresholds')
+        add('### Alternative reference distributions')
+        add(f"We considered unrestricted randomization (N0), regrowth (N1), rigid relocation (N2), translation "
+            f"with reflection at bounding-box edges (N3) and disjoint local pairs with random sign flips (N4). "
+            f"N3 shifted each mask separately. N4 greedily matched all members to unused controls within "
+            f"{a['local_control_radius_median_nn']} median nearest-neighbour distances, minimizing squared "
+            f"differences in standardized heterotypic contact and neighbouring foreign expression. Incomplete "
+            f"matches were ineligible. Tests used {design['draws']} draws. Variogram matching (N5) was optional "
+            f"and was not run.",
+            'design.json|E4/tables/selection.json','draws, config.analysis, quality')
+        if not selection.get('reduced'):
+            add(f"The full design assessed robustness to {screen['dispersed'][0]:.0%} local dispersal, "
+                f"transplantation, disjoint boundary swaps of {e4['corrupt_fraction']:.0%} of members and "
+                f"altered eligibility. Where feasible we dropped the rarest eligible type if alternatives "
+                f"remained and added the most frequent non-eligible type.",
+                'design.json|E4/tables/selection.json','screen.dispersed, config.e4, reduced')
+        add(f"For power we sampled up to {a['spike_genes']} intrinsic genes per section. Independent Poisson "
+            f"increments had means of {percentages(a['power_effects'])} of the average count over each cell "
+            f"and its eligible graph neighbours. We retained increments in any overlapping reference mask. "
+            f"The increments themselves were never misassigned, which may overstate power.",
+            'design.json','config.analysis.spike_genes, config.analysis.power_effects, config.e4')
+    if 'lineage_draws' in measurement:
+        add('### PEtracer re-analysis')
+        add(f"In the expanded tumour we linked cells sharing an ancestor within {measurement['lineage_days']} "
+            f"days in the collapsed tree. Spatial edges joined malignant cells within "
+            f"{measurement['spatial_radius_um']} μm in a section. Following the source analysis we omitted "
+            f"section {measurement['excluded_section']}. We removed isolates separately for each graph. We "
+            f"evaluated raw-count Moran statistics with {measurement['lineage_draws']:,} permutations, including the observation "
+            f"in each upper tail and requiring a Benjamini–Hochberg adjusted probability below "
+            f"{measurement['lineage_threshold']:.0%} across genes. The fidelity target was "
+            f"{measurement['fidelity_target']}.",
+            'E5/tables/fidelity.tsv|design.json','D2 draws, threshold, target, measurement')
+        add(f"The study-specific N4 comparison matched cells of different families without replacement within "
+            f"the same section and spatial radius. Greedy matching minimized the sum of squared differences "
+            f"in heterotypic contact and neighbouring foreign expression, each standardized, plus squared "
+            f"distance in units of the search radius. Each permutation independently exchanged expression "
+            f"within pairs with probability {measurement['local_swap_probability']:.0%}, leaving unmatched "
+            f"cells fixed. We repeated the lineage analysis for cells with at least median observed-site coverage.",
+            'design.json|E5/tables/fidelity.tsv','measurement.local_swap_probability, study_null')
+    add('### Prespecified decision rules')
+    add(f"Compactness required a median within-clone neighbour fraction of at least {rules['compact']} for "
+        f"labels with at least {rules['min_members']} members in {rules['datasets']} or more datasets. Medians "
+        f"below {rules['diffuse']} in every evaluated imaging dataset refuted compactness. The primary error "
+        f"endpoint pooled test counts for sizes of {rules['min_size']} or more on released tissue, preferring "
+        f"T2 to T1 within each section. The design specified transplants when templates existed and regrowth otherwise. "
+        f"The decision used the larger rate across foreign genes and scores, switching to the highest intrinsic stratum "
+        f"only when foreign genes were unavailable throughout. Support required at least {rules['inflation']:.0%} "
+        f"rejection on {rules['platforms']} or more platforms. Refutation required at most "
+        f"{rules['acceptable']:.1%} on every evaluated platform with at least {rules['platforms']} evaluated.",
+        'design.json','rules, config.benchmark.e3_primary')
+    add(f"Mechanistic support required at least {rules['mechanism_support']} positive contrasts with intervals "
+        f"excluding {rules['mechanism_zero']}. Planned contrasts compared foreign genes with all intrinsic "
+        f"genes, released counts with each correction across all genes and scores, and Slide-seq with Slide-tags "
+        f"only for matched tumours. For paired masks, rejection-rate differences were averaged within section "
+        f"and sections weighted equally when at least {screen['section_bootstrap_min']} contributed. Otherwise "
+        f"masks received equal weight. Corrections sufficed only if each platform reaching {rules['inflation']:.0%} had a "
+        f"corrected endpoint at or below {rules['acceptable']:.1%}.",
+        'design.json','rules, config.benchmark.h3_contrasts, screen.section_bootstrap_min')
+    add(f"Calibration required rejection within {band(rules['calibration'])} across platforms and scheduled "
+        f"perturbations. Approximate calibration allowed {band(rules['approximate'])}. Candidates needed complete "
+        f"coverage. The best qualifying tier was ranked by power at size {rules['power_size']} "
+        f"and a {rules['power_effect']:.0%} increment. Ties within {100*e4['ties_power_absolute']:g} percentage "
+        f"points favoured earlier methods in the order {', '.join(e4['ties'])}. We flagged power below "
+        f"{rules['retention']:.0%} of N0 or retention below {rules['retention']:.0%} across available real "
+        f"controls. Re-analysis required successful fidelity and at least {rules['min_calls']} reproduced "
+        f"calls. Loss of at least {rules['loss']:.0%} in a qualifying study supported change. Loss below "
+        f"{rules['stable']:.0%} throughout refuted it. Missing endpoints were left unevaluated.",
+        'design.json','rules, config.e4')
     add('## Data and code availability')
     if len(adm):
         for r in adm.itertuples():

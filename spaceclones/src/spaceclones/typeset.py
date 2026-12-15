@@ -7,7 +7,7 @@ from matplotlib.font_manager import FontProperties
 import matplotlib.image as mpimg
 
 
-def build(root):
+def build(root,proofs=None):
     reports = root/'reports'
     blocks = (reports/'MANUSCRIPT.md').read_text(encoding='utf8').strip().split('\n\n')
     ink,blue,muted = '#162d42','#00657c','#506778'
@@ -21,26 +21,31 @@ def build(root):
             f = Figure(figsize=(width/72,height/72),dpi=72)
             FigureCanvasAgg(f)
             f.text(left/width,1-39/height,'S P A C E C L O N E S',color=blue,weight='bold',size=9)
-            f.text(1-right/width,1-39/height,'RESEARCH DRAFT     /     METHODS',color=muted,size=8,ha='right')
+            f.text(1-right/width,1-39/height,'INDEPENDENT BENCHMARK     /     RESEARCH DRAFT',color=muted,size=8,ha='right')
             f.add_artist(plt_line(left/width,1-right/width,1-49/height,f))
-            f.text(left/width,31/height,'Independent benchmark     /     AI-assisted analysis · Pending human review',size=8,color=muted)
+            f.text(left/width,31/height,'Analysis executed by an autonomous AI agent  ·  Pending human review',size=8,color=muted)
             f.text(1-right/width,31/height,str(page),size=9,color=blue,ha='right')
             return f,top
         def plt_line(x1,x2,y,f):
             from matplotlib.lines import Line2D
             return Line2D([x1,x2],[y,y],color='#9ab9c1',lw=.8,transform=f.transFigure)
+        def finish():
+            if proofs is not None:
+                proofs.mkdir(exist_ok=True,parents=True)
+                fig.savefig(proofs/f'page-{page:02d}.png',dpi=90)
+            pdf.savefig(fig,dpi=240)
         def advance():
-            pdf.savefig(fig)
+            finish()
             fig.clear()
             return start()
         fig,y = start()
-        for block in blocks:
+        for i,block in enumerate(blocks):
             if block.startswith('!['):
                 image = mpimg.imread(reports/block.split('](')[1][:-1])
                 w = width-left-right
-                h = min(405,w*image.shape[0]/image.shape[1])
+                h = min(565,w*image.shape[0]/image.shape[1])
                 w = h*image.shape[1]/image.shape[0]
-                if y+h+112>height-bottom:
+                if y+h+128>height-bottom:
                     fig,y = advance()
                 ax=fig.add_axes([(width-w)/2/width,1-(y+h)/height,w/width,h/height])
                 ax.imshow(image,interpolation='lanczos')
@@ -48,7 +53,7 @@ def build(root):
                 y += h+10
                 continue
             heading = block.startswith('#')
-            cap = block.startswith('**Figure')
+            cap = block.startswith(('**Figure','**Extended geometry'))
             size = 21 if block.startswith('# ') else 16 if block.startswith('## ') else 12 if heading else 9 if cap else 10.5
             text = re.sub(r'\[([^]]+)\]\([^)]+\)',r'\1',block.lstrip('# ')).replace('*','')
             font = FontProperties(family='DejaVu Sans' if heading or cap else 'DejaVu Serif',
@@ -66,7 +71,11 @@ def build(root):
             leading = size*1.39
             if heading:
                 y+=6
-            if y+len(lines)*leading+(60 if heading else 0)>height-bottom:
+            reserve = 60 if heading else 0
+            if heading and i+1<len(blocks):
+                following = blocks[i+1]
+                reserve = min(215,max(reserve,15*(len(following)//80+1)))
+            if y+len(lines)*leading+reserve>height-bottom:
                 fig,y = advance()
             for line in lines:
                 if y+leading>height-bottom:
@@ -75,4 +84,4 @@ def build(root):
                          color=blue if heading and size<20 else muted if cap else ink,parse_math=False)
                 y+=leading
             y+=10
-        pdf.savefig(fig)
+        finish()
