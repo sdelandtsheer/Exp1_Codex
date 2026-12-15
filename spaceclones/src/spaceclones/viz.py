@@ -1,0 +1,183 @@
+"""Print and screen panels generated from archived tables."""
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap,LinearSegmentedColormap
+from matplotlib.ticker import PercentFormatter, ScalarFormatter
+from matplotlib.lines import Line2D
+import numpy as np
+import pandas as pd
+
+INK,ORANGE,BLUE,GRAY = '#172d40','#c75114','#006697','#6a7981'
+plt.rcParams.update({'text.color':INK,'font.family':'DejaVu Sans','axes.labelcolor':INK,
+    'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#98a8b2',
+    'axes.titlelocation':'left','axes.titleweight':'bold','axes.titlepad':10,
+    'xtick.color':INK,'ytick.color':INK,'font.size':10,'pdf.fonttype':42})
+HEAT = LinearSegmentedColormap.from_list('clones',['#fffcf2','#f8ca77','#ea833e','#bc4020','#741733'])
+
+
+def save(fig,root,i):
+    out = root/f'results/E{0 if i==1 else 3}/figures'
+    out.mkdir(exist_ok=True,parents=True)
+    fig.savefig(out/f'Fig{i}.png',dpi=220,bbox_inches='tight',facecolor='white')
+    fig.savefig(out/f'Fig{i}.pdf',bbox_inches='tight',facecolor='white')
+    plt.close(fig)
+
+
+def heat(ax,data,vmax=.65):
+    matrix = data.to_numpy(float)
+    ax.imshow(matrix,vmin=0,vmax=vmax,cmap=HEAT,aspect='auto')
+    ax.set_xticks(range(len(data.columns)),data.columns)
+    ax.set_yticks(range(len(data)),data.index)
+    ax.tick_params(length=0)
+    ax.spines[:].set_visible(False)
+    for (i,j),v in np.ndenumerate(matrix):
+        ax.text(j,i,f'{100*v:.1f}' if np.isfinite(v) else '–',ha='center',va='center',
+                color='white' if v>vmax*.55 else INK,fontsize=9)
+
+
+def toy(root):
+    base = root/'results/E0/tables'
+    data = pd.read_csv(base/'summary.tsv',sep='\t')
+    cells = pd.read_csv(base/'map.tsv',sep='\t')
+    # Translate the periodic display to keep the highlighted clone contiguous.
+    for axis in ['x','y']:
+        origin = np.angle(np.exp(2j*np.pi*cells.loc[cells.compact,axis]/60).mean())
+        cells[axis]=(cells[axis]+30-round(origin*60/(2*np.pi)))%60
+    cells = cells.sort_values(['y','x'])
+    fig = plt.figure(figsize=(12,9))
+    grid = fig.add_gridspec(2,12,left=.09,right=.98,top=.88,bottom=.1,hspace=.56,wspace=1.6)
+    fig.text(.055,.957,'Clustering turns local spillover into apparent differential expression',weight='bold',size=17)
+    fig.text(.055,.922,'Lattice simulation   /   No lineage effect   /   Dashed lines mark the nominal 5% rate',size=11,color=GRAY)
+    def mapxy(ax):
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.spines[:].set_visible(False)
+        ax.set_aspect('equal')
+        ax.set(xlim=(-.5,59.5),ylim=(59.5,-.5))
+    a,b,d = fig.add_subplot(grid[0,:3]),fig.add_subplot(grid[0,3:6]),fig.add_subplot(grid[0,7:])
+    stroma = cells.stroma.to_numpy().reshape(60,60)
+    for ax in [a,b]:
+        ax.imshow(stroma,cmap=ListedColormap(['#f5f3ed','#94a6aa']),interpolation='none')
+        mapxy(ax)
+    a.set_title('A   Two labels',fontsize=11)
+    for name,color,mark in [('compact',ORANGE,'s'),('scattered',BLUE,'x')]:
+        v = cells[cells[name]]
+        a.scatter(v.x,v.y,marker=mark,color=color,s=9,label=name,linewidth=.9)
+    a.legend(loc='upper center',bbox_to_anchor=(.5,-.01),ncol=2,fontsize=8,frameon=False,handlelength=1)
+    a.text(.5,-.2,'1 tissue · 100 cells per label',transform=a.transAxes,ha='center',fontsize=9)
+    b.set_title('B   Foreign counts',fontsize=11)
+    y = np.ma.masked_where(stroma,cells.counts.to_numpy().reshape(60,60))
+    im = b.imshow(y,cmap='magma_r',interpolation='none')
+    b.contour(cells.compact.to_numpy().reshape(60,60),levels=[.5],colors='#00b5c4',linewidths=1.15)
+    cax = b.inset_axes([.12,-.092,.76,.045])
+    fig.colorbar(im,cax=cax,orientation='horizontal')
+    cax.tick_params(labelsize=8)
+    b.text(.5,-.24,'1 tissue · 5 markers · 10% spill',transform=b.transAxes,ha='center',fontsize=9)
+    d.set_title('D   Larger compact clones',fontsize=11)
+    subset = data.query('genes==5 and kind=="10x" and rho==.1 and effect==0')
+    for arch,marker,label in [('regional','o','regional'),('blobs','^','islands')]:
+        for method,color,ls in [('naive',ORANGE,'-'),('geometry',BLUE,':')]:
+            t = subset[(subset.arch==arch)&(subset.method==method)].sort_values('size')
+            d.errorbar(t['size'],t.rate,yerr=[t.rate-t.lo,t.hi-t.rate],marker=marker,ms=6,lw=2,
+                       color=color,linestyle=ls,capsize=3,label=f'{method} · {label}')
+    d.set_xscale('log')
+    d.minorticks_off()
+    d.set_xticks([25,100,400],['25','100','400'])
+    d.yaxis.set_major_formatter(PercentFormatter(1))
+    d.axhline(.05,color=GRAY,ls='--',lw=1)
+    d.set(ylim=(0,.7),xlim=(19,530),ylabel='False-positive rate',xlabel='Cells per clone')
+    d.legend(fontsize=8,frameon=False,loc='upper left')
+    d.text(.5,-.24,'300 tissues per design · 95% tissue bootstrap',transform=d.transAxes,ha='center',fontsize=9)
+    labels = [f'{n} × {g}' for g in ['10-fold','marker'] for n in [1,5,20]]
+    for i,arch in enumerate(['blobs','regional']):
+        ax = fig.add_subplot(grid[1,1+6*i:6+6*i])
+        z = data[(data.arch==arch)&(data.method=='naive')&(data['size']==100)]
+        pivot = z.pivot(index=['kind','genes'],columns='rho',values='rate').sort_index()
+        pivot.index = labels
+        pivot.columns = ['0%','5%','10%','20%']
+        heat(ax,pivot)
+        ax.set_title(('C   Stromal islands' if not i else '       Regional density')+'   /   Rejections (%)',fontsize=11)
+        ax.set_xlabel('Spill probability   ·   300 tissues × 200 clones',labelpad=9)
+    save(fig,root,1)
+
+def benchmark(root):
+    base = root/'results/E3/tables'
+    if not (base/'fpr.parquet').exists():
+        return
+    gate = __import__('json').loads((root/'results/gates/G2.json').read_text())
+    gen = gate['generator']
+    tab = pd.read_parquet(base/'clone_metrics.parquet')
+    tab = tab[(tab.generator==gen)&(tab['size']>=100)&(tab.state=='released')]
+    if not len(tab):
+        return
+    qq = pd.read_parquet(base/'qq.parquet')
+    qq = qq[(qq.generator==gen)&(qq['size']>=100)&(qq.state=='released')]
+    keys = ['platform','test','gene_class']
+    rates = tab.groupby(keys)[['reject','genes']].sum().reset_index()
+    rates['rate']=rates.reject/rates.genes
+    rates.to_csv(base/'Fig3a.tsv',sep='\t',index=False)
+    fig,axes = plt.subplots(2,2,figsize=(12,9),layout='constrained')
+    a,b,c,d = axes.ravel()
+    plat = sorted(tab.platform.unique())
+    tests = sorted(tab.test.unique())
+    pivot = rates.pivot(index=['platform','test'],columns='gene_class',values='rate')
+    pivot.index = [p+' · '+t for p,t in pivot.index]
+    heat(a,pivot,.5)
+    stages = tab.drop_duplicates(['dataset','section_id','test','generator','size','clone'])
+    summary = stages.groupby(['platform','test']).hits.quantile([.5,.9]).unstack()
+    summary.to_csv(base/'Fig3b.tsv',sep='\t')
+    for j,(k,r) in enumerate(summary.iterrows()):
+        b.plot(r.values,[j,j],color=ORANGE)
+        for q,m in zip([.5,.9],['o','|']):
+            b.plot(r[q],j,m,color=ORANGE,ms=7)
+    b.set_yticks(range(len(summary)),[p+' · '+t for p,t in summary.index])
+    b.invert_yaxis()
+    b.set_xlabel('BH discoveries per clone   ·   dot median, bar 90th percentile')
+    c.plot([0,1],[0,1],ls='--',c=GRAY)
+    keep = qq[qq.test.isin(['T1','T2'])].groupby(['platform','test','expected']).observed.mean().reset_index()
+    keep.to_csv(base/'Fig3c.tsv',sep='\t',index=False)
+    for (p,t),g in keep.groupby(['platform','test']):
+        c.plot(g.expected,g.observed,color=ORANGE if t=='T2' else GRAY,label=p+' '+t,
+               marker='o^sDv'[plat.index(p)%5],markevery=14,ms=4)
+    c.set(xlabel='Uniform quantile',ylabel='Mean empirical quantile')
+    c.legend(frameon=False,fontsize=7)
+    d.axhline(.05,ls='--',color=GRAY)
+    subset = tab[tab.test.isin(['T1','T2'])]
+    subset = subset[subset.test==subset.groupby(['dataset','section_id']).test.transform('max')]
+    size = subset.groupby(['platform','size']).agg({'reject':'sum','genes':'sum','same':'mean'}).reset_index()
+    size['rate']=size.reject/size.genes
+    size.to_csv(base/'Fig3d.tsv',sep='\t',index=False)
+    for i,(p,g) in enumerate(size.groupby('platform')):
+        d.plot(g['size'],g.rate,marker='o^sDv'[i%5],color=ORANGE,ls=['-',':','--','-.'][i%4],label=p)
+    d.set_xscale('log')
+    d.set_xticks(sorted(size['size'].unique()),[str(i) for i in sorted(size['size'].unique())])
+    d.minorticks_off()
+    d.set_xlabel('Cells per clone')
+    d.yaxis.set_major_formatter(PercentFormatter(1))
+    d.legend(frameon=False,fontsize=8)
+    n = len(tab[['dataset','section_id']].drop_duplicates())
+    for axis,label in zip(axes.ravel(),['A   Rejections (%) at nominal 5%','B   False discoveries',
+                                       'C   Null quantiles','D   Rejection by clone size']):
+        axis.set_title(f'{label}  /  {n} sections',size=11)
+    fig.suptitle(f'Released counts   ·   {gen}   ·   sizes ≥ 100',size=15,weight='bold')
+    save(fig,root,3)
+    if subset.empty:
+        return
+    rows = subset.groupby(['platform','dataset','section_id','gene_class'])[['reject','genes']].sum()
+    rates = (rows.reject/rows.genes).unstack()
+    if 'foreign' in rates and 'high' in rates:
+        pair = rates[['high','foreign']].dropna()
+        if len(pair):
+            pair.to_csv(base/'Fig4.tsv',sep='\t')
+            fig,ax = plt.subplots(figsize=(7,4.6),layout='constrained')
+            for (p,ds,s),r in pair.iterrows():
+                ax.plot([0,1],r.values,marker='o^sDv'[plat.index(p)%5],c=ORANGE,lw=1,alpha=.7)
+                ax.text(1.04,r.foreign,ds,va='center',fontsize=8)
+            ax.axhline(.05,ls='--',c=GRAY)
+            ax.set(xticks=[0,1],xticklabels=['Intrinsic, high Moran’s I','Foreign'],xlim=(-.2,1.3),
+                   ylabel='False-positive rate')
+            ax.yaxis.set_major_formatter(PercentFormatter(1))
+            ax.set_title(f'Paired gene classes   /   {len(pair)} sections')
+            save(fig,root,4)
+

@@ -1,0 +1,603 @@
+"""E4. Geometry-aware Monte Carlo tests and synthetic spike-in power.
+
+All simulation inputs come from E3 masks. Work is checkpointed by condition.
+Integer sufficient statistics retain ties exactly. Given fixed group sizes,
+ranking sums is equivalent to ranking clone-minus-complement means. For N4,
+selecting one member of each pair is equivalent to flipping difference signs.
+"""
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import json
+import time
+
+import numpy as np
+import pandas as pd
+from numba import njit
+from scipy import sparse
+
+from .benchmark import key
+from .clones import PlacementError, Sampler
+from .placement import Grid
+from .spill import _contact, _types, foreign
+
+EFFECTS = (.05, .10, .20, .40)
+
+
+@njit(nogil=True)
+def _sums(idx, ptr, values, n_columns, indices):
+    results = np.zeros((len(indices), n_columns), dtype=np.int32)
+    for r in range(len(indices)):
+        for i in indices[r]:
+            for k in range(ptr[i], ptr[i + 1]):
+                results[r, idx[k]] += values[k]
+    return results
+
+
+def sums(x, indices):
+    """Raw integer totals for rows of a 2D array of masks."""
+    return _sums(x.indices, x.indptr, x.data, x.shape[1], indices)
+
+
+@njit(nogil=True)
+def _ranks(observed, references):
+    """Store doubled, inclusive lower/upper-tail ranks over denominator B+1."""
+    low = np.ones(len(observed), np.int32)
+    high = np.ones(len(observed), np.int32)
+    for j in range(len(references)):
+        for g in range(len(observed)):
+            low[g] += references[j, g] <= observed[g]
+            high[g] += references[j, g] >= observed[g]
+    return np.minimum(len(references) + 1, 2 * np.minimum(low, high))
+
+
+@njit(nogil=True)
+def _power(draws, reference, obs, members, n, extra):
+    # A relocated clone may overlap the spike. Update its null statistic too.
+    where = np.full(n, -1, np.int32)
+    for j in range(len(members)):
+        where[members[j]] = j
+    hits = np.zeros(len(extra), np.int32)
+    for j in range(len(extra)):
+        with_spike = reference.copy()
+        for i in range(len(draws)):
+            for cell in draws[i]:
+                a = where[cell]
+                if a >= 0:
+                    for g in range(len(obs)):
+                        with_spike[i, g] += extra[j, a, g]
+        ranks = _ranks(obs + extra[j].sum(axis=0), with_spike)
+        hits[j] = np.sum(ranks * 20 <= (len(reference) + 1))
+    return hits
+
+
+def corrupt(members, a, seed, fraction=.10):
+    """Disjoint swaps across the boundary, conditional on feasible edges."""
+    rng = np.random.default_rng(seed)
+    target = int(np.floor(len(members) * fraction + .5))
+    sub = a[members].tocoo()
+    allowed = np.ones(a.shape[0], bool)
+    allowed[members] = False
+    used = np.zeros(len(members), bool)
+    result = members.copy()
+    for k in rng.permutation(np.flatnonzero(allowed[sub.col])):
+        i, j = sub.row[k], sub.col[k]
+        if not used[i] and allowed[j]:
+            used[i] = True
+            allowed[j] = False
+            result[i] = j
+            target -= 1
+            if target == 0:
+                return result
+    raise PlacementError("Too few distinct boundary swaps")
+
+
+def changed_eligibility(a):
+    types = _types(a)
+    initial = a.obs.eligible.to_numpy(bool)
+    labels = pd.Series(types)
+    inside = labels[initial & (types != "")].value_counts()
+    outside = labels[~initial & (types != "")].value_counts()
+    change = initial.copy()
+    removed, added = "", ""
+    if len(inside) > 1:
+        removed = str(inside.index[-1])
+        change[types == removed] = False
+    if len(outside):
+        added = str(outside.index[0])
+        change[types == added] = True
+    return change, removed, added
+
+
+@njit(nogil=True)
+def _pair(members, xy, step, width, height, ptr, idx, cov, radius):
+    """Greedy disjoint matching over the complete distance band."""
+    excluded = np.zeros(len(xy), np.bool_)
+    excluded[members] = True
+    match = np.empty_like(members)
+    for t, i in enumerate(members):
+        x, y = xy[i]
+        best, distance, index = np.inf, np.inf, -1
+        for b in range(max(int((y-radius)/step), 0), min(int((y+radius)/step)+1, height)):
+            for a in range(max(int((x-radius)/step), 0), min(int((x+radius)/step)+1, width)):
+                block = b * width + a
+                for pos in range(ptr[block], ptr[block + 1]):
+                    j = idx[pos]
+                    if excluded[j]:
+                        continue
+                    d = (xy[j, 0] - x)**2 + (xy[j, 1] - y)**2
+                    if d > radius**2:
+                        continue
+                    error = (cov[j, 0] - cov[i, 0])**2 + (cov[j, 1] - cov[i, 1])**2
+                    if error < best or (error == best and d < distance):
+                        best, distance, index = error, d, j
+        if index < 0:
+            return match, t
+        match[t] = index
+        excluded[index] = True
+    return match, len(members)
+
+
+class Experiment:
+    """One released section with fixed intrinsic genes and smoothed means."""
+    def __init__(self, path, config, use_foreign):
+        import anndata as ad
+
+        self.seed = key(key(config["seed"], path.parent.name, path.stem), "E4")
+        self.b = config["mc_draws"]
+        self.radius = config["analysis"]["local_control_radius_median_nn"]
+        self.attempts = config["analysis"]["transplant_attempts"]
+        self.a = ad.read_h5ad(path)
+        self.s = Sampler(self.a, self.a.obs.eligible.to_numpy(bool))
+        self.grid = Grid(self.s)
+        raw = sparse.csr_matrix(self.a.layers.get("counts", self.a.X))
+        markers = foreign(self.a, path) if use_foreign else {}
+        # Match the E3 sparse detection and variance filter in row chunks.
+        # E4 does not need Moran's I or its full neighbour-expression matrix.
+        detected = np.zeros(raw.shape[1], dtype=np.int64)
+        total, squares = np.zeros((2, raw.shape[1]))
+        for start in range(0, self.s.n, 4096):
+            block = raw[self.s.ids[start:start + 4096]].astype(float)
+            detected += np.asarray((block > 0).sum(axis=0)).ravel()
+            total += np.asarray(block.sum(axis=0)).ravel()
+            squares += np.asarray(block.power(2).sum(axis=0)).ravel()
+        variance = squares/self.s.n - (total/self.s.n)**2
+        genes = np.flatnonzero((detected >= config["analysis"]["min_nonzero_eligible"]) &
+                               (variance > 1e-10))
+        self.raw = raw[:, genes].astype(np.int32, copy=False)
+        self.x = self.raw if self.s.n == self.a.n_obs else self.raw[self.s.ids]
+        self.bank = {}
+        self.change = changed_eligibility(self.a)
+        self.alt = None
+        intrinsic = np.flatnonzero(~np.isin(genes, np.concatenate(list(markers.values()) or [[]])))
+        n = config["analysis"]["spike_genes"]
+        self.selected = np.random.default_rng(self.seed).choice(
+            intrinsic, min(n, len(intrinsic)), replace=False)
+        self.names = self.a.var_names[genes[self.selected]].tolist()
+        self.means = None
+        self.cov = None
+        if markers:
+            graph = self.a.obsp["spatial_connectivities"]
+            frac = _contact(graph, _types(self.a))[0]
+            counts = np.asarray(raw[:, np.concatenate(list(markers.values()))].sum(1)).ravel()
+            score = graph @ counts
+            values = np.column_stack([frac, score])
+            self.cov_all = values / np.maximum(np.nanstd(values[self.s.ids], axis=0), 1e-10)
+            self.cov = self.cov_all[self.s.ids]
+        # All downstream work uses the filtered matrix. Drop the raw count
+        # references and optional layers before allocating simulation buffers.
+        self.a.layers.clear(keep_x=False)
+
+    def _paired(self, members, seed, s, g, changed):
+        if self.cov is None:
+            raise PlacementError("No neighbouring foreign score")
+        if len(members) * 2 > s.n:
+            raise PlacementError("Too few distinct controls")
+        cov = self.alt_cov if changed else self.cov
+        match, count = _pair(members, g.xy, g.step, g.width, g.height, g.ptr,
+                             g.idx, cov, self.radius * s.pitch)
+        if count != len(members):
+            raise PlacementError("Incomplete disjoint local matches")
+        flips = np.random.default_rng(seed).integers(2, size=(self.b, len(members)), dtype=np.int8)
+        return np.where(flips, match, members)
+
+    def _spikes(self, members, seed):
+        if self.means is None:
+            adj = self.s.graph.copy().astype(np.float32)
+            adj.setdiag(1.)
+            smoothed = (adj @ self.x[:, self.selected]).toarray()
+            self.means = (smoothed / np.asarray(adj.sum(1))).astype(np.float32)
+        rng = np.random.default_rng(seed)
+        return rng.poisson(np.array(EFFECTS)[:, None, None] * self.means[members]).astype(np.int32)
+
+    def _alter(self):
+        eligible, removed, added = self.change
+        if not (removed or added):
+            raise PlacementError("No alternative cell type")
+        if self.alt is None:
+            s = Sampler(self.a, eligible)
+            index = np.full(self.a.n_obs, -1, int)
+            index[s.ids] = np.arange(s.n)
+            self.alt = s, Grid(s), self.raw[s.ids], index[self.s.ids]
+            self.alt_cov = self.cov_all[s.ids] if self.cov is not None else None
+        return self.alt
+
+    def _bank(self, s, x, method, changed, n):
+        bank_key = method, changed, n
+        if bank_key not in self.bank:
+            seed = key(self.seed, *bank_key)
+            draws = s.draw(n, self.b, seed, "scattered" if method == "N0" else "fpp")
+            # Recreating this deterministic bank for a later scenario saves
+            # hundreds of MB on high-dimensional sections.
+            if sum(v[1].nbytes for v in self.bank.values()) >= 64 * 2**20:
+                self.bank.clear()
+            self.bank[bank_key] = draws.astype(np.int32), sums(x, draws), seed
+        return self.bank[bank_key]
+
+    def evaluate(self, method, members, scenario, seed):
+        members = np.asarray(members, dtype=np.int32)
+        changed = scenario == "eligibility"
+        s, grid, x = self.s, self.grid, self.x
+        if scenario == "corrupt":
+            members = corrupt(members, s.graph, key(seed, "corruption"))
+        if changed:
+            s, grid, x, index = self._alter()
+            members = index[members]
+            if np.any(members < 0):
+                raise PlacementError("Observed members excluded by eligibility change")
+        draw_seed = key(seed, method)
+        if method in ("N0", "N1"):
+            draws, ref, draw_seed = self._bank(s, x, method, changed, len(members))
+        else:
+            if method == "N4":
+                draws = self._paired(members, draw_seed, s, grid, changed)
+            elif method in ("N2", "N3"):
+                draws = grid.draw(s.xy[members], self.b, draw_seed, method == "N3", self.attempts)
+            else:
+                raise ValueError(method)
+            ref = sums(x, draws)
+        obs = sums(x, members[None, :])[0]
+        ranks = _ranks(obs, ref)
+        hist = np.bincount(ranks, minlength=self.b + 2)
+        power = None
+        if scenario == "base" and len(self.selected):
+            extra = self._spikes(members, key(seed, "power"))
+            power = _power(draws, np.ascontiguousarray(ref[:, self.selected]), obs[self.selected],
+                           members, s.n, extra)
+        return dict(seed=seed, draw_seed=draw_seed, hist=hist.astype(np.uint32),
+                    hits=int(np.sum(ranks <= .05 * (self.b + 1))),
+                    strict=int(np.sum(ranks <= .01 * (self.b + 1))), tests=len(obs),
+                    spike_genes=len(self.selected), power_hits=None if power is None else power.tolist())
+
+
+def _ci(frame, numerator, denominator, config, seed):
+    """Cluster bootstrap by section, falling back to whole clones."""
+    blocks = frame.groupby(["dataset", "section_id"])[[numerator, denominator]].sum()
+    pool = blocks if len(blocks) >= 3 else frame
+    data = pool[[numerator, denominator]].to_numpy(float)
+    stats, counts = np.unique(data, axis=0, return_counts=True)
+    rng = np.random.default_rng(seed)
+    estimates = []
+    for start in range(0, config["bootstrap_draws"], 100):
+        size = min(100, config["bootstrap_draws"] - start)
+        w = rng.multinomial(len(pool), counts / len(pool), size)
+        x, y = (w @ stats).T
+        estimates.extend(x / y)
+    low, high = np.quantile(estimates, [.025, .975])
+    return dict(low=float(low), high=float(high), sections=len(blocks), clones=len(frame),
+                unit="section" if len(blocks) >= 3 else "clone", seed=seed)
+
+
+def _rate(frame, config, seed):
+    ranked = np.stack(frame["hist"]).sum(0, dtype=np.int64)
+    p = np.arange(len(ranked)) / (len(ranked) - 1)
+    cdf = ranked.cumsum() / ranked.sum()
+    ks = np.maximum(cdf - p, p - (cdf - ranked / ranked.sum())).max()
+    for alpha, col in [(.05, "hits"), (.01, "strict")]:
+        interval = _ci(frame, col, "tests", config, seed)
+        yield dict(alpha=alpha, positives=int(frame[col].sum()), tests=int(frame.tests.sum()),
+                   rate=float(frame[col].sum()/frame.tests.sum()), ks=float(ks), **interval)
+
+
+def choose(quality, power, config, reduced):
+    """Choose within the better calibration tier, using absolute power ties."""
+    ties = config["e4"]["ties"] if not reduced else ["N2"]
+    for level in ("calibrated", "approximate"):
+        eligible = [n for n in ties if quality.get(n) == level and n in power]
+        if eligible:
+            maximum = max(power[n] for n in eligible)
+            for n in eligible:
+                if maximum - power[n] <= config["e4"]["ties_power_absolute"] + 1e-12:
+                    return n, level
+    return None, "none"
+
+
+def summarise(out, results, masks, config, reduced, completed):
+    """Save both pooled and stratified diagnostics, including failed placements."""
+    group = ["platform", "null", "size", "generator", "scenario"]
+    seed = config["seed"]
+    successful = results[results.reason == ""].copy()
+    coverage = results.assign(evaluable=results.reason == "").groupby(group, observed=True)
+    coverage = coverage.evaluable.agg(["sum", "size"]).reset_index(names=[
+        "platform", "null", "requested_size", "generator", "scenario"])
+    coverage.rename(columns={"sum": "evaluable", "size": "attempted",
+                              "requested_size": "size"}).to_csv(out / "coverage.tsv", sep="\t", index=False)
+    failed = results[results.reason != ""].groupby(group + ["reason"], observed=True).size()
+    failed.rename("clones").to_csv(out / "failures.tsv", sep="\t")
+    rates, power = [], []
+    for groups, frame in successful.groupby(group, observed=True):
+        info = dict(zip(group, groups))
+        for row in _rate(frame, config, key(seed, *groups)):
+            rates.append(dict(**info, **row))
+        if info["scenario"] != "base":
+            continue
+        cohort = frame[frame.spike_genes > 0].copy()
+        if not len(cohort):
+            continue
+        hits = np.stack(cohort.power_hits.values)
+        for j, effect in enumerate(EFFECTS):
+            cohort["power_hit"] = hits[:, j]
+            interval = _ci(cohort, "power_hit", "spike_genes", config, key(seed, *groups, effect))
+            tests = cohort.spike_genes.sum()
+            power.append(dict(**info, effect=effect, hits=int(hits[:, j].sum()), tests=int(tests),
+                              power=float(hits[:, j].sum()/tests), **interval))
+    rates = pd.DataFrame(rates, columns=group + ["alpha", "positives", "tests", "rate", "ks",
+                                                "low", "high", "sections", "clones", "unit", "seed"])
+    calibration = rates[rates.scenario == "base"]
+    calibration.to_parquet(out / "calibration.parquet", index=False)
+    misspec = rates[(rates.scenario != "base") | rates.generator.isin(["transplant", "fpp25"])].copy()
+    misspec.loc[misspec.scenario == "base", "scenario"] = misspec.generator
+    misspec.to_parquet(out / "misspecification.parquet", index=False)
+    power = pd.DataFrame(power, columns=group + ["effect", "hits", "tests", "power", "low", "high",
+                                                "sections", "clones", "unit", "seed"])
+    power.to_parquet(out / "power.parquet", index=False)
+    qq = []
+    for method, frame in successful[successful.scenario == "base"].groupby("null"):
+        freq = np.stack(frame["hist"]).sum(0, dtype=np.int64)
+        for i in np.flatnonzero(freq):
+            qq.append(dict(null=method, p=i/(len(freq)-1), frequency=int(freq[i]),
+                           cdf=float(freq[:i+1].sum()/freq.sum()), clones=len(frame),
+                           sections=len(frame[["dataset", "section_id"]].drop_duplicates())))
+    pd.DataFrame(qq, columns=["null", "p", "frequency", "cdf", "clones", "sections"]).to_csv(
+        out / "qq.tsv", sep="\t", index=False)
+    pooled, quality, power20 = [], {}, {}
+    scenarios = ["base"] if reduced else ["base", *config["e4"]["misspecification"]]
+    for method in (["N0", "N2"] if reduced else config["e4"]["method_priority"]):
+        seen = successful[successful.null == method]
+        if not len(seen):
+            quality[method] = "not_run" if method not in set(results.null) else "unavailable"
+            continue
+        estimates = []
+        complete = completed
+        for platform, expected in masks.groupby("platform"):
+            part = seen[seen.platform == platform]
+            for scenario in scenarios:
+                if scenario in ("transplant", "fpp25"):
+                    subset = part[(part.generator == scenario) & (part.scenario == "base")]
+                    count = int((expected.generator == scenario).sum())
+                else:
+                    subset = part[part.scenario == scenario]
+                    count = int(len(expected) if scenario == "base" else (expected.generator == "fpp").sum())
+                info = dict(platform=platform, null=method, scenario=scenario, expected=count,
+                            evaluable=len(subset))
+                if not count or len(subset) != count:
+                    complete = False
+                if len(subset):
+                    stats = next(_rate(subset, config, key(seed, method, platform, scenario)))
+                    estimates.append(stats["rate"])
+                    pooled.append(dict(**info, **stats))
+                else:
+                    pooled.append(info)
+        if not complete:
+            quality[method] = "incomplete"
+        elif all(.03 <= rate <= .07 for rate in estimates):
+            quality[method] = "calibrated"
+        elif all(.02 <= rate <= .10 for rate in estimates):
+            quality[method] = "approximate"
+        else:
+            quality[method] = "outside"
+        subset = power[(power.null == method) & (power["size"] == 100) & (power.effect == .2)]
+        if len(subset):
+            power20[method] = float(subset.hits.sum()/subset.tests.sum())
+    quality["N5"] = "not_run"
+    selected, level = choose(quality, power20, config, reduced)
+    summary = dict(null_quality=level, selected_null=selected, quality=quality, power20=power20,
+                   reduced=reduced, completed=completed, rows=pooled, seed=seed,
+                   power_condition={"size": 100, "effect": .20}, calibration=[.03, .07],
+                   approximate=[.02, .10], tie_margin=config["e4"]["ties_power_absolute"],
+                   borderline=any(r["low"] <= t <= r["high"] for r in pooled
+                                  if "low" in r and r["null"] in config["e4"]["ties"]
+                                  for t in [.02, .03, .07, .10]))
+    (out / "selection.json").write_text(json.dumps(summary, indent=2, allow_nan=False), encoding="utf-8")
+    return summary
+
+
+def _condition(exp, method, ids, scenario, group, pool, deadline):
+    """Create shared banks before worker threads start. Never fill a failed draw."""
+    seed = key(exp.seed, ids["size"], ids["generator"], scenario)
+    changed = scenario == "eligibility"
+    rows = list(group.itertuples())
+    common = dict(**ids, null=method, scenario=scenario)
+    error = ""
+    try:
+        s, _, x, _ = exp._alter() if changed else (exp.s, exp.grid, exp.x, None)
+        if method in ("N0", "N1"):
+            exp._bank(s, x, method, changed, len(rows[0].indices))
+        if scenario == "base" and exp.means is None and len(exp.selected):
+            exp._spikes(np.array([0]), exp.seed)
+    except PlacementError as exc:
+        error = str(exc)
+
+    def test(row):
+        row_seed = key(seed, row.clone)
+        record = dict(**common, clone=row.clone, actual_size=len(row.indices), seed=row_seed)
+        try:
+            if time.monotonic() >= deadline:
+                raise PlacementError("budget")
+            if error:
+                raise PlacementError(error)
+            record.update(exp.evaluate(method, row.indices, scenario, row_seed))
+            record["reason"] = ""
+        except PlacementError as exc:
+            record["reason"] = str(exc).split(" before ")[-1] if str(exc).startswith("Only ") else str(exc)
+        return record
+
+    return pd.DataFrame(pool.map(test, rows))
+
+
+def run(root: Path, config, rows, reduced=False, seconds=None, use_foreign=True):
+    """Evaluate every available E3 mask. Finish summaries even on budget limits."""
+    start = time.monotonic()
+    deadline = start + (seconds * .98 if seconds is not None else float("inf"))
+    out = root / "results/E4/tables"
+    out.mkdir(exist_ok=True, parents=True)
+    working = root / "data/processed/nulls"
+    masks = pd.read_parquet(root / "results/E3/tables/masks.parquet")
+    allowed = {r["dataset"] for r in rows if r["status"].startswith("admitted")}
+    if not set(masks.dataset) <= allowed:
+        raise ValueError("A mask refers to an unadmitted substrate")
+    methods = ["N2", "N0"] if reduced else config["e4"]["method_priority"]
+    jobs = []
+    completed = True
+    metadata = []
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for (dataset, section), group in masks.groupby(["dataset", "section_id"], sort=False):
+            if time.monotonic() >= deadline:
+                completed = False
+                break
+            print("E4", dataset, section, flush=True)
+            folder = working / dataset / section
+            folder.mkdir(parents=True, exist_ok=True)
+            path = root / "data/processed" / dataset / f"{section}.h5ad"
+            exp = Experiment(path, config, use_foreign)
+            identity = dict(dataset=dataset, section_id=section, platform=group.platform.iloc[0])
+            metadata.append(dict(**identity, seed=exp.seed, genes=exp.x.shape[1],
+                                 spike_genes=",".join(exp.names), removed=exp.change[1],
+                                 added=exp.change[2], eligible=exp.s.n, amended=exp.change[0].sum()))
+            pd.DataFrame(metadata).to_csv(out / "sections.tsv", sep="\t", index=False)
+            for method in methods:
+                print("E4", method, section, round(time.monotonic()-start, 1), flush=True)
+                for scenario in (["base"] if reduced else ["base", "corrupt", "eligibility"]):
+                    part = group if scenario == "base" else group[group.generator == "fpp"]
+                    for (n, gen), cohort in part.groupby(["size", "generator"]):
+                        if time.monotonic() >= deadline:
+                            completed = False
+                            break
+                        dest = folder / f"{method}_{scenario}_{n}_{gen}.parquet"
+                        if not dest.exists():
+                            args = dict(**identity, size=int(n), generator=gen)
+                            result = _condition(exp, method, args, scenario, cohort, pool, deadline)
+                            if result.reason.eq("budget").any():
+                                completed = False
+                            tmp = dest.with_suffix(".partial")
+                            result.to_parquet(tmp, index=False)
+                            tmp.replace(dest)
+                        jobs.append(dest)
+                if not completed:
+                    break
+            del exp
+    if not jobs:
+        return "failed", "No E4 masks within budget"
+    frame = pd.concat([pd.read_parquet(job) for job in jobs], ignore_index=True)
+    for column in ["dataset", "section_id", "platform", "generator", "null", "scenario", "reason"]:
+        frame[column] = frame[column].astype("category")
+    frame.to_parquet(out / "clone_metrics.parquet", index=False)
+    decision = summarise(out, frame, masks, config, reduced, completed)
+    note = (f"{len(metadata)} sections, {decision['null_quality']}. "
+            "See coverage.tsv and failures.tsv. N5 not run.")
+    return ("done" if completed else "partial"), note
+
+
+def figure(root):
+    """Draw QQ steps, calibration intervals and power on comparable axes."""
+    from matplotlib.figure import Figure
+    from matplotlib.ticker import PercentFormatter
+
+    tables = root / "results/E4/tables"
+    if not (tables / "selection.json").exists():
+        return None
+    selected = json.loads((tables / "selection.json").read_text())
+    frame = pd.DataFrame(selected["rows"])
+    qq = pd.read_csv(tables / "qq.tsv", sep="\t")
+    power = pd.read_parquet(tables / "power.parquet")
+    if qq.empty or frame.empty:
+        return None
+    labels = dict(N0="Scrambled", N1="Regrowth", N2="Relocation",
+                  N3="Field shift", N4="Matched")
+    colours = dict(N0="#c65b07", N1="#69a3cd", N2="#136198", N3="#283d74", N4="#117681")
+    markers = dict(N0="o", N1="v", N2="s", N3="D", N4="^")
+    methods = sorted(qq.null.unique())
+    scenarios = [s for s in ["base", "fpp25", "transplant", "corrupt", "eligibility"]
+                 if s in set(frame.scenario)]
+    platforms = sorted(frame.platform.unique())
+    curve = power[power["size"] == 100].copy()
+    if curve.empty:
+        curve = power
+    group = ["generator", "effect", "null"]
+    trend = curve.groupby(group, as_index=False)[["hits", "tests", "clones"]].sum()
+    trend["power"] = trend.hits / trend.tests
+    generators = sorted(trend.generator.unique())
+    fig = Figure(figsize=(13, 9.5 if generators else 5.5), layout="constrained")
+    layout = fig.add_gridspec(2 if generators else 1, 1)
+    top = layout[0].subgridspec(1, 2, width_ratios=[1, 2.1])
+    qa, ca = fig.add_subplot(top[0]), fig.add_subplot(top[1])
+    qa.plot([0, 1], [0, 1], lw=1, ls="--", color="#6e7578")
+    for name in methods:
+        g = qq[qq.null == name]
+        qa.step(np.r_[0, g.cdf], np.r_[g.p.iloc[0], g.p], where="pre", color=colours[name],
+                label=f"{name} {labels[name]} · {g.clones.iloc[0]:,} clones", marker=markers[name],
+                markersize=3.5, markevery=max(len(g)//8, 1))
+    qa.set(xlim=(0, 1), ylim=(0, 1), xlabel="Uniform quantile", ylabel="Observed p-value")
+    qa.set_title("a    Null p-values · all sections", loc="left")
+    qa.legend(loc="lower right", fontsize=8, frameon=False)
+    ca.axhspan(.03, .07, color="#e2eff7")
+    ca.axhline(.05, lw=1.1, ls="--", color="#667780")
+    xticks = []
+    for i, platform in enumerate(platforms):
+        if i:
+            ca.axvline(i * len(scenarios)-.5, lw=.7, color="#cad4da")
+        for j, scenario in enumerate(scenarios):
+            part = frame[(frame.platform == platform) & (frame.scenario == scenario)]
+            xticks.append(f"{platform}\n{scenario}\nn={int(part.expected.max())}")
+            for idx, method in enumerate(methods):
+                row = part[part.null == method]
+                if row.empty or row.rate.isna().all():
+                    continue
+                x = i * len(scenarios) + j + (idx - (len(methods)-1)/2) * .145
+                r = row.iloc[0]
+                ca.vlines(x, r.low, r.high, color=colours[method], lw=1.1)
+                ca.plot(x, r.rate, marker=markers[method], mec=colours[method], ms=5,
+                        mfc=colours[method] if r.evaluable == r.expected else "white")
+    ca.set(ylabel="Rejection rate", xticks=np.arange(len(xticks)), xticklabels=xticks)
+    ca.tick_params(axis="x", labelsize=8, labelrotation=60 if len(xticks) > 10 else 30)
+    ca.yaxis.set_major_formatter(PercentFormatter(1))
+    ca.set_ylim(bottom=0)
+    ca.set_title("b    Calibration · n attempted clones · open markers indicate incomplete coverage", loc="left")
+    if generators:
+        bottom = layout[1].subgridspec(1, len(generators))
+        for j, generator in enumerate(generators):
+            ax = fig.add_subplot(bottom[j])
+            counts = []
+            for name, g in trend[trend.generator == generator].groupby("null"):
+                ax.plot(g.effect, g.power, color=colours[name], marker=markers[name], lw=1.6, ms=5)
+                counts.extend(g.clones)
+            unit = str(min(counts)) if min(counts) == max(counts) else f"{min(counts)}–{max(counts)}"
+            ax.set(ylim=(0, 1), xlabel="Spike", xticks=list(EFFECTS))
+            ax.set_title(f"{'c    ' if j == 0 else ''}{generator}\n{unit} clones per estimate", fontsize=10)
+            ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+            ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+            if j == 0:
+                ax.set_ylabel("Power · " + ("100-cell clones" if set(curve["size"]) == {100} else "all sizes"))
+            else:
+                ax.tick_params(labelleft=False)
+            ax.grid(axis="y", alpha=.2)
+    for ax in fig.axes:
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.suptitle("Monte Carlo calibration and spike detection", fontsize=16, weight="bold")
+    pd.concat([qq.assign(panel="a"), frame.assign(panel="b"), trend.assign(panel="c")],
+              ignore_index=True).to_csv(tables / "Fig5.tsv", sep="\t", index=False)
+    target = tables.parent / "figures/Fig5.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(target, dpi=220)
+    return target

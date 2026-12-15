@@ -1,0 +1,11 @@
+{
+  "preempted": true,
+  "identifier": "10.64898/2026.11.19.767955",
+  "check": "Weine et al., SOUR (preprint)",
+  "record": "https://pubmed.ncbi.nlm.nih.gov/43100436/",
+  "screening_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13803403/",
+  "decision": "The spatial-only simulations retained observed coordinates and lineage labels while changing expression. This preserves clone structure under a null of no lineage effect. It meets both screening criteria even though the simulation is distinct from relocating a clone.",
+  "manuscript": "Independent benchmark. Cite only the abstract, with the preprint flagged for human verification.",
+  "source": "results/EL/bibliography.tsv",
+  "key": "Weine"
+}
