@@ -1,0 +1,38 @@
+budget_core_hours: 6000     # total compute over all experiments
+budget_wall_hours: 240      # total elapsed time
+finaliser_reserve: 0.08     # share of both budgets kept for section 12
+max_disk_gb: 800
+download_retries: 3         # per file, back-off 5, 20 and 60 minutes
+use_gpu: auto               # auto | never
+use_r: auto                 # auto | never
+literature_check: auto      # auto | never
+alpha: 0.05
+mc_draws: 199               # B in section 7
+null_clones_per_condition: 200   # upper value; the E3 scale ladder may lower it
+seed: 20261215
+budget_shares: {E0: 0.01, DATA: 0.07, E1: 0.04, E2: 0.10, E3: 0.38, E4: 0.22, E5: 0.10, E6: 0.03, E7: 0.05}
+bootstrap_draws: 2000
+analysis:
+  expression: raw_counts
+  eligibility: as_admitted
+  min_nonzero_eligible: 20
+  graph: delaunay
+  max_edge_median_nn: 3
+  knn: 6
+  dispersion_radius_median_nn: 10
+  local_control_radius_median_nn: 10
+  spatial_terms_order: 2
+  transplant_attempts: 200
+  foreign_ratio: 0.01
+  foreign_detection: 0.02
+  confidence: 0.95
+  spike_genes: 50
+  power_effects: [0.05, 0.10, 0.20, 0.40]
+  t2_draws: 199
+  t3_shuffles: 12000
+  primary_toy: [regional, 5, 10x, 0.10, 100]
+  toy_geometry: all
+  toy_bootstrap_unit: tissue
+  model_based_covariate: adjacent_heterotypic
+  local_matching: standardized_covariates
+  strata: section
