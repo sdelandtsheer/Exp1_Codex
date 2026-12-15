@@ -1,0 +1,32 @@
+{
+  "protocol_version": "2.0",
+  "started": "2026-12-15T20:54:09.125897+00:00",
+  "steps": {
+    "SETUP": {
+      "status": "done",
+      "attempts": 1,
+      "core_hours": 0,
+      "note": "See ENVIRONMENT.md"
+    },
+    "E0": {
+      "status": "done",
+      "attempts": 1,
+      "core_hours": 0.1318638888888889,
+      "note": "Conservative reference wall plus measured port CPU. See checks.tsv."
+    },
+    "DATA": {
+      "status": "running",
+      "attempts": 1,
+      "started": "2026-12-15T21:00:24.424460+00:00"
+    }
+  },
+  "flags": {
+    "toy_env_drift": false,
+    "toy_port_failed": false
+  },
+  "updated": "2026-12-15T21:00:24.424460+00:00",
+  "budget": {
+    "core_hours_used": 0.1318638888888889,
+    "wall_hours_used": 0.10424960083333333
+  }
+}
