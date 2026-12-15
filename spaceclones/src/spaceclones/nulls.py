@@ -1,6 +1,8 @@
 """E4. Geometry-aware Monte Carlo tests and synthetic spike-in power.
 
-All simulation inputs come from E3 masks. Work is checkpointed by condition.
+Calibration and power share E3 masks. Additional step 2 masks are used only
+when the chosen E3 design omits a required generator. Work is checkpointed
+by condition.
 Integer sufficient statistics retain ties exactly. Given fixed group sizes,
 ranking sums is equivalent to ranking clone-minus-complement means. For N4,
 selecting one member of each pair is equivalent to flipping difference signs.
@@ -8,7 +10,9 @@ selecting one member of each pair is equivalent to flipping difference signs.
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
+import hashlib
 import json
 import time
 
@@ -17,10 +21,10 @@ import pandas as pd
 from numba import njit
 from scipy import sparse
 
-from .benchmark import key
+from .benchmark import LEVELS, key
 from .clones import PlacementError, Sampler
 from .placement import Grid
-from .spill import _contact, _types, foreign
+from .spill import _contact, _reference_path, _types, foreign
 
 EFFECTS = (.05, .10, .20, .40)
 
@@ -316,6 +320,8 @@ def choose(quality, power, config, reduced):
 def summarise(out, results, masks, config, reduced, completed):
     """Save both pooled and stratified diagnostics, including failed placements."""
     group = ["platform", "null", "size", "generator", "scenario"]
+    if "origin" not in masks:
+        masks = masks.assign(origin="E3")
     seed = config["seed"]
     successful = results[results.reason == ""].copy()
     coverage = results.assign(evaluable=results.reason == "").groupby(group, observed=True)
@@ -351,6 +357,7 @@ def summarise(out, results, masks, config, reduced, completed):
     misspec.to_parquet(out / "misspecification.parquet", index=False)
     power = pd.DataFrame(power, columns=group + ["effect", "hits", "tests", "power", "low", "high",
                                                 "sections", "clones", "unit", "seed"])
+    power["support"] = "conditional on successful evaluation of E3 clones"
     power.to_parquet(out / "power.parquet", index=False)
     qq = []
     for method, frame in successful[successful.scenario == "base"].groupby("null"):
@@ -363,25 +370,25 @@ def summarise(out, results, masks, config, reduced, completed):
         out / "qq.tsv", sep="\t", index=False)
     pooled, quality, power20 = [], {}, {}
     scenarios = ["base"] if reduced else ["base", *config["e4"]["misspecification"]]
-    for method in (["N0", "N2"] if reduced else config["e4"]["method_priority"]):
+    for method in (["N2", "N0"] if reduced else config["e4"]["method_priority"]):
         seen = successful[successful.null == method]
-        if not len(seen):
-            quality[method] = "not_run" if method not in set(results.null) else "unavailable"
-            continue
         estimates = []
-        complete = completed
+        # A lower-priority method exhausting the budget cannot invalidate
+        # completed tests for another method.
+        complete = True
         for platform, expected in masks.groupby("platform"):
             part = seen[seen.platform == platform]
             for scenario in scenarios:
                 if scenario in ("transplant", "fpp25"):
-                    subset = part[(part.generator == scenario) & (part.scenario == "base")]
+                    subset = part[(part.generator == scenario) & part.scenario.isin(["base", scenario])]
                     count = int((expected.generator == scenario).sum())
                 else:
                     subset = part[part.scenario == scenario]
-                    count = int(len(expected) if scenario == "base" else (expected.generator == "fpp").sum())
+                    count = int((expected.origin == "E3").sum() if scenario == "base"
+                                else (expected.generator == "fpp").sum())
                 info = dict(platform=platform, null=method, scenario=scenario, expected=count,
-                            evaluable=len(subset))
-                if not count or len(subset) != count:
+                            evaluable=len(subset), complete=bool(count and len(subset) == count))
+                if not info["complete"]:
                     complete = False
                 if len(subset):
                     stats = next(_rate(subset, config, key(seed, method, platform, scenario)))
@@ -389,7 +396,10 @@ def summarise(out, results, masks, config, reduced, completed):
                     pooled.append(dict(**info, **stats))
                 else:
                     pooled.append(info)
-        if not complete:
+        if not len(seen):
+            reached = ((results.null == method) & (results.reason != "budget")).any()
+            quality[method] = "unavailable" if reached else "not_run"
+        elif not complete:
             quality[method] = "incomplete"
         elif all(.03 <= rate <= .07 for rate in estimates):
             quality[method] = "calibrated"
@@ -402,15 +412,146 @@ def summarise(out, results, masks, config, reduced, completed):
             power20[method] = float(subset.hits.sum()/subset.tests.sum())
     quality["N5"] = "not_run"
     selected, level = choose(quality, power20, config, reduced)
+    candidates = ["N2"] if reduced else config["e4"]["ties"]
+    evaluated = [n for n in candidates if quality.get(n) in ("calibrated", "approximate", "outside")]
+    relevant = [selected] if selected else evaluated
     summary = dict(null_quality=level, selected_null=selected, quality=quality, power20=power20,
                    reduced=reduced, completed=completed, rows=pooled, seed=seed,
+                   evaluated_candidates=evaluated,
+                   power_support="Conditional on successfully evaluated E3 clones with intrinsic genes",
+                   n3_scope="Single binary clone field per mask",
                    power_condition={"size": 100, "effect": .20}, calibration=[.03, .07],
                    approximate=[.02, .10], tie_margin=config["e4"]["ties_power_absolute"],
                    borderline=any(r["low"] <= t <= r["high"] for r in pooled
-                                  if "low" in r and r["null"] in config["e4"]["ties"]
+                                  if "low" in r and r["null"] in relevant
                                   for t in [.02, .03, .07, .10]))
     (out / "selection.json").write_text(json.dumps(summary, indent=2, allow_nan=False), encoding="utf-8")
     return summary
+
+
+def _design(masks, level, reduced):
+    """Include new step 2 cohorts only for generators absent by design.
+
+    An infeasible E3 condition stays missing. L1 uses fpp in lieu of transplant
+    when no templates exist. Reuse those masks instead of generating them again.
+    """
+    masks = masks.assign(origin="E3", mask_reason="")
+    if reduced or level == "L3":
+        return masks
+    _, generators, count, _ = LEVELS[level]
+    extra = []
+    fields = ["dataset", "section_id", "platform", "size"]
+    for keys, frame in masks.groupby(fields, sort=False, observed=True):
+        existing = set(frame.generator)
+        for generator in ("fpp25", "fpp"):
+            if generator in generators or generator in existing:
+                continue
+            if generator == "fpp" and "transplant" not in existing:
+                continue
+            extra.append(pd.DataFrame(dict(**dict(zip(fields, keys)), generator=generator,
+                                           clone=np.arange(count), origin="E4", mask_reason="",
+                                           state="released", indices=None)))
+    return pd.concat([masks, *extra], ignore_index=True)
+
+
+def _write(frame, dest):
+    tmp = dest.with_suffix(".partial")
+    frame.to_parquet(tmp, index=False)
+    tmp.replace(dest)
+
+
+def _supplement(exp, cohort, dest):
+    """Generate a deterministic cohort shared by all methods and perturbations."""
+    if dest.exists():
+        return pd.read_parquet(dest)
+    cohort = cohort.copy()
+    n, gen = int(cohort["size"].iloc[0]), cohort.generator.iloc[0]
+    seed = key(exp.seed, "misspecification", n, gen)
+    cohort["seed"] = seed
+    try:
+        masks = exp.s.draw(n, len(cohort), seed, gen, delta=.25 if gen == "fpp25" else 0.)
+        cohort["indices"] = list(masks)
+        cohort["actual_size"] = n
+    except PlacementError as exc:
+        cohort["indices"] = [np.empty(0, dtype=np.int32) for _ in range(len(cohort))]
+        cohort["actual_size"] = 0
+        cohort["mask_reason"] = str(exc)
+    _write(cohort, dest)
+    return cohort
+
+
+def _digest(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def _fingerprint(masks, level, config, reduced, use_foreign):
+    """Bind checkpoints to the exact E3 mask file, settings and simulation code."""
+    sources = ["nulls.py", "benchmark.py", "clones.py", "placement.py", "spill.py"]
+    settings = {k: config[k] for k in ("seed", "mc_draws", "analysis", "e4")}
+    inputs = [level, settings, reduced, use_foreign, _digest(masks),
+              *[_digest(Path(__file__).with_name(name)) for name in sources]]
+    return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+
+
+def _section_key(path, fingerprint, use_foreign, references):
+    import h5py
+
+    content = [fingerprint, _digest(path)]
+    if use_foreign:
+        with h5py.File(path) as handle:
+            if "uns/reference" in handle:
+                name = handle["uns/reference"].asstr()[()]
+                source = _reference_path(path, name)
+                if source is not None:
+                    if source not in references:
+                        references[source] = _digest(source)
+                    content.append(references[source])
+    return hashlib.sha256("".join(content).encode()).hexdigest()
+
+
+@dataclass
+class Condition:
+    section: int
+    method: str
+    scenario: str
+    ids: dict
+    cohort: pd.DataFrame
+    path: Path
+    folder: Path
+
+    @property
+    def dest(self):
+        return self.folder / f"{self.method}_{self.scenario}_{self.ids['size']}_{self.ids['generator']}.parquet"
+
+    @property
+    def supplement(self):
+        return self.folder / f"masks_{self.ids['size']}_{self.ids['generator']}.parquet"
+
+    @property
+    def weight(self):
+        return len(self.cohort) * self.ids["size"]
+
+
+def _plan(root, working, design, methods, reduced, fingerprint, use_foreign):
+    references = {}
+    sections = design.groupby(["dataset", "section_id"], sort=False, observed=True)
+    for j, ((dataset, section), group) in enumerate(sections):
+        path = root / "data/processed" / dataset / f"{section}.h5ad"
+        digest = _section_key(path, fingerprint, use_foreign, references)
+        folder = working / dataset / section / digest[:24]
+        folder.mkdir(parents=True, exist_ok=True)
+        specs = [("base", group[group.origin == "E3"])]
+        if not reduced:
+            specs += [("fpp25", group[(group.origin == "E4") & (group.generator == "fpp25")]),
+                      ("corrupt", group[group.generator == "fpp"]),
+                      ("eligibility", group[group.generator == "fpp"])]
+        for method in methods:
+            for scenario, part in specs:
+                for (n, gen), cohort in part.groupby(["size", "generator"], observed=True):
+                    ids = dict(dataset=dataset, section_id=section, platform=group.platform.iloc[0],
+                               size=int(n), generator=gen, origin=cohort.origin.iloc[0])
+                    yield Condition(j, method, scenario, ids, cohort, path, folder)
 
 
 def _condition(exp, method, ids, scenario, group, pool, deadline):
@@ -421,6 +562,8 @@ def _condition(exp, method, ids, scenario, group, pool, deadline):
     common = dict(**ids, null=method, scenario=scenario)
     error = ""
     try:
+        if rows[0].mask_reason:
+            raise PlacementError(rows[0].mask_reason)
         s, _, x, _ = exp._alter() if changed else (exp.s, exp.grid, exp.x, None)
         if method in ("N0", "N1"):
             exp._bank(s, x, method, changed, len(rows[0].indices))
@@ -433,10 +576,10 @@ def _condition(exp, method, ids, scenario, group, pool, deadline):
         row_seed = key(seed, row.clone)
         record = dict(**common, clone=row.clone, actual_size=len(row.indices), seed=row_seed)
         try:
-            if time.monotonic() >= deadline:
-                raise PlacementError("budget")
             if error:
                 raise PlacementError(error)
+            if time.monotonic() >= deadline:
+                raise PlacementError("budget")
             record.update(exp.evaluate(method, row.indices, scenario, row_seed))
             record["reason"] = ""
         except PlacementError as exc:
@@ -446,65 +589,123 @@ def _condition(exp, method, ids, scenario, group, pool, deadline):
     return pd.DataFrame(pool.map(test, rows))
 
 
+def _pending(job):
+    """Only a budget interruption, never a statistical failure, permits resumption."""
+    return not job.dest.exists() or pd.read_parquet(job.dest, columns=["reason"]).reason.eq("budget").any()
+
+
+def _resume(job, exp, pool, deadline):
+    cohort = job.cohort
+    if job.ids["origin"] == "E4":
+        cohort = _supplement(exp, cohort, job.supplement)
+    saved = None
+    if job.dest.exists():
+        saved = pd.read_parquet(job.dest)
+        saved = saved[saved.reason != "budget"]
+        cohort = cohort[~cohort.clone.isin(saved.clone)]
+        if cohort.empty:
+            return
+    result = _condition(exp, job.method, job.ids, job.scenario, cohort, pool, deadline)
+    if saved is not None and len(saved):
+        result = pd.concat([saved, result], ignore_index=True).sort_values("clone")
+    _write(result, job.dest)
+
+
+def _prioritise(pending, methods):
+    """Complete one method across sections before starting lower priorities."""
+    pending.sort(key=lambda job: (methods.index(job.method), job.scenario != "base", job.section))
+
+
+def _execute(plan, methods, config, use_foreign, start, deadline):
+    # With ample time, load each section only once. Monitor elapsed work per
+    # clone cell, switching to method-first execution if the projection exceeds
+    # the remaining allowance. Spike tests use the same draws as calibration.
+    pending = [job for job in plan if _pending(job)]
+    remaining = sum(job.weight for job in pending)
+    pressure = False
+    elapsed = processed = 0
+    cold = True
+    current = exp = None
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        while pending and time.monotonic() < deadline:
+            job = pending.pop(0)
+            if job.section != current:
+                del exp
+                current = job.section
+                print("E4", job.path.parent.name, job.path.stem, job.method,
+                      round(time.monotonic() - start, 1), flush=True)
+                exp = Experiment(job.path, config, use_foreign)
+                info = dict(dataset=job.ids["dataset"], section_id=job.ids["section_id"],
+                            platform=job.ids["platform"], fingerprint=job.folder.name,
+                            seed=exp.seed, genes=exp.x.shape[1], spike_genes=",".join(exp.names),
+                            removed=exp.change[1], added=exp.change[2], eligible=exp.s.n,
+                            amended=int(exp.change[0].sum()))
+                (job.folder / "metadata.json").write_text(json.dumps(info), encoding="utf-8")
+            before = time.monotonic()
+            if before >= deadline:
+                break
+            _resume(job, exp, pool, deadline)
+            now = time.monotonic()
+            remaining -= job.weight
+            if cold:
+                # The first cohort also compiles the Numba kernels. Charge
+                # that time once, without scaling it to every clone cell.
+                cold = False
+                projected = now - before
+            else:
+                processed += job.weight
+                elapsed += now - before
+                projected = elapsed * remaining / processed
+            if not pressure and projected >= deadline - now:
+                pressure = True
+                _prioritise(pending, methods)
+                print("E4 switching to method priority", methods, flush=True)
+    return pressure
+
+
 def run(root: Path, config, rows, reduced=False, seconds=None, use_foreign=True):
     """Evaluate every available E3 mask. Finish summaries even on budget limits."""
     start = time.monotonic()
     deadline = start + (seconds * .98 if seconds is not None else float("inf"))
     out = root / "results/E4/tables"
     out.mkdir(exist_ok=True, parents=True)
-    working = root / "data/processed/nulls" / config.get("cache_tag","")
-    masks = pd.read_parquet(root / "results/E3/tables/masks.parquet")
+    working = root / "data/processed/nulls" / config.get("cache_tag", "")
+    source = root / "results/E3/tables/masks.parquet"
+    masks = pd.read_parquet(source)
     allowed = {r["dataset"] for r in rows if r["status"].startswith("admitted")}
     if not set(masks.dataset) <= allowed:
         raise ValueError("A mask refers to an unadmitted substrate")
+    scale = source.with_name("scale.json")
+    level = json.loads(scale.read_text(encoding="utf-8"))["level"] if scale.exists() else "L3"
+    design = _design(masks, level, reduced)
     methods = ["N2", "N0"] if reduced else config["e4"]["method_priority"]
-    jobs = []
-    completed = True
-    metadata = []
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        for (dataset, section), group in masks.groupby(["dataset", "section_id"], sort=False):
-            if time.monotonic() >= deadline:
-                completed = False
-                break
-            print("E4", dataset, section, flush=True)
-            folder = working / dataset / section
-            folder.mkdir(parents=True, exist_ok=True)
-            path = root / "data/processed" / dataset / f"{section}.h5ad"
-            exp = Experiment(path, config, use_foreign)
-            identity = dict(dataset=dataset, section_id=section, platform=group.platform.iloc[0])
-            metadata.append(dict(**identity, seed=exp.seed, genes=exp.x.shape[1],
-                                 spike_genes=",".join(exp.names), removed=exp.change[1],
-                                 added=exp.change[2], eligible=exp.s.n, amended=exp.change[0].sum()))
-            pd.DataFrame(metadata).to_csv(out / "sections.tsv", sep="\t", index=False)
-            for method in methods:
-                print("E4", method, section, round(time.monotonic()-start, 1), flush=True)
-                for scenario in (["base"] if reduced else ["base", "corrupt", "eligibility"]):
-                    part = group if scenario == "base" else group[group.generator == "fpp"]
-                    for (n, gen), cohort in part.groupby(["size", "generator"]):
-                        if time.monotonic() >= deadline:
-                            completed = False
-                            break
-                        dest = folder / f"{method}_{scenario}_{n}_{gen}.parquet"
-                        if not dest.exists():
-                            args = dict(**identity, size=int(n), generator=gen)
-                            result = _condition(exp, method, args, scenario, cohort, pool, deadline)
-                            if result.reason.eq("budget").any():
-                                completed = False
-                            tmp = dest.with_suffix(".partial")
-                            result.to_parquet(tmp, index=False)
-                            tmp.replace(dest)
-                        jobs.append(dest)
-                if not completed:
-                    break
-            del exp
-    if not jobs:
-        return "failed", "No E4 masks within budget"
-    frame = pd.concat([pd.read_parquet(job) for job in jobs], ignore_index=True)
-    for column in ["dataset", "section_id", "platform", "generator", "null", "scenario", "reason"]:
+    fingerprint = _fingerprint(source, level, config, reduced, use_foreign)
+    plan = list(_plan(root, working, design, methods, reduced, fingerprint, use_foreign))
+    pressure = _execute(plan, methods, config, use_foreign, start, deadline)
+
+    folders = dict.fromkeys(job.folder for job in plan)
+    metadata = [json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+                for folder in folders if (folder / "metadata.json").exists()]
+    pd.DataFrame(metadata).to_csv(out / "sections.tsv", sep="\t", index=False)
+    extra = dict.fromkeys(job.supplement for job in plan if job.ids["origin"] == "E4"
+                          and job.supplement.exists())
+    supplements = (pd.concat([pd.read_parquet(path) for path in extra], ignore_index=True)
+                   if extra else design.iloc[:0])
+    supplements.to_parquet(out / "misspecification_masks.parquet", index=False)
+    jobs = [job.dest for job in plan if job.dest.exists()]
+    columns = ["dataset", "section_id", "platform", "generator", "null", "scenario", "reason", "origin"]
+    frame = (pd.concat([pd.read_parquet(job) for job in jobs], ignore_index=True)
+             if jobs else pd.DataFrame(columns=columns + ["size"]))
+    completed = len(jobs) == len(plan) and not frame.reason.eq("budget").any()
+    for column in columns:
         frame[column] = frame[column].astype("category")
     frame.to_parquet(out / "clone_metrics.parquet", index=False)
-    decision = summarise(out, frame, masks, config, reduced, completed)
+    decision = summarise(out, frame, design, config, reduced, bool(completed and jobs))
+    if not jobs:
+        return "failed", "No E4 masks within budget"
     note = (f"{len(metadata)} sections, {decision['null_quality']}. "
+            f"{len(supplements)} E4-only step 2 masks requested. "
+            f"Method priority under budget pressure: {pressure}. "
             "See coverage.tsv and failures.tsv. N5 not run.")
     return ("done" if completed else "partial"), note
 
@@ -524,7 +725,7 @@ def figure(root):
     if qq.empty or frame.empty:
         return None
     labels = dict(N0="Scrambled", N1="Regrowth", N2="Relocation",
-                  N3="Field shift", N4="Matched")
+                  N3="Binary shift", N4="Matched")
     colours = dict(N0="#c65b07", N1="#69a3cd", N2="#136198", N3="#283d74", N4="#117681")
     markers = dict(N0="o", N1="v", N2="s", N3="D", N4="^")
     methods = sorted(qq.null.unique())
@@ -573,7 +774,7 @@ def figure(root):
     ca.tick_params(axis="x", labelsize=8, labelrotation=60 if len(xticks) > 10 else 30)
     ca.yaxis.set_major_formatter(PercentFormatter(1))
     ca.set_ylim(bottom=0)
-    ca.set_title("b    Calibration · n attempted clones · open markers indicate incomplete coverage", loc="left")
+    ca.set_title("b    Calibration · n expected clones · open markers indicate incomplete coverage", loc="left")
     if generators:
         bottom = layout[1].subgridspec(1, len(generators))
         for j, generator in enumerate(generators):
@@ -588,7 +789,8 @@ def figure(root):
             ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
             ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
             if j == 0:
-                ax.set_ylabel("Power · " + ("100-cell clones" if set(curve["size"]) == {100} else "all sizes"))
+                support = "100-cell clones" if set(curve["size"]) == {100} else "clones of all sizes"
+                ax.set_ylabel(f"Power conditional on evaluable\n{support}")
             else:
                 ax.tick_params(labelleft=False)
             ax.grid(axis="y", alpha=.2)
