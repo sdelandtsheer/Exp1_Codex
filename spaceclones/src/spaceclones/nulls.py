@@ -452,7 +452,7 @@ def run(root: Path, config, rows, reduced=False, seconds=None, use_foreign=True)
     deadline = start + (seconds * .98 if seconds is not None else float("inf"))
     out = root / "results/E4/tables"
     out.mkdir(exist_ok=True, parents=True)
-    working = root / "data/processed/nulls"
+    working = root / "data/processed/nulls" / config.get("cache_tag","")
     masks = pd.read_parquet(root / "results/E3/tables/masks.parquet")
     allowed = {r["dataset"] for r in rows if r["status"].startswith("admitted")}
     if not set(masks.dataset) <= allowed:

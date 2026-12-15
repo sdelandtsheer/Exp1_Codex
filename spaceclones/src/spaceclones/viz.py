@@ -117,7 +117,9 @@ def benchmark(root):
     rates = tab.groupby(keys)[['reject','genes']].sum().reset_index()
     rates['rate']=rates.reject/rates.genes
     rates.to_csv(base/'Fig3a.tsv',sep='\t',index=False)
-    fig,axes = plt.subplots(2,2,figsize=(12,9),layout='constrained')
+    strata = len(tab[['platform','test']].drop_duplicates())
+    fig,axes = plt.subplots(2,2,figsize=(13,max(9,5+strata*.27)),
+                            height_ratios=[max(4,strata*.27),4],layout='constrained')
     a,b,c,d = axes.ravel()
     plat = sorted(tab.platform.unique())
     tests = sorted(tab.test.unique())
@@ -135,7 +137,7 @@ def benchmark(root):
     b.invert_yaxis()
     b.set_xlabel('BH discoveries per clone   ·   dot median, bar 90th percentile')
     c.plot([0,1],[0,1],ls='--',c=GRAY)
-    keep = qq[qq.test.isin(['T1','T2'])].groupby(['platform','test','expected']).observed.mean().reset_index()
+    keep = qq[qq.test.isin(['T1','T2'])].groupby(['platform','test','expected'])['observed'].mean().reset_index()
     keep.to_csv(base/'Fig3c.tsv',sep='\t',index=False)
     for (p,t),g in keep.groupby(['platform','test']):
         c.plot(g.expected,g.observed,color=ORANGE if t=='T2' else GRAY,label=p+' '+t,
@@ -150,9 +152,10 @@ def benchmark(root):
     size.to_csv(base/'Fig3d.tsv',sep='\t',index=False)
     for i,(p,g) in enumerate(size.groupby('platform')):
         d.plot(g['size'],g.rate,marker='o^sDv'[i%5],color=ORANGE,ls=['-',':','--','-.'][i%4],label=p)
-    d.set_xscale('log')
-    d.set_xticks(sorted(size['size'].unique()),[str(i) for i in sorted(size['size'].unique())])
-    d.minorticks_off()
+    if not size.empty:
+        d.set_xscale('log')
+        d.set_xticks(sorted(size['size'].unique()),[str(i) for i in sorted(size['size'].unique())])
+        d.minorticks_off()
     d.set_xlabel('Cells per clone')
     d.yaxis.set_major_formatter(PercentFormatter(1))
     d.legend(frameon=False,fontsize=8)
@@ -180,4 +183,39 @@ def benchmark(root):
             ax.yaxis.set_major_formatter(PercentFormatter(1))
             ax.set_title(f'Paired gene classes   /   {len(pair)} sections')
             save(fig,root,4)
+
+
+def reanalysis(root):
+    base = root/'results/E5/tables'
+    if not (base/'calls.parquet').exists():
+        return
+    all_calls = pd.read_parquet(base/'calls.parquet')
+    calls = all_calls[all_calls.primary & all_calls.original_call].copy().sort_values(
+        ['study','original_q','gene'],ignore_index=True)
+    if calls.empty:
+        return
+    calls.to_csv(base/'Fig6.tsv',sep='\t',index=False)
+    ncols = max(1,int(np.ceil(len(calls)/38)))
+    panels = np.array_split(np.arange(len(calls)),ncols)
+    fig,axes = plt.subplots(1,ncols,figsize=(5*ncols+1,2.1+.235*max(len(v) for v in panels)),
+                             squeeze=False,sharex=True,layout='constrained')
+    for ax,ids in zip(axes.ravel(),panels):
+        part = calls.iloc[ids]
+        original,local = -np.log10(part.original_q),-np.log10(part.selected_q)
+        y = np.arange(len(part))
+        ax.hlines(y,original,local,color='#c4ccd0',lw=1.5)
+        ax.plot(original,y,'o',color=ORANGE,ms=5,label='unrestricted')
+        ax.plot(local,y,'D',color=BLUE,ms=4,label='local')
+        ax.axvline(-np.log10(.05),ls='--',color=GRAY,lw=.9)
+        ax.set_yticks(y,part.gene,fontsize=8)
+        ax.set_xlabel('−log₁₀ adjusted p')
+        ax.invert_yaxis()
+        ax.set_title(f'{len(ids)} calls · paired tests',fontsize=10)
+        ax.legend(loc='lower center',bbox_to_anchor=(.5,1.09),frameon=False,ncol=2,fontsize=8)
+    fig.suptitle('Lineage autocorrelation   /   '+('Exploratory analysis' if calls.exploratory.any() else 'Local sensitivity'),size=14)
+    folder = root/'results/E5/figures'
+    folder.mkdir(exist_ok=True,parents=True)
+    fig.savefig(folder/'Fig6.png',dpi=220,bbox_inches='tight')
+    fig.savefig(folder/'Fig6.pdf',bbox_inches='tight')
+    plt.close(fig)
 

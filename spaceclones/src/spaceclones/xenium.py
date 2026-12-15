@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 from scipy import sparse
+from scipy.spatial import cKDTree
 
 from .admission import AdmissionError, download, geo_files, row, _log
 from .graph import build
@@ -359,9 +360,44 @@ def _s4(root, config, groups):
         meta, path = _cosmx_tables(root, config, entries)
         data = _cosmx(meta, path, config)
         records.append(_materialise(root, "S4", gsm, "CosMx", data, config))
-    return _record(root, "S4", records, [],
-                   "Matched metadata by FOV and cell number. Selected sorted GEO sample IDs. "
-                   "No dissociated type reference in this series.")
+    record = _record(root, "S4", records, [],
+                     "Matched metadata by FOV and cell number. Selected sorted GEO sample IDs. "
+                     "No dissociated type reference in this series.")
+    imaging_qc(root, record)
+    return record
+
+
+def imaging_qc(root, current):
+    """Audit the common schema and spatial scale on every admitted section."""
+    out = root / "results/DATA/tables"
+    stats = []
+    for dataset in ACCESSIONS:
+        if dataset == current["dataset"]:
+            record = current
+        else:
+            path = out / (dataset + ".json")
+            if not path.exists():
+                continue
+            record = json.loads(path.read_text(encoding="utf-8"))
+        if not record["status"].startswith("admitted"):
+            continue
+        for path in sorted((root / "data/processed" / dataset).glob("*.h5ad")):
+            a = ad.read_h5ad(path, backed="r")
+            try:
+                xy = a.obsm["spatial"]
+                dist = cKDTree(xy).query(xy, k=2)[0][:,1]
+                if (a.n_obs != len(xy) or not a.obs_names.is_unique or
+                        not a.var_names.is_unique or not np.isfinite(xy).all()):
+                    raise ValueError(f"{path.stem}: invalid indices or coordinates")
+                graph = a.obsp["spatial_connectivities"]
+                stats.append(dict(dataset=dataset, section_id=path.stem, platform=a.uns["platform"],
+                    cells=a.n_obs, genes=a.n_vars, eligible=int(a.obs.eligible.sum()),
+                    spatial_median_nn_um=np.median(dist), coincident=int((dist==0).sum()),
+                    unassigned=int(a.obs.cell_type.eq("unassigned").sum()),
+                    isolated=int((graph.getnnz(axis=1)==0).sum())))
+            finally:
+                a.file.close()
+    pd.DataFrame(stats).to_csv(out / "imaging_qc.tsv", sep="\t", index=False)
 
 
 def _wang_archive(root, config):
@@ -478,7 +514,7 @@ def _record(root, dataset, records, flags, reason, extra_source="", licence="non
     if json.loads((out / f"{dataset}_plan.json").read_text())["truncated"]:
         flags.append("first_eight_by_size_rule")
     if df.eligible_population.eq("all").any():
-        flags.append("no_celltypes" if df.eligible_population.eq("all").all() else "some_no_celltypes")
+        flags.append("no_celltypes" if df.eligible_population.eq("all").all() else "some_sections_untyped")
     if df.eligible.lt(1000).any():
         flags.append("small_sections")
     status = "admitted_with_flags" if flags else "admitted"

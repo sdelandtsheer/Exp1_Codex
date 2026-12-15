@@ -290,7 +290,9 @@ def load_summit(root, files):
                 x = ad.io.read_elem(f["X"])
                 genes = ad.io.read_elem(f["var"]).index
                 obs = ad.io.read_elem(f["obs"])
-                if not np.all(np.asarray(x.sum(axis=1)).ravel() == obs.nCount_RNA.values):
+                if "nCount_RNA" in obs and not np.all(
+                    np.asarray(x.sum(axis=1)).ravel() == obs.nCount_RNA.values
+                ):
                     raise AdmissionError("missing_counts", "X does not recover the RNA library size")
                 xy = ad.io.read_elem(f["obsm/X_spatial"])
                 bars = obs.index

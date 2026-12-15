@@ -84,8 +84,15 @@ def step(root,name,state,cfg,seconds):
             raise RuntimeError('Regression mismatch')
     elif name=='DATA':
         from . import admission
-        if len(assemble(root))<len(admission.ORDER):
-            admission.run(root,cfg)
+        if state.get('rebuild'):
+            for entry in assemble(root):
+                if entry['status'].startswith('admitted'):
+                    dataset = entry['dataset']
+                    replay = admission.admit(root,cfg,dataset)
+                    for column in ('sections','cells','eligible'):
+                        if int(replay[column])!=int(entry[column]):
+                            raise ValueError(f'Admission drift in {dataset}, {column}')
+        admission.run(root,cfg)
         rows = assemble(root)
         return ('done' if len(rows)==len(admission.ORDER) else 'partial'),f'{len(rows)} admission decisions'
     elif name.startswith('G'):
@@ -179,6 +186,12 @@ def run(root=ROOT,until='FINALISE',refresh=False):
     (root/'reports').mkdir(exist_ok=True)
     path = root/'state.json'
     state = json.loads(path.read_text(encoding='utf8')) if path.exists() and not refresh else initialize()
+    if refresh:
+        state['rebuild']=True
+        cfg_tag=state['started'].replace(':','-')
+    else:
+        cfg_tag=state.get('cache_tag','')
+    state['cache_tag']=cfg_tag
     steps = state['steps']
     state.setdefault('verdicts',{f'H{i}':NA for i in range(1,6)})
     for k,value in dict(synthetic_shapes_only=False,no_foreign_genes=True,corrections_sufficient=NA,
@@ -188,6 +201,7 @@ def run(root=ROOT,until='FINALISE',refresh=False):
     state.setdefault('outcome',None)
     try:
         cfg = yaml.safe_load((root/'config.yaml').read_text(encoding='utf8'))
+        cfg['cache_tag']=cfg_tag
         for name in ORDER[:ORDER.index(until)+1]:
             if name=='FINALISE':
                 break
@@ -198,8 +212,10 @@ def run(root=ROOT,until='FINALISE',refresh=False):
                 previous.update(status='partial',note='Repeated interruption')
                 save(root,state)
                 continue
+            acquired = name=='DATA' and len(assemble(root))==12
             rec = steps[name]=dict(attempts=0,status='running',core_hours=previous.get('core_hours',0),
-                        interruptions=int(bool(previous)),started=now().isoformat(),note='')
+                        interruptions=int(bool(previous) and not acquired),
+                        started=previous.get('started',now().isoformat()),note='')
             save(root,state)
             seconds = remaining(cfg,state,name)
             if seconds<=0:
@@ -224,6 +240,15 @@ def run(root=ROOT,until='FINALISE',refresh=False):
                     finally:
                         rec['core_hours']+=(time.process_time()-begin)/3600
             rec['finished']=now().isoformat()
+            if name=='DATA' and previous.get('started'):
+                # Externally scheduled concurrent downloads and loaders were
+                # not direct child processes. Charge an auditable upper bound.
+                elapsed = (now()-datetime.fromisoformat(rec['started'])).total_seconds()
+                import os
+                rec['core_hours']=max(rec['core_hours'],elapsed*(os.cpu_count() or 1)/3600)
+                rec['note']+=' (conservative CPU bound for concurrent admission)'
+            if name=='E2' and rec['status']=='failed':
+                state['flags']['no_foreign_genes']=True
             save(root,state)
             if rec['status']=='failed' and (name=='SETUP' or name.startswith('G')):
                 state.update(outcome='F_INTERNAL',direction='T')

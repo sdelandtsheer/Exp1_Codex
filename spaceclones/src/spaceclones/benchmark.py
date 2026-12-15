@@ -39,20 +39,29 @@ class Section:
         self.id = dict(dataset=self.dataset,section_id=path.stem,platform=str(a.uns['platform']))
         self.seed = key(seed,self.dataset,path.stem)
         self.s = s = Sampler(a,a.obs.eligible.to_numpy(bool))
-        self.raw = sparse.csr_matrix(a.layers.get('counts',a.X))
+        matrix = a.layers.get('counts',a.X)
+        self.raw = sparse.csc_matrix(matrix) if sparse.isspmatrix_csc(matrix) else sparse.csr_matrix(matrix)
         self.foreign = foreign(a,path) if use_foreign else {}
         self.foreign = {k:np.asarray(v,int) for k,v in self.foreign.items() if len(v)}
         adj = a.obsp['spatial_connectivities'][s.ids].tocoo()
         types = a.obs.cell_type.astype('string').fillna('').to_numpy(str)
         keep = types[s.ids[adj.row]]!=types[adj.col]
         self.hetero = sparse.csr_matrix((adj.data[keep],(adj.row[keep],adj.col[keep])),shape=adj.shape)
-        block = self.raw[s.ids].astype(float)
-        nnz = np.asarray((block>0).sum(0)).ravel()
-        v = np.asarray(block.power(2).mean(0)).ravel()-np.asarray(block.mean(0)).ravel()**2
+        # A section may have more than a hundred million nonzeros. Never
+        # materialize the full squared or graph-smoothed matrix.
+        block = self.raw if s.n==a.n_obs else self.raw[s.ids]
+        block = block.tocsc()
+        nnz = np.zeros(block.shape[1],int)
+        v = np.zeros(block.shape[1])
+        for i in range(0,block.shape[1],128):
+            part = block[:,i:i+128].astype(float)
+            nnz[i:i+128] = np.asarray((part>0).sum(0)).ravel()
+            v[i:i+128] = np.asarray(part.power(2).sum(0)).ravel()/s.n-(np.asarray(part.sum(0)).ravel()/s.n)**2
         self.genes = np.flatnonzero((nnz>=20)&(v>1e-10))
         if not len(self.genes):
             raise PlacementError('No testable genes')
-        mi = moran(block[:,self.genes],s.graph)
+        mi = np.concatenate([moran(block[:,self.genes[i:i+128]].tocsr().astype(float),s.graph)
+                             for i in range(0,len(self.genes),128)])
         fg = np.isin(self.genes,np.concatenate(list(self.foreign.values()) or [[]]))
         order = np.flatnonzero(~fg)
         order = order[np.argsort(mi[order],kind='stable')]
@@ -68,6 +77,8 @@ class Section:
     def features(self,state):
         x = self.raw if state=='released' else sparse.csr_matrix(self.adata.layers[state])
         scores = [sparse.csr_matrix(x[:,v].sum(1)) for v in self.foreign.values()]
+        if not scores:
+            return x[:,self.genes].tocsc()
         return sparse.hstack([x[:,self.genes],*scores],format='csc')
 
     def instrument(self):
@@ -78,7 +89,13 @@ class Section:
         for t in TESTS:
             p = values.get(t)
             rate = float((p<=.05).mean()) if p is not None else np.nan
-            yield dict(**self.id,test=t,rate=rate,passed=.03<=rate<=.07,seed=seed,
+            passed = .03<=rate<=.07
+            finite = p is not None and np.isfinite(p).all()
+            if not finite and p is not None:
+                raise ValueError(f'Non-finite {t} p-values')
+            yield dict(**self.id,test=t,rate=rate,passed=passed,seed=seed,
+                       diagnostic='pass' if passed else 'not estimable' if p is None else 'outside band; check ties and null discreteness',
+                       mc_floor={'T2':2/200,'T3':1/12001,'T4':1/200}.get(t,0),
                        genes=len(self.genes),clones=len(ix),tests=p.size if p is not None else 0,
                        ties_at_one=float((p==1).mean()) if p is not None else np.nan)
 
@@ -210,14 +227,20 @@ def outputs(tab,base,seed):
     pd.DataFrame(hits).to_parquet(base/'fdr_hits.parquet',index=False)
     pd.DataFrame(direction).to_csv(base/'direction.tsv',sep='\t',index=False)
 
-def _run_section(section,level,templates,allowed,issues,folder,pilot=False,t7=False):
+def _run_section(section,level,templates,allowed,issues,folder,pilot=False,t7=False,deadline=np.inf):
     summaries_all,masks,qq = [],[],[]
     lr,comparator = [],[]
     failures = 0
     for info,ix,same,d,values in section.conditions(level,templates,allowed,issues,pilot):
+        if time.monotonic()>=deadline:
+            issues.append(dict(**info,reason='budget',pilot=pilot))
+            break
         if t7 and failures<3:
             from .interactions import interactions
             for j,indices in enumerate(ix[:1] if pilot else ix):
+                if time.monotonic()>=deadline:
+                    issues.append(dict(**info,reason='budget',pilot=pilot))
+                    break
                 lrseed = key(info['seed'],'T7',info['generator'],j)
                 now = time.monotonic()
                 try:
@@ -269,8 +292,12 @@ def run(root,config,rows,seconds,use_foreign):
     tp = root/'results/E1/tables/shape_templates.parquet'
     templates = pd.read_parquet(tp) if tp.exists() else pd.DataFrame()
     paths = {}
+    signatures,states = {},{}
+    code = [Path(__file__),Path(__file__).with_name('tests.py'),Path(__file__).with_name('clones.py'),
+            Path(__file__).with_name('placement.py'),Path(__file__).with_name('spill.py'),root/'config.yaml']
+    stamp = hashlib.sha256(b''.join(p.read_bytes() for p in code if p.exists())).hexdigest()
     issues,checks = [],[]
-    working = root/'data/processed/benchmark'
+    working = root/'data/processed/benchmark'/config.get('cache_tag','')
     for row in rows:
         if not row['status'].startswith('admitted'):
             continue
@@ -278,6 +305,8 @@ def run(root,config,rows,seconds,use_foreign):
             a = ad.read_h5ad(path,backed='r')
             platform = str(a.uns['platform'])
             eligible = int(a.obs.eligible.sum())
+            states[path]=1+int('nuclear' in a.layers)
+            signatures[path]=str(key(stamp,path.stat().st_size,path.stat().st_mtime_ns,use_foreign))
             a.file.close()
             if eligible<1000:
                 issues.append(dict(dataset=row['dataset'],section_id=path.stem,reason=f'Eligible cells {eligible} below 1000'))
@@ -302,7 +331,7 @@ def run(root,config,rows,seconds,use_foreign):
     for path in selected('L3'):
         if time.monotonic()-start>=seconds:
             break
-        folder = working/path.parent.name/path.stem
+        folder = working/path.parent.name/path.stem/signatures[path]
         folder.mkdir(parents=True,exist_ok=True)
         cache = folder/'instrument.json'
         try:
@@ -325,7 +354,7 @@ def run(root,config,rows,seconds,use_foreign):
     # Cost the measured end-to-end pass, allowing for panel and population size.
     pilot = Section(good[0],seed,use_foreign)
     t = time.monotonic()
-    _run_section(pilot,'L3',templates,allowed[good[0]],issues,working/'pilot',True,True)
+    _run_section(pilot,'L3',templates,allowed[good[0]],issues,working/'pilot',True,True,start+seconds)
     elapsed = time.monotonic()-t
     lrpath = working/'pilot/interactions.parquet'
     latency = 0.
@@ -335,10 +364,10 @@ def run(root,config,rows,seconds,use_foreign):
     sizes = {r['section_id']:r['genes'] for r in checks}
     projections = {}
     for level,factor in [('L3',1),('L2',.45),('L1',.08)]:
-        units = len(list(selected(level))) if level=='L3' else len(set(p for _,p in paths)) if level=='L2' else 0
+        units = sum(states[p] for p in selected(level)) if level=='L3' else len(set(p for _,p in paths)) if level=='L2' else 0
         ns,gs,m,_ = LEVELS[level]
         projected_lr = units*len(ns)*len(gs)*m*latency
-        projections[level] = elapsed*factor*sum(max(1,sizes.get(p.stem,0)/len(pilot.genes)) for p in selected(level))+projected_lr
+        projections[level] = elapsed*factor*sum(states[p]*max(1,sizes.get(p.stem,0)/len(pilot.genes)) for p in selected(level))+projected_lr
     del pilot
     budget = seconds-(time.monotonic()-start)
     level = next((k for k,v in projections.items() if v<=budget),'L1')
@@ -352,18 +381,19 @@ def run(root,config,rows,seconds,use_foreign):
             break
         if not allowed.get(path):
             continue
-        folder = working/path.parent.name/path.stem/level
+        folder = working/path.parent.name/path.stem/signatures[path]/level
         try:
             if not (folder/'classes.tsv').exists():
                 print('Benchmark',level,path.stem,flush=True)
                 section = Section(path,seed,use_foreign)
                 platform = section.id['platform']
                 t7 = level=='L3' or (level=='L2' and platform not in seen)
-                ok = _run_section(section,level,templates,allowed[path],issues,folder,t7=t7)
+                ok = _run_section(section,level,templates,allowed[path],issues,folder,t7=t7,deadline=start+seconds)
                 seen.add(platform)
                 del section
                 if not ok:
                     continue
+            seen.add(next(k[1] for k,files in paths.items() if path in files))
             folders.append(folder)
         except Exception as e:
             log(path,e)

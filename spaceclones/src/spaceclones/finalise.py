@@ -62,6 +62,7 @@ def run(root,state,cfg):
     if (base/'E4/tables/selection.json').exists():
         from . import nulls
         attempt('Fig5',lambda:nulls.figure(root))
+    attempt('Fig6',lambda:viz.reanalysis(root))
     figures = {i:asset(root,i) for i in range(1,8)}
     gates = {i:read(f'gates/G{i}.json') for i in range(5)}
     adm = tsv('admission.tsv')

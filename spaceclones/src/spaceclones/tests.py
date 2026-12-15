@@ -3,6 +3,11 @@
 Use identical reference draws for all masks of the same size within section.
 The candidate masks are independent of these draws. Keep discrete ties.
 """
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from tempfile import TemporaryFile
+
+from numba import njit
 import numpy as np
 from scipy import stats, sparse
 from scipy.special import ndtr, stdtr
@@ -53,18 +58,19 @@ def t6(x, mask, basis, z, n):
     return 2*stdtr(df,-t)
 
 
-def bulk_controls(ix,total,seed):
+def bulk_controls(ix,total,seed,*,indices=False):
     """Random disjoint background pools for a predictive t contrast."""
     rng = np.random.default_rng(seed)
     m,n = ix.shape
     k = min(5,(total-n)//n)
     if k<2:
         return None
-    bg = np.empty((m,k,n),int)
+    bg = np.empty((m,k,n),np.int32)
     for i,clone in enumerate(ix):
         order = rng.choice(total,(k+1)*n,replace=False)
         bg[i] = order[~np.isin(order,clone)][:k*n].reshape(k,n)
-    return membership(bg.reshape(-1,n),total)
+    bg = bg.reshape(-1,n)
+    return bg if indices else membership(bg,total)
 
 
 def sparse_rank(block,mask,n):
@@ -104,6 +110,39 @@ def sparse_model(block,mask,basis,z,n,obs):
     return 2*stdtr(df,-t)
 
 
+@njit(nogil=True)
+def _gather(cols, ptr, values, rows, out):
+    """Direct sparse row sums avoid allocating a dense product in CSR first."""
+    for r in range(len(rows)):
+        for i in rows[r]:
+            for k in range(ptr[i], ptr[i + 1]):
+                out[r, cols[k]] += values[k]
+
+
+def _totals(block, indices, pool):
+    out = np.zeros((len(indices), block.shape[1]), dtype=np.float64)
+    args = block.indices, block.indptr, block.data
+    if indices.size < 300_000:
+        _gather(*args, indices, out)
+    else:
+        # Disjoint result rows and unchanged order within every resample.
+        jobs = [pool.submit(_gather, *args, part, dest)
+                for part, dest in zip(np.array_split(indices, 4), np.array_split(out, 4))]
+        for job in jobs:
+            job.result()
+    return out
+
+
+def _buffer(shape, disk):
+    if not disk:
+        return np.empty(shape, dtype=np.float64)
+    # The OS releases the temporary backing file once the last view closes.
+    work = Path(__file__).resolve().parents[2] / "data/processed/.work"
+    work.mkdir(parents=True, exist_ok=True)
+    with TemporaryFile(dir=work) as f:
+        return np.memmap(f, mode="w+", shape=shape, dtype=np.float64)
+
+
 class Design:
     def __init__(self, sampler, n, seed, tests, b=199):
         self.n = n
@@ -111,18 +150,35 @@ class Design:
         self.tests = tests
         self.b = b
         draws = 12000 if 'T3' in tests else b
-        self.ref = membership(sampler.draw(n,draws,seed),sampler.n)
+        self._indices = sampler.draw(n,draws,seed).astype(np.int32,copy=False)
         xy = sampler.xy
         x,y = ((xy-xy.mean(0))/np.maximum(xy.std(0),1e-9)).T
         self.basis = np.linalg.qr(np.column_stack([np.ones(len(x)),x,y,x*x,x*y,y*y]))[0]
 
+    @property
+    def ref(self):
+        """Sparse reference membership for callers that request it."""
+        return membership(self._indices,self.s.n)
+
     def evaluate(self,ix,features,hetero,seed):
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            return self._evaluate(ix,features,hetero,seed,pool)
+
+    def _evaluate(self,ix,features,hetero,seed,pool):
         s,n,tests,b = self.s,self.n,self.tests,self.b
         mask = membership(ix,s.n)
-        controls = bulk_controls(ix,s.n,seed) if 'T5' in tests else None
-        values = {t:[] for t in tests}
-        diffs = []
-        # Bound dense block size. Matrix products with the reference bank stay sparse.
+        controls = bulk_controls(ix,s.n,seed,indices=True) if 'T5' in tests else None
+        names = [t for t in tests if t in ('T1','T2','T3','T4','T6')
+                 or (t=='T5' and controls is not None)]
+        if 'T3' in tests:
+            names.append('score')
+        # Allocate each matrix once. Wide panels can require several GiB
+        # for the outputs alone, before BH adjustment and state changes.
+        shape = len(ix),features.shape[1]
+        disk = (len(names)+1)*shape[0]*shape[1]*8 > 384*2**20
+        values = {t:_buffer(shape,disk) for t in names}
+        diffs = _buffer(shape,disk)
+        need_ref = any(t in tests for t in ('T2','T3','T4'))
         width = 128
         for start in range(0,features.shape[1],width):
             cols = slice(start,start+width)
@@ -130,32 +186,33 @@ class Design:
             block = full[s.ids,:].astype(float)
             mu = np.asarray(block.sum(0)).ravel()/s.n
             obs = dense(mask@block)
-            ref = dense(self.ref@block)
+            if need_ref:
+                ref = _totals(block,self._indices,pool)
             diff = (obs/n-mu)*s.n/(s.n-n)
-            diffs.append(diff)
+            diffs[:,cols] = diff
             if 'T1' in tests:
-                values['T1'].append(sparse_rank(block,mask,n))
+                values['T1'][:,cols] = sparse_rank(block,mask,n)
             if 'T2' in tests:
-                values['T2'].append(mc(obs,ref[:b]))
+                values['T2'][:,cols] = mc(obs,ref[:b])
             if 'T3' in tests:
                 # The two-group range is |clone mean - complement mean|.
                 ref_range = abs(ref/n-mu)*s.n/(s.n-n)
-                values['T3'].append(mc(abs(diff),ref_range,False))
-                values.setdefault('score',[]).append(abs(diff)/np.maximum(1e-15,ref_range.mean(0)))
+                values['T3'][:,cols] = mc(abs(diff),ref_range,False)
+                values['score'][:,cols] = abs(diff)/np.maximum(1e-15,ref_range.mean(0))
             if 'T4' in tests:
                 # Unnormalised Moran numerator on the clone clique (no loops).
                 # Denominator, edge count and population variance are permutation invariant.
                 square = block.multiply(block)
                 def cross(sums,sq):
                     return (sums-n*mu)**2-(sq-2*mu*sums+n*mu**2)
-                values['T4'].append(mc(cross(obs,dense(mask@square)),
-                                       cross(ref[:b],dense(self.ref[:b]@square)),False))
+                values['T4'][:,cols] = mc(cross(obs,dense(mask@square)),
+                                          cross(ref[:b],_totals(square,self._indices[:b],pool)),False)
             if controls is not None:
-                bg = dense(controls@block).reshape(len(ix),-1,block.shape[1])
+                bg = _totals(block,controls,pool).reshape(len(ix),-1,block.shape[1])
                 k = bg.shape[1]
                 err = bg.std(1,ddof=1)*np.sqrt(1+1/k)
                 t = (obs-bg.mean(1))/np.where(err>0,err,np.inf)
-                values['T5'].append(2*stdtr(k-1,-abs(t)))
+                values['T5'][:,cols] = 2*stdtr(k-1,-abs(t))
             if 'T6' in tests:
-                values['T6'].append(sparse_model(block,mask,self.basis,(hetero@full).astype(float),n,obs))
-        return np.hstack(diffs),{k:np.hstack(v) for k,v in values.items() if v}
+                values['T6'][:,cols] = sparse_model(block,mask,self.basis,(hetero@full).astype(float),n,obs)
+        return diffs,values

@@ -133,7 +133,9 @@ def g2(root,state,seed):
                                 (grid.state==status)&(grid.gene_class==name)&(grid.alpha==.05)&grid.test.isin(df.test)]
                     if rows.empty:
                         raise ValueError('Missing FPR source rows')
+                    assignments = df[['dataset','section_id','test','size']].drop_duplicates()
                     choices.append(dict(gene_class=name,methods=sorted(set(df.test)),
+                                        exact_strata=assignments.to_dict('records'),
                                         fpr_rows=rows.index.to_list(),**pooled(df,seed)))
             if choices:
                 evidence.append(dict(platform=platform,state=status,**max(choices,key=lambda x:x['rate']),
@@ -141,7 +143,7 @@ def g2(root,state,seed):
     pd.DataFrame(mechanism,columns='contrast n_sections difference lo hi predicted borderline'.split()).to_csv(
         base/'h3_contrasts.tsv',sep='\t',index=False)
     raw = [r for r in evidence if r['state']=='released']
-    if any(r['state']!='released' for r in evidence):
+    if any(r['state']!='released' for r in evidence) and any(r['rate']>=.15 for r in raw):
         corr = all(any(t['platform']==r['platform'] and t['state']!='released' and t['rate']<=.075
                        for t in evidence) for r in raw if r['rate']>=.15)
     h2 = decision([r['rate'] for r in raw])
@@ -209,7 +211,11 @@ def g4(root,state,remaining):
     rates = {}
     if chosen and power.exists():
         frame = pd.read_parquet(power)
-        rates = frame[frame.effect==.2].groupby('null').power.mean().dropna().to_dict()
+        observed = frame[(frame.effect==.2)&frame.null.isin([chosen,'N0'])]
+        keys = ['platform','generator','size','scenario']
+        shared = observed[observed.groupby(keys).null.transform('nunique')==2]
+        totals = shared.groupby('null')[['hits','tests']].sum()
+        rates = (totals.hits/totals.tests).dropna().to_dict()
     low = bool(retention and max(retention)<.5)
     evaluated = chosen in rates and 'N0' in rates
     conservative = low or (rates[chosen]<.5*rates['N0'] if evaluated else False if retention else NA)

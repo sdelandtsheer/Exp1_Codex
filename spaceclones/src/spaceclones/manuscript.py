@@ -160,6 +160,18 @@ def run(root,state,figures,gates,limitations):
     fidelity = table('E5/tables/fidelity.tsv')
     if len(fidelity):
         add('### Published analyses' if v['H5']=='supported' else '### Supplementary re-analysis')
+        calls = table('E5/tables/calls.parquet')
+        if len(calls):
+            analysis = calls[calls.primary & (calls.study=='D2')]
+            original = analysis[analysis.original_call]
+            first = fidelity.iloc[0]
+            if len(analysis):
+                add(f"PEtracer contributed {first.lineage_cells:,} lineage-labelled cells in {first.sections} sections from the expanded tumour. The local comparison formed {first.matched_pairs:,} disjoint pairs. Of {len(analysis)} genes, the unrestricted analysis called {len(original)}. Among those, {int(original.selected_call.sum())} retained support after local swaps. These counts describe the fitted comparison. They do not adjudicate experimental evidence.",'E5/tables/calls.parquet|E5/tables/fidelity.tsv','D2 primary tests',6)
+                targets = analysis[analysis.gene.isin(['Cldn4','Fgf1','Fgfbp1'])]
+                if len(targets):
+                    add('Lineage and spatial Moran coefficients, respectively, were '+', '.join(
+                        f"{r.reproduced_statistic:.3f} and {r.spatial_statistic:.3f} for {r.gene}" for r in targets.itertuples())+'.','E5/tables/calls.parquet','fidelity target genes',6)
+                fig(6,f"Lineage autocorrelation in the expanded PEtracer tumour. Each row represents a gene passing the original permutation analysis ({len(original)} genes). Points compare adjusted p-values for the same statistic. The dashed line marks the decision level. The permutation analysis is distinct from the analytic approximation in the source code.",'E5/tables/calls.parquet','D2 primary original calls')
         add(' '.join(f"{r.study} reproduction status was {r.fidelity}." for r in fidelity.itertuples())+
             (' The matched analysis was exploratory because no candidate qualified.' if not selected else '')+
             f" The changed-call hypothesis was {v['H5'].replace('_',' ')}.",'E5/tables/fidelity.tsv|gates/G4.json','fidelity and H5',6)
@@ -192,12 +204,19 @@ def run(root,state,figures,gates,limitations):
         add(f"With {design['draws']} reference draws, two-sided mean tests double the smaller of the inclusive upper and lower tail proportions after including the observed statistic. We used the same reference bank for labels of a given size within a section. We sampled {design['boot']:,} bootstrap replicates, resampling sections when at least three contributed and label placements otherwise. Intervals are percentile intervals. They are conditional on the observed reference banks and the winning class. No multiplicity correction was applied to the descriptive intervals.",'design.json','draws, boot')
     if selection:
         add('We compared unrestricted randomization (N0), model-based regrowth (N1), rigid relocation (N2), translation with reflection at bounding-box edges (N3) and disjoint local pairs with random sign flips (N4). For N3 we shifted each available synthetic mask separately. Matching used standardized contact and neighbouring foreign expression. Sensitivity conditions included local dispersal, placement of real templates, boundary swaps and altered type eligibility where possible. Variogram matching (N5) was a stretch analysis and was not run. We added Poisson increments scaled to the mean of each cell and its graph neighbours for a seeded subset of intrinsic genes. A relocated mask retained any overlapping injected counts.','design.json|E4/tables/selection.json','nulls and power')
+    if len(fidelity):
+        first = fidelity.iloc[0]
+        add(f"In the expanded PEtracer specimen we connected cells sharing an ancestor within ten days in the collapsed tree. Spatial edges joined malignant cells within 100 μm in a section. We omitted isolates and evaluated raw-count Moran statistics with {first.draws:,} permutations, controlling the false discovery rate across genes. The study-specific local analysis matched cells from different families within that radius on proximity, heterotypic contact and neighbouring foreign expression. Swaps were restricted to disjoint pairs. We repeated the lineage analysis at higher observed-site coverage.",'E5/tables/fidelity.tsv|design.json','D2 local permutations')
     add('### Decision rules')
     add('Compactness required a median within-clone fraction of at least 0.5 for labels with at least 25 members in two datasets. The primary error endpoint pooled sizes of 100 or more on released tissue, preferring T2 to T1. It used the larger rejection rate across foreign genes and scores, switching to the highest intrinsic third only when foreign references were unavailable throughout. Support required at least 15% rejection on two platforms. Refutation required at most 7.5% throughout at least two platforms. Mechanism required two predicted contrasts whose intervals excluded zero. Calibration required 3–7% across platforms and perturbations, with 2–10% classified as approximate. Power at size 100 and a 20% increment ranked qualifying methods. Re-analysis required successful fidelity and at least five reproduced calls. Loss of 25% in a qualifying study supported change. Missing endpoints were left unevaluated.','design.json','protocol thresholds')
     add('## Data and code availability')
     if len(adm):
         for r in adm.itertuples():
             add(f"**{r.dataset}** · {r.source} · {r.status.replace('_',' ')}"+(f" ({r.reason.replace('_',' ')})" if r.reason else '')+'.','admission.tsv',r.dataset)
+    if len(valid) and 'S1' in set(valid.dataset):
+        add('The lung reference from Dong et al. was obtained from CELLxGENE under CC BY 4.0. We grouped its annotations into broad cell types and transferred labels to the spatial sections.','admission.tsv','S1')
+    if len(valid) and 'S3' in set(valid.dataset):
+        add('The processed tissue arrays from Wang et al. were obtained from the Zenodo release listed above under CC BY 4.0. We converted available matrices to section-level objects.','admission.tsv','S3')
     add('The local package contains the controller, version pins, configurations, gate decisions, figure tables and claim ledger. Raw deposits are excluded. Public availability of a deposit does not establish permission to redistribute derivatives. No submission or public data deposit was made.')
     pins = dict(s.split('==',1) for s in (base/'versions.txt').read_text().splitlines() if '==' in s)
     add('Analysis packages included '+', '.join(k+' '+pins[k] for k in ['numpy','scipy','pandas','anndata','matplotlib'] if k in pins)+'. The full environment is recorded in requirements.txt.','versions.txt','named analysis packages')
