@@ -406,5 +406,198 @@ def load_darlin(root, files):
                           "BMKMANU S3000 kept as a distinct platform.")
 
 
+# Published cell state lookup. Read as plain text at commit c2fa7568ee48a9e35bbc6ecd88378c6768b23e00.
+# github.com/mattjones315/KPSpatial-release, Figure3/scripts/compute_slidetags_plasticities.py
+TUMOUR_STATES = {"AT1-like","AT2-like","Ciliated cell","Club cell","Early EMT","Early gastric",
+                 "Endoderm-like","Gastric-like","High-plasticity cell state","Late gastric",
+                 "Neuronal-like","Pre-EMT"}
+
+
+def _kp_section(path, handle, meta):
+    """Treat tumour masks as eligibility annotations, never as clone labels."""
+    tags = "/slidetags/" in path
+    if tags:
+        match = re.search(r"Layer(\d+)\.Puck(\d+)", path)
+        if not match:
+            raise ValueError(f"Unknown Slide-tags puck: {path}")
+        sid = "L%s_Puck%s"%match.groups()
+    else:
+        sid = Path(path).name.removesuffix("_adata.h5ad")
+    mouse = meta.loc[sid,"Mouse"]
+    with h5py.File(handle,"r") as f:
+        ob = ad.io.read_elem(f["obs"])
+        xy = np.asarray(ad.io.read_elem(f["obsm/spatial"]),dtype=float)
+        x = ad.io.read_elem(f["X"]).tocsr()
+        genes = ad.io.read_elem(f["var"]).index
+    keep = np.isfinite(xy).all(1)
+    if not keep.any():
+        raise AdmissionError("missing_coordinates",f"{sid} lacks positioned measurements")
+    selected = ob.loc[keep].copy()
+    if tags:
+        selected["eligible"] = selected.cell_type.isin(TUMOUR_STATES)
+        selected["cell_subtype"] = selected.cell_type
+        selected["cell_type"] = selected.cell_type.astype(str).where(~selected.eligible, "Malignant")
+    else:
+        selected["eligible"] = selected.tumor.astype(str).str.lower().eq("true")
+        selected["cell_type"] = np.where(selected.eligible,"Malignant","unassigned")
+    cols = ["cell_type","eligible","cell_subtype","tumor","tumor_id","tumor_boundary","targetsite"]
+    # Preserve puck coordinates using the nominal pixel-to-micron calibration.
+    scale = 1.0 if tags else (.647 if sid.startswith("Curio") else .65)
+    a = section(x[keep], genes, xy[keep]*scale, selected[[c for c in cols if c in selected]],
+                "D4", sid, mouse, "Slide-tags" if tags else "bead array")
+    a.uns["pixel_scale_um"] = scale
+    a.uns["pixel_scale_source"] = ("CellBender coordinate tables x_um, y_um" if tags else
+                                   "Takara Seeker support article 137541" if sid.startswith("Curio")
+                                   else "https://pmc.ncbi.nlm.nih.gov/articles/PMC11564109/")
+    return a, dict(puck=sid, mouse=mouse, platform=a.uns["platform"], source_n=len(ob),
+                   nonfinite_positions=int((~keep).sum()), tumour_labels=ob.tumor_id.nunique(),
+                   subclone_column=any(c in ob for c in ["subclone","clone","clone_id","subclone_id"]),
+                   pixel_size_um=scale)
+
+
+def load_kp(root, archive, meta):
+    import io
+    import tarfile
+    import tempfile
+    import shutil
+    sections, diagnostics, inventory = [], [], []
+    tables = root / "results/DATA/tables"
+    temp = root / "data/processed/D4"
+    temp.mkdir(exist_ok=True, parents=True)
+    metadata = None
+    with tarfile.open(archive, "r|gz", bufsize=2**20) as tar:
+        for member in tar:
+            if not member.isfile():
+                continue
+            path = member.name
+            inventory.append((path,member.size))
+            if path == "KPSpatial_Data/KPSpatial_meta.tsv":
+                metadata = pd.read_csv(io.BytesIO(tar.extractfile(member).read()), sep="\t",index_col="Puck")
+                continue
+            # Merged layers and CellBender intermediates duplicate observations.
+            if not re.fullmatch(
+                    r"KPSpatial_Data/(slideseq/expression/[^/]+_adata|"
+                    r"slidetags/expression/adata_slidetags\.Layer\d+\.Puck\d+)\.h5ad",path):
+                continue
+            if metadata is None or member.size > shutil.disk_usage(temp).free:
+                raise AdmissionError("size","Archive order or unpacked size precludes streaming")
+            if "/slideseq/" in path and Path(path).name.removesuffix("_adata.h5ad") not in metadata.index:
+                continue
+            # No archive member name is used as an extraction destination.
+            with tempfile.TemporaryFile(dir=temp) as stream:
+                shutil.copyfileobj(tar.extractfile(member),stream,2**20)
+                stream.seek(0)
+                a, info = _kp_section(path, stream, metadata)
+                diagnostics.append(info)
+                sections.append(persist(root,a))
+                del a
+    pd.DataFrame(inventory,columns=["path","bytes"]).to_csv(tables/"D4_inventory.tsv",sep="\t",index=False)
+    pd.DataFrame(diagnostics).to_csv(tables/"D4_pucks.tsv",sep="\t",index=False)
+    n_seq = sum(q["platform"]=="bead array" for q in sections)
+    n_tags = sum(q["platform"]=="Slide-tags" for q in sections)
+    flags = ["no_clone_labels","nominal_pixel_scale","unpaired_tumours"]
+    if abs(n_seq/44-1)>.1 or n_tags!=5:
+        flags.append("count_mismatch")
+    if any(q["subclone_column"] for q in diagnostics):
+        raise ValueError("New subclone column requires schema validation")
+    kp_audit(root, archive)
+    return kp_summary(root, sections, flags, meta, n_seq, n_tags)
+
+
+def kp_summary(root, sections, flags, meta, n_seq, n_tags):
+    return summary(root, "D4", sections, flags, source="10.5281/zenodo.19771804",
+                   version=meta["id"], licence=meta["metadata"]["license"]["id"],
+                   eligible_population="tumour-positive beads; annotated malignant states on Slide-tags",
+                   checks=f"Slide-seq {n_seq}/44 and Slide-tags {n_tags}/5 arrays. "
+                          "Tumour IDs are local to pucks. Shared mouse does not establish a tumour match. "
+                          "No released subclone labels. No tumour with two lineageGrp values supported "
+                          "by 100 tumour-positive beads each. Slide-seq uses nominal pixel scales. "
+                          "Slide-tags x_um/y_um coordinates verified. Dropouts have no positions.")
+
+
+def kp_audit(root, archive):
+    """Measure assignment completeness and check released barcode group fields."""
+    import tarfile
+    import io
+    out = root / "results/DATA/tables"
+    temp = root / "data/processed/D4"
+    coords = {}
+    with tarfile.open(archive, "r|gz", bufsize=2**20) as tar:
+        for member in tar:
+            path = member.name
+            if not member.isfile() or not path.startswith("KPSpatial_Data/slide"):
+                continue
+            if path.endswith("_allele_table.tsv"):
+                t = pd.read_csv(io.BytesIO(tar.extractfile(member).read()), sep="\t",
+                                usecols=lambda v: v in ("cellBC","lineageGrp"),dtype="str")
+                label = Path(path).name.removesuffix("_allele_table.tsv")
+                if "lineageGrp" in t and re.fullmatch(r"[a-zA-Z0-9_]+", label):
+                    distinct = t.drop_duplicates()
+                    if distinct.cellBC.duplicated().any():
+                        raise ValueError(f"{label} has conflicting group IDs")
+                    distinct.set_index("cellBC").to_csv(temp/(label+".tsv"),sep="\t")
+            if "/cellbender/coordinates_df_kptracer_" in path and path.endswith(".txt"):
+                t = pd.read_csv(io.BytesIO(tar.extractfile(member).read()),sep=" ",index_col=0)
+                library = path.split("_")[-1].removesuffix(".txt")
+                coords[library] = t.set_index("cell_bc")[["x_um","y_um"]]
+                if not re.fullmatch(r"L\d+", library):
+                    raise ValueError("Invalid library ID")
+                coords[library].to_csv(temp/(library+".tsv"),sep="\t")
+    audit_labels_and_positions(root)
+
+
+def audit_labels_and_positions(root):
+    """Distinguish integration groups from tumour subclones; inspect positional coverage."""
+    from scipy.spatial import cKDTree
+    out = root / "results/DATA/tables"
+    temp = root / "data/processed/D4"
+    labels, positions = [], []
+    for path in sorted(temp.glob("*.h5ad")):
+        sid = path.stem
+        a = ad.read_h5ad(path, backed="r")
+        obs = a.obs.copy()
+        xy = a.obsm["spatial"].copy()
+        a.file.close()
+        labels_name = sid
+        if sid.startswith("L"):
+            layer, puck = sid.split("_")
+            labels_name = f"{puck}_Layer{layer[1:]}"
+            libs = obs.index.str.split(".",regex=False).str[0]
+            for lib in pd.unique(libs):
+                if not re.fullmatch(r"L\d+",lib):
+                    raise ValueError(f"{sid} invalid library")
+                df = pd.read_csv(temp/(lib+".tsv"),sep="\t",index_col=0)
+                table = df.dropna().to_numpy()
+                dist, selected = cKDTree(table).query(xy[libs==lib])
+                if dist.max() > 1e-5:
+                    raise ValueError(f"{lib} coordinates disagree with x_um/y_um")
+                present = np.zeros(len(table),dtype=bool)
+                present[selected] = True
+                radius = np.linalg.norm(table-np.median(table,axis=0),axis=1)
+                inside = radius <= np.median(radius)
+                positions.append(dict(puck=sid,library=lib,n=len(df),assigned=len(table),
+                                      lost=len(df)-len(table),estimated_fraction=len(table)/len(df),
+                                      released=len(dist),max_delta_um=dist.max(),
+                                      retained_inner=present[inside].mean(),
+                                      retained_outer=present[~inside].mean()))
+        t = pd.read_csv(temp/(labels_name+".tsv"),sep="\t",index_col=0,dtype="str")
+        groups = t.lineageGrp.reindex(obs.index)
+        eligible = obs.eligible & obs.tumor_id.ne("non-tumor")
+        counts = pd.crosstab(obs.tumor_id[eligible],groups)
+        qualifying = int(((counts >= 100).sum(axis=1)>=2).sum())
+        labels.append(dict(puck=sid,groups=t.lineageGrp.nunique(),
+                           unique_barcodes=len(t),overlap=int(groups.notna().sum()),
+                           eligible_groups=groups[eligible].nunique(),two_groups_ge_100=qualifying,
+                           max_second_group=max((sorted(r,reverse=True)[1] if len(r)>1 else 0
+                                                 for r in counts.to_numpy()),default=0)))
+    pd.DataFrame(positions).to_csv(out/"D4_assignment.tsv",sep="\t",index=False)
+    pd.DataFrame(labels).to_csv(out/"D4_lineage_groups.tsv",sep="\t",index=False)
+    if any(r["two_groups_ge_100"] for r in labels):
+        raise ValueError("Check integration groups against released tumour clade labels")
+
+
+
+
+
 
 

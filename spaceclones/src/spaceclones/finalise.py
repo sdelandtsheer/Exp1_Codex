@@ -52,7 +52,9 @@ def run(root,state,cfg):
         p = base/name
         return json.loads(p.read_text(encoding='utf8')) if p.exists() else {}
     attempt('metadata',lambda:metadata(root,state,cfg))
-    from . import viz
+    from . import viz,supplement
+    attempt('geometry_strata',lambda:supplement.geometry(root,cfg['seed']))
+    attempt('nuclear_pairs',lambda:supplement.paired(root,cfg['seed']))
     if (base/'E0/tables/summary.tsv').exists():
         attempt('Fig1',lambda:viz.toy(root))
     if (base/'E1/tables/clone_geometry.parquet').exists() or (base/'E2/tables/spillover.tsv').exists():

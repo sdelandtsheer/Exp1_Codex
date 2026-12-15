@@ -1,0 +1,16 @@
+{
+  "dataset": "S2",
+  "status": "admitted_with_flags",
+  "reason": "",
+  "flags": "reference_in_situ,some_sections_untyped",
+  "platform": "Xenium",
+  "source": "GSE243168, GSE243275",
+  "version": "See MANIFEST.tsv",
+  "licence": "none stated",
+  "sections": 3,
+  "cells": 428804,
+  "eligible": 239832,
+  "eligible_population": "all, malignant",
+  "clones": "",
+  "checks": "First two replicates have supervised annotations. Flex counts lack matched cell-type labels. Remaining section untyped."
+}

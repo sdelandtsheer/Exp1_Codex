@@ -1,0 +1,16 @@
+{
+  "dataset": "S5",
+  "status": "rejected",
+  "reason": "access",
+  "flags": "",
+  "platform": "",
+  "source": "http://pklab.org/peterk/cellAdmix/",
+  "version": "",
+  "licence": "none stated",
+  "sections": "",
+  "cells": "",
+  "eligible": "",
+  "eligible_population": "",
+  "clones": "",
+  "checks": "Web challenge on processed data listing; no script executed"
+}

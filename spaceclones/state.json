@@ -15,18 +15,84 @@
       "note": "Conservative reference wall plus measured port CPU. See checks.tsv."
     },
     "DATA": {
-      "status": "running",
       "attempts": 1,
-      "started": "2026-12-15T21:00:24.424460+00:00"
+      "status": "done",
+      "core_hours": 12.131055573333333,
+      "interruptions": 0,
+      "started": "2026-12-15T21:00:24.424460+00:00",
+      "note": "12 admission decisions (conservative CPU bound for concurrent admission)",
+      "finished": "2026-12-15T22:01:03.741118+00:00"
+    },
+    "G0": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 4.774305555555556e-05,
+      "interruptions": 0,
+      "started": "2026-12-15T22:01:03.742902+00:00",
+      "note": "FULL",
+      "finished": "2026-12-15T22:01:04.279231+00:00"
+    },
+    "E1": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0024696180555555556,
+      "interruptions": 0,
+      "started": "2026-12-15T22:01:04.280844+00:00",
+      "note": "166 primary clone records",
+      "finished": "2026-12-15T22:01:15.924889+00:00"
+    },
+    "G1": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 1.3020833333333334e-05,
+      "interruptions": 0,
+      "started": "2026-12-15T22:01:15.925969+00:00",
+      "note": "transplant",
+      "finished": "2026-12-15T22:01:16.007786+00:00"
+    },
+    "E2": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.010733506944444445,
+      "interruptions": 0,
+      "started": "2026-12-15T22:01:16.008728+00:00",
+      "note": "23 sections with evaluable foreign signals",
+      "finished": "2026-12-15T22:02:14.080837+00:00"
+    },
+    "E3": {
+      "attempts": 0,
+      "status": "running",
+      "core_hours": 0,
+      "interruptions": 0,
+      "started": "2026-12-15T22:02:14.081980+00:00",
+      "note": ""
     }
   },
   "flags": {
     "toy_env_drift": false,
-    "toy_port_failed": false
+    "toy_port_failed": false,
+    "synthetic_shapes_only": false,
+    "no_foreign_genes": false,
+    "corrections_sufficient": "not_evaluable",
+    "null_quality": "not_evaluable",
+    "selected_null": null,
+    "too_conservative": "not_evaluable",
+    "preempted": false
   },
-  "updated": "2026-12-15T21:45:57.711510+00:00",
+  "updated": "2026-12-15T22:02:14.081988+00:00",
   "budget": {
-    "core_hours_used": 0.1318638888888889,
-    "wall_hours_used": 0.8634960036111111
-  }
+    "core_hours_used": 12.276183351111111,
+    "wall_hours_used": 1.1347100252777778
+  },
+  "cache_tag": "",
+  "verdicts": {
+    "H1": "refuted",
+    "H2": "not_evaluable",
+    "H3": "not_evaluable",
+    "H4": "not_evaluable",
+    "H5": "not_evaluable"
+  },
+  "direction": null,
+  "outcome": null,
+  "route": "FULL"
 }

@@ -1,0 +1,8 @@
+# Git on Windows also matches the parent data/ exclusion to uppercase DATA.
+!/results/DATA/
+!/results/DATA/tables/
+!/results/DATA/tables/**
+/results/DATA/logs/
+/data/
+*.nbc
+*.nbi

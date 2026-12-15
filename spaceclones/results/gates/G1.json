@@ -1,0 +1,24 @@
+{
+  "question": "Do observed clones form compact patches?",
+  "sources": [
+    "E1/tables/clone_geometry.parquet"
+  ],
+  "thresholds": "At least 25 members. Median \u22650.5 in two datasets, or <0.2 in all imaging datasets.",
+  "inputs": [
+    {
+      "dataset": "D2",
+      "clones": 131,
+      "sections": 8,
+      "median": 0.0799575015595758,
+      "lo": 0.053922115806785284,
+      "hi": 0.12617257176186863,
+      "borderline": false,
+      "imaging": true
+    }
+  ],
+  "verdicts": {
+    "H1": "refuted"
+  },
+  "branch": "transplant",
+  "borderline": false
+}

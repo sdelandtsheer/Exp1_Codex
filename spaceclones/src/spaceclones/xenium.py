@@ -223,6 +223,26 @@ def attach_nuclei(root, config, dataset, gsm, source):
     return census
 
 
+def _optional_nuclei(root, config, dataset, gsm, entries):
+    """Attempt the nuclear sensitivity analysis without dropping usable cells."""
+    completed = root / "results/DATA/tables" / f"{dataset}_{gsm}_nuclear.json"
+    try:
+        if dataset == "S1":
+            tx = next(e for e in entries if e["name"].endswith("_transcripts.parquet.gz"))
+            source = download(root, config, dataset, tx)
+        else:
+            archive = next(e for e in entries if e["name"].endswith("_outs.zip"))
+            source = _member(root, config, dataset, archive, "transcripts.parquet")
+        attach_nuclei(root, config, dataset, gsm, source)
+        return True
+    except (AdmissionError, StopIteration) as exc:
+        if completed.exists():
+            # A replay must not silently lose a previously available arm.
+            raise
+        _log(root, dataset, f"{gsm} nuclear arm unavailable: {exc}")
+        return False
+
+
 class _ZipTail(io.BytesIO):
     """Expose the end of a remote ZIP in its original byte coordinates."""
     def __init__(self, data, size):
@@ -530,6 +550,7 @@ def _record(root, dataset, records, flags, reason, extra_source="", licence="non
 def admit(root, config, dataset):
     groups = plan(root, config, dataset)
     records = []
+    flags = []
     if dataset == "S1":
         refs = {}
         for gsm, entries in groups.items():
@@ -541,11 +562,9 @@ def admit(root, config, dataset):
                 refs[tissue] = _reference(_fetch_reference(root, config, tissue), refpath)
             records.append(_materialise(root, dataset, gsm, "Xenium", _s1(paths), config,
                                          reference=(tissue, refs[tissue])))
-            marker = root / "results/DATA/tables" / f"{dataset}_{gsm}_nuclear.json"
-            if marker.exists():
-                tx = next(e for e in entries if e["name"].endswith("_transcripts.parquet.gz"))
-                attach_nuclei(root, config, dataset, gsm, download(root, config, dataset, tx))
-        return _record(root, dataset, records, ["celltype_transferred"],
+            if not _optional_nuclei(root, config, dataset, gsm, entries):
+                flags.append("missing_nuclear_arm")
+        return _record(root, dataset, records, ["celltype_transferred", *flags],
                        "Correlation to broad-type centroids from matched study snRNA-seq. "
                        "Tissue-level reference. No per-donor matching.",
                        "; CELLxGENE " + REFERENCE, S1_LICENCE)
@@ -553,12 +572,9 @@ def admit(root, config, dataset):
         for gsm, entries in groups.items():
             data, labels = _s2(root, config, entries)
             records.append(_materialise(root, dataset, gsm, "Xenium", data, config, labels=labels))
-            marker = root / "results/DATA/tables" / f"{dataset}_{gsm}_nuclear.json"
-            if marker.exists():
-                archive = next(e for e in entries if e["name"].endswith("_outs.zip"))
-                tx = _member(root, config, dataset, archive, "transcripts.parquet")
-                attach_nuclei(root, config, dataset, gsm, tx)
-        return _record(root, dataset, records, ["reference_in_situ"],
+            if not _optional_nuclei(root, config, dataset, gsm, entries):
+                flags.append("missing_nuclear_arm")
+        return _record(root, dataset, records, ["reference_in_situ", *flags],
                        "First two replicates have supervised annotations. "
                        "Flex counts lack matched cell-type labels. Remaining section untyped.")
     if dataset == "S3":

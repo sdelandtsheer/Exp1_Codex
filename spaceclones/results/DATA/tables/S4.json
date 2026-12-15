@@ -1,0 +1,16 @@
+{
+  "dataset": "S4",
+  "status": "admitted_with_flags",
+  "reason": "",
+  "flags": "first_eight_by_size_rule,no_celltypes",
+  "platform": "CosMx",
+  "source": "GSE277080",
+  "version": "See MANIFEST.tsv",
+  "licence": "none stated",
+  "sections": 8,
+  "cells": 1556336,
+  "eligible": 1556336,
+  "eligible_population": "all",
+  "clones": "",
+  "checks": "Matched metadata by FOV and cell number. Selected sorted GEO sample IDs. No dissociated type reference in this series."
+}

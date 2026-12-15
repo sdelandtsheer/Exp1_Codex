@@ -1,0 +1,12 @@
+name	url	version	size	sha256
+GSE327939_filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327939/suppl/filelist.txt	GSE327939	653	131dc92cce0109af59ab7715ceaee9c0974b6718d2df74ae89a7188e3f1c697c
+GSE326431_filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE326nnn/GSE326431/suppl/filelist.txt	GSE326431	285	fde6655cad5cfb5361509ba2ecc71ba295b5fcb0dc55799bd3725a549c7e86ef
+GSE327687_filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327687/suppl/filelist.txt	GSE327687	459	59fc568149011b30b87a11d09c70a71290dedb9b72fc4eaaa25c3387ba543487
+GSM9631180_YK184_Right_inferior_E15_5_AlleleColonies.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9631nnn/GSM9631180/suppl/GSM9631180_YK184_Right_inferior_E15_5_AlleleColonies.txt.gz	03/30/2026 14:21:00	137961	a87da11227b98cfa2e3c45ceeb0ec67a91b45cee587c050d4c2c1f748ba64222
+GSM9631180_YK184_Right_inferior_E15_5_AlleleAnnotations.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9631nnn/GSM9631180/suppl/GSM9631180_YK184_Right_inferior_E15_5_AlleleAnnotations.txt.gz	03/30/2026 14:21:00	99411	69f073e4b3416d00cd27392b2e782a210f6e8c55d7f2608e8e969081bcbd49af
+GSM9777581_HCC3_TA.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9777nnn/GSM9777581/suppl/GSM9777581_HCC3_TA.txt.gz	06/01/2026 10:29:40	21730	d74c3aee6a9a8fc7b73be432e02a8abee9fd3a719d39b1df919d769fa36fce79
+GSM9777582_HCC4_TA.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9777nnn/GSM9777582/suppl/GSM9777582_HCC4_TA.txt.gz	06/01/2026 10:29:40	23296	58f90401dc41b436cfe9f9f787325aaa3c58e0559b0351fb3c16a5723a5d60dd
+GSM9777583_HCC5_TA.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9777nnn/GSM9777583/suppl/GSM9777583_HCC5_TA.txt.gz	06/01/2026 10:29:40	52527	5de4b8eef9c6b32a70c22fdae3151e8ebf2681ae3cbf1a7d2edf14154a764e7e
+GSM9777580_HCC2_TA.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9777nnn/GSM9777580/suppl/GSM9777580_HCC2_TA.txt.gz	06/01/2026 10:29:40	100525	37834b22b37b7f45707ec68835e2cefd7d4b4e8315cfa8507cc0c85724c1272c
+GSM9777584_HCC6_TA.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9777nnn/GSM9777584/suppl/GSM9777584_HCC6_TA.txt.gz	06/01/2026 10:29:40	222943	3dc5d148bc7fde502034bb43b693185db67703cc4f3979acb6dc7e2eaf5d4118
+GSM9777579_HCC1_TA.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9777nnn/GSM9777579/suppl/GSM9777579_HCC1_TA.txt.gz	06/01/2026 10:29:39	75710	a6d5b865ac06dc10e655e1622b869ca6196f1f95a95ee27dc4018e8edf5b94c6

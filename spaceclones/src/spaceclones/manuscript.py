@@ -111,15 +111,34 @@ def run(root,state,figures,gates,limitations):
         add(' '.join(f"{r['dataset']} contributed {r['clones']:,} qualifying clone records in {r['sections']} sections. Its median fraction of same-clone neighbours was {r['median']:.3f} ({r['lo']:.3f}–{r['hi']:.3f})." for r in geometry)+
             f" The compactness hypothesis was {v['H1'].replace('_',' ')}."+
             (' The interval overlaps a decision threshold.' if gates[1]['borderline'] else ''),'gates/G1.json','inputs, all primary rows',2)
+    strata = table('E1/tables/geometry_strata.tsv')
+    if len(strata):
+        pooled = strata.query('dataset=="D2" and graph=="released" and confidence=="all"')
+        alt = strata.query('dataset=="D2" and graph=="knn6" and confidence=="all" and group=="pooled"')
+        if len(pooled)==3 and len(alt):
+            tumour = pooled[pooled.group=='seeded tumour'].iloc[0]
+            clade = pooled[pooled.group=='tree clade'].iloc[0]
+            add(f"Label definition mattered. Across {clade.samples} mice, the {clade.observations} tree clades had a median same-label fraction of {clade['median']:.1%} ({clade.lo:.1%}–{clade.hi:.1%}). The {tumour.observations} whole-tumour records had a median of {tumour['median']:.1%} ({tumour.lo:.1%}–{tumour.hi:.1%}). Their median sizes were {clade.median_size:,.1f} and {tumour.median_size:,.0f} members, respectively. These descriptive contrasts confound lineage definition with group size. The pooled median was {alt.iloc[0]['median']:.1%} using the alternative neighbour graph.",'E1/tables/geometry_strata.tsv','D2 all labels, released and knn6','Extended geometry')
+            add('![Neighbour sharing as a function of size](../results/E1/figures/geometry_by_size.png)')
+            add('**Extended geometry.** Points are observed labels. Distinct clades can be nested and repeated sections can sample the same tumour. The denominator includes neighbours outside the eligible population.','E1/tables/geometry_by_size.tsv','all rows','Extended geometry')
     if len(spill):
         released = spill.loc[spill.segmentation=='released']
         add(' '.join(f"{ds} had a median foreign-count fraction of {pd.to_numeric(g.foreign_share).median():.2%} across {len(g)} sections." for ds,g in released.groupby('dataset'))+
             ' The slope against neighbouring counts is descriptive. It cannot distinguish molecule transfer from biological co-expression or errors in cell labels.','E2/tables/spillover.tsv','released by dataset',2)
+        paired = table('E2/tables/nuclear_pairs.tsv')
+        if len(paired):
+            pairs = paired.query('dataset=="S1"')
+            if len(pairs):
+                rho = pairs[pairs.feature=='effective_rho'].iloc[0]
+                share = pairs[pairs.feature=='foreign_share'].iloc[0]
+                add(f"Restricting lung measurements to nuclear transcripts reduced the neighbour-count slope in {rho.lower} of {rho.sections} sections. The mean paired change was {rho.mean_difference:.3f} ({rho.lo:.3f} to {rho.hi:.3f}). Yet the foreign fraction decreased in only {share.lower} of those sections. Its mean paired change was {100*share.mean_difference:.3f} percentage points ({100*share.lo:.3f} to {100*share.hi:.3f}). The restriction also changes detection depth and the relative abundance of nuclear RNA.",'E2/tables/nuclear_pairs.tsv','S1 by feature, descriptive paired section bootstrap',2)
     if geometry or len(spill):
         fig(2,f"Clonal neighbourhoods and foreign signals. Clustering uses {sum(s['clones'] for s in geometry):,} clone records meeting the size criterion. The expression analysis uses {len(spill)} section-by-segmentation records. Marker fractions are stratified by contact with other cell types. Intervals for pooled curves resample sections.",'gates/G1.json|E2/tables/spillover.tsv' if len(spill) else 'gates/G1.json','primary geometry and foreign marker rows')
     check = table('E3/tables/instrument_check.tsv')
     if len(check):
         add('### Null labels on observed tissue')
+        if v['H1']=='refuted':
+            add('We interpret the growth-model placements as hypothetical compact clones. The primary generator instead transported measured shapes onto eligible tissue. Its results are conditional on finding an acceptable location.','gates/G1.json','branch and compactness',3)
         add(f"Of {len(check)} section–test combinations, {int(check.passed.sum())} met the scattered-label calibration criterion. We excluded the others. This screen conditions the benchmark on acceptable performance under dispersed labels. It cannot certify performance for a compact clone.",'E3/tables/instrument_check.tsv','all rows',3)
     if primary:
         src = 'gates/G2.json'
@@ -178,6 +197,10 @@ def run(root,state,figures,gates,limitations):
         for c in changes:
             add(f"Of {c['calls']} reproduced calls in {c['study']}, {c['fraction']:.1%} were not supported by this analysis under a geometry-preserving null. Independent validation remains informative.",'gates/G4.json',c['study'],6)
     add('## Discussion')
+    if v['H1']=='refuted':
+        add('The compact patches used in the simulation poorly represented the typical observed clade. This limits the external validity of the largest simulated rejection rates. A low same-label fraction can coexist with clustering on a larger scale. A lineage spread across a tumour region can encounter a distinct microenvironment even when most immediate neighbours belong to other lineages.','gates/G1.json','observed compactness',2)
+    if len(check):
+        add('Discrete p-values limit the interpretation of a small number of adjusted discoveries. With the chosen Monte Carlo resolution, the two-sided mean test cannot attain a p-value below 0.01. The range test cannot cross its original strict Bonferroni threshold when more than 120 genes are tested. Marginal calibration and adjusted discovery counts answer different questions.','design.json|E3/tables/instrument_check.tsv','MC resolution and T3 shuffles')
     add('The scattered-label control asks whether randomly selected cells are unusual. A compact lineage samples a different distribution of neighbourhoods. When counts vary over space, a test based on arbitrary cells can have a narrower reference distribution than a test based on equally clustered cells. Summing markers can amplify this difference by reducing the contribution of independent counting noise.')
     add('The distinction matters for interpretation of SpaceBar and PEtracer. A scrambled-label score and a phylogenetic autocorrelation describe different statistics. A rejection frequency for a single synthetic group cannot be directly substituted for either published error rate. The local comparison in SpaceBar illustrates how to check for a shared neighbourhood. Mitchel et al. address contamination at the molecule level, whereas smiDE models expression dependence. Neither operation creates independent observations of the same lineage at different locations.',bib,'Kinsler, Koblan, Mitchel, Vasconcelos')
     add('The practical question is which counterfactual locations are credible. A relabelled patch may land in a biologically inaccessible compartment. A tightly matched comparison can instead discard nearly every cell in the patch interior. Both procedures change the population being compared. We recommend reporting match coverage, an empirical null and sensitivity to the size of the clone together.')

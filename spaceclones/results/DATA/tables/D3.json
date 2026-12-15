@@ -1,0 +1,16 @@
+{
+  "dataset": "D3",
+  "status": "rejected",
+  "reason": "missing_counts",
+  "flags": "",
+  "platform": "bead array",
+  "source": "GSE327939; GSE326431; GSE327687",
+  "version": "",
+  "licence": "none stated",
+  "sections": "",
+  "cells": "",
+  "eligible": "",
+  "eligible_population": "",
+  "clones": "",
+  "checks": "8 allele/lineage tables. No spatial expression matrix or coordinates."
+}

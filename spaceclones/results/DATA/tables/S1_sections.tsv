@@ -1,0 +1,9 @@
+section_id	platform	cells	genes	eligible	eligible_population
+GSM9509134	Xenium	67763	5001	20993	malignant
+GSM9509135	Xenium	219387	5001	4955	malignant
+GSM9509136	Xenium	64937	5001	4334	malignant
+GSM9509137	Xenium	64872	5001	8893	malignant
+GSM9509138	Xenium	36973	5001	27	malignant
+GSM9509139	Xenium	78955	5001	8970	malignant
+GSM9509140	Xenium	71776	340	10230	malignant
+GSM9509141	Xenium	55247	340	9584	malignant

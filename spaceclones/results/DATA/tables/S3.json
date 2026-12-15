@@ -1,0 +1,16 @@
+{
+  "dataset": "S3",
+  "status": "admitted_with_flags",
+  "reason": "",
+  "flags": "no_celltypes",
+  "platform": "CosMx, MERFISH/MERSCOPE, Xenium",
+  "source": "GSE308145, GSE308146, GSE308147, GSE308148; doi:10.5281/zenodo.16848917",
+  "version": "See MANIFEST.tsv",
+  "licence": "cc-by-4.0",
+  "sections": 18,
+  "cells": 4386999,
+  "eligible": 4386999,
+  "eligible_population": "all",
+  "clones": "",
+  "checks": "Matched GEO sample metadata with author-deposited processed H5AD by year, assay, panel and slide. No cell-type labels in matched Flex matrix series."
+}
