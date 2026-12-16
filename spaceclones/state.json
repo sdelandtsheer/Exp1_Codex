@@ -60,11 +60,38 @@
       "finished": "2026-12-15T22:02:14.080837+00:00"
     },
     "E3": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 2.3860633680555554,
+      "interruptions": 0,
+      "started": "2026-12-15T22:02:14.081980+00:00",
+      "note": "L2, 33 sections. See omissions and instrument diagnostics.",
+      "finished": "2026-12-16T00:47:57.530369+00:00"
+    },
+    "G2": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0002126736111111111,
+      "interruptions": 0,
+      "started": "2026-12-16T00:47:57.533144+00:00",
+      "note": "full",
+      "finished": "2026-12-16T00:47:58.605113+00:00"
+    },
+    "EL2": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0,
+      "interruptions": 0,
+      "started": "2026-12-16T00:49:31.888666+00:00",
+      "note": "See archived searches and screening log",
+      "finished": "2026-12-16T00:49:31.890903+00:00"
+    },
+    "E4": {
       "attempts": 0,
       "status": "running",
       "core_hours": 0,
       "interruptions": 0,
-      "started": "2026-12-15T22:02:14.081980+00:00",
+      "started": "2026-12-16T00:49:31.892677+00:00",
       "note": ""
     }
   },
@@ -73,22 +100,22 @@
     "toy_port_failed": false,
     "synthetic_shapes_only": false,
     "no_foreign_genes": false,
-    "corrections_sufficient": "not_evaluable",
+    "corrections_sufficient": false,
     "null_quality": "not_evaluable",
     "selected_null": null,
     "too_conservative": "not_evaluable",
-    "preempted": false
+    "preempted": true
   },
-  "updated": "2026-12-15T22:02:14.081988+00:00",
+  "updated": "2026-12-16T00:49:31.892702+00:00",
   "budget": {
-    "core_hours_used": 12.276183351111111,
-    "wall_hours_used": 1.1347100252777778
+    "core_hours_used": 14.662459392777777,
+    "wall_hours_used": 3.9229907791666663
   },
   "cache_tag": "",
   "verdicts": {
     "H1": "refuted",
-    "H2": "not_evaluable",
-    "H3": "not_evaluable",
+    "H2": "supported",
+    "H3": "inconclusive",
     "H4": "not_evaluable",
     "H5": "not_evaluable"
   },

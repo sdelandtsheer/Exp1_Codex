@@ -80,6 +80,30 @@ def benchmark(root, seed):
     if not (base/'clone_metrics.parquet').exists():
         return
     gate = json.loads((root/'results/gates/G2.json').read_text())
+    if (base/'masks.parquet').exists() and (base/'scale.json').exists():
+        from .benchmark import LEVELS
+        scale = json.loads((base/'scale.json').read_text())['level']
+        sizes,gens,target,cap = LEVELS[scale]
+        if gate['generator']=='fpp':
+            gens = list(dict.fromkeys('fpp' if g=='transplant' else g for g in gens))
+        sec = ['platform','dataset','section_id']
+        screen = pd.read_csv(base/'instrument_check.tsv',sep='\t')
+        plan = screen[sec].drop_duplicates().groupby(['dataset','platform'],sort=False).head(cap)
+        if scale=='L1':
+            first = plan.groupby('platform',sort=False).dataset.transform('first')
+            plan = plan[plan.dataset==first]
+        grid = pd.MultiIndex.from_product([gens,sizes],names=['generator','size']).to_frame(index=False)
+        plan = plan.merge(grid,how='cross').assign(planned=target)
+        dims = sec+['generator','size']
+        achieved = pd.read_parquet(base/'masks.parquet',columns=dims)
+        plan = plan.merge(achieved.groupby(dims).size().rename('placed'),on=dims,how='left')
+        plan['placed'] = plan.placed.fillna(0).astype(int)
+        plan['fraction'] = plan.placed/plan.planned
+        plan.to_csv(base/'placement_coverage.tsv',sep='\t',index=False)
+        p = plan.assign(represented=plan.placed>0,scheduled=1).groupby(['platform','generator','size'])
+        coverage = p[['planned','placed','scheduled','represented']].sum().reset_index()
+        coverage['fraction'] = coverage.placed/coverage.planned
+        coverage.to_csv(base/'placement_by_platform.tsv',sep='\t',index=False)
     frame = pd.read_parquet(base/'clone_metrics.parquet')
     frame = frame[frame.test.isin(['T1','T2']) & (frame['size']>=100)]
     if frame.empty:
@@ -93,6 +117,31 @@ def benchmark(root, seed):
         records.append(dict(platform=platform,generator=gen,gene_class=label,clones=len(part),
                             **pooled(part,seed)))
     pd.DataFrame(records).to_csv(base/'by_geometry.tsv',sep='\t',index=False)
+    # Compare identical endpoints on the same section and requested size.
+    # Independent random labels across generators cannot be paired by clone ID.
+    matched = []
+    for r in gate.get('inputs',{}).get('platforms',[]):
+        if r['state']!='released':
+            continue
+        x = raw[(raw.platform==r['platform'])&(raw.gene_class==r['gene_class'])]
+        by = x.groupby(['dataset','section_id','size','generator'])[['reject','genes']].sum()
+        common = (by.reject/by.genes).unstack().reindex(columns=['scattered',gate['generator'],'fpp'])
+        common.columns = ['scattered','primary','growth']
+        for col in ['scattered','growth']:
+            support = common[['primary',col]].dropna()
+            if support.empty:
+                continue
+            av = support.groupby(level=[0,1]).mean()
+            delta = (av['primary']-av[col]).to_numpy()
+            lo,hi = (np.nan,np.nan)
+            if len(av)>=3:
+                draws = np.random.default_rng(seed).choice(delta,(2000,len(av))).mean(1)
+                lo,hi = np.quantile(draws,[.025,.975])
+            matched.append(dict(platform=r['platform'],gene_class=r['gene_class'],alternative=col,
+                            sections=len(av),matched_sizes=len(support),primary=av['primary'].mean(),
+                            other=av[col].mean(),difference=delta.mean(),lo=lo,hi=hi))
+    if matched:
+        pd.DataFrame(matched).to_csv(base/'matched_geometries.tsv',sep='\t',index=False)
     subset = frame[frame.generator==gate['generator']]
     if subset.empty:
         return

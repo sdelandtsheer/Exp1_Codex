@@ -103,7 +103,7 @@ def run(root,state,cfg):
     (dest/'DEVIATIONS.md').write_text(dev,encoding='utf8')
     def key_number():
         if len(primary):
-            r=primary.iloc[0]
+            r=primary.sort_values(['sections','tests'],ascending=False).iloc[0]
             return f"On {r.platform}, {r.gene_class} rejection was {r.rate:.1%} (95% interval {r.lo:.1%}–{r.hi:.1%})."
         r=tsv('E0/tables/summary.tsv').query('arch=="regional" and genes==5 and kind=="10x" and rho==.1 and size==100 and method=="naive"').iloc[0]
         return f"In simulated regional tissue, rejection was {r.rate:.1%} (95% interval {r.lo:.1%}–{r.hi:.1%})."
@@ -126,6 +126,13 @@ def run(root,state,cfg):
             sections.append(md(pd.DataFrame(gate['inputs'])))
         elif i==2:
             sections.extend([md(e3),md(pd.DataFrame(g2.get('mechanism',[])))])
+            if (base/'E3/figures/primary_endpoints.png').exists():
+                sections.append('![Primary endpoints](../results/E3/figures/primary_endpoints.png)')
+                sections.append('Filled points show the larger rate used for the primary decision. Circles resample sections. '
+                                'Diamonds resample placements, conditional on the observed sections. '
+                                '[Endpoint table](../results/E3/tables/primary_endpoints.tsv).')
+                sections.append(f"Correction sufficiency was {flags.get('corrections_sufficient')}. "
+                                'Checks are limited to available measurement states.')
         else:
             sections.append(str(gate['inputs'].get('quality','No null evaluated.')))
     sections.append('## Experiment results')
@@ -144,7 +151,13 @@ def run(root,state,cfg):
             sections.append(attempt('toytable',lambda:md(tsv('E0/tables/summary.tsv').query(
                 'genes==5 and kind=="10x" and size==100 and rho==.1 and effect==0'))))
         if i==3:
+            placement = tsv('E3/tables/placement_by_platform.tsv')
+            if len(placement):
+                sections.append('Primary geometry by platform and size. Scheduled and represented count sections. '
+                                'Planned and placed count labels. [Coverage by section](../results/E3/tables/placement_coverage.tsv).')
+                sections.append(md(placement[placement.generator==gates[2].get('generator')]))
             for name,caption in [('discoveries','Adjusted discoveries and direction of marginal foreign calls'),
+                                 ('matched_geometries','Matched section and size comparisons across generators'),
                                  ('paired_sensitivity','Exploratory paired contrasts, separate from G2'),
                                  ('by_geometry','Generators by gene class and platform'),
                                  ('interaction_summary','Neighbour interactions per null label')]:

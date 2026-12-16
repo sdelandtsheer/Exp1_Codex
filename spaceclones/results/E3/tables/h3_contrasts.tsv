@@ -1,0 +1,3 @@
+contrast	n_sections	difference	lo	hi	predicted	borderline
+foreign minus intrinsic	8	-0.13116868400149106	-0.16128169368530465	-0.08888623561925817	False	False
+released minus nuclear	4	0.06615744277335453	0.02560453046362667	0.10033697587025316	True	False

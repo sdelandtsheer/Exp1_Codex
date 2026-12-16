@@ -53,7 +53,7 @@ def build(root,proofs=None):
                 y += h+10
                 continue
             heading = block.startswith('#')
-            cap = block.startswith(('**Figure','**Extended geometry'))
+            cap = block.startswith(('**Figure','**Extended '))
             size = 21 if block.startswith('# ') else 16 if block.startswith('## ') else 12 if heading else 9 if cap else 10.5
             text = re.sub(r'\[([^]]+)\]\([^)]+\)',r'\1',block.lstrip('# ')).replace('*','')
             font = FontProperties(family='DejaVu Sans' if heading or cap else 'DejaVu Serif',

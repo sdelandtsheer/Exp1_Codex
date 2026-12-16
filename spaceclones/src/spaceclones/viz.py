@@ -138,6 +138,12 @@ def benchmark(root):
     b.set_ylim(len(summary)-.5,-.5)
     b.tick_params(axis='y',labelsize=9)
     a.tick_params(axis='y',labelsize=9)
+    if summary.max().max()>=100:
+        b.set_xscale('asinh',linear_width=1)
+        ticks = [x for x in [0,1,10,100,1000,5000,10000] if x<=summary.max().max()]
+        b.set_xticks(ticks,[f'{x:,}' for x in ticks])
+        b.minorticks_off()
+        b.set_xlim(-.35,summary.max().max()*1.65)
     b.set_xlabel('BH discoveries per clone   ·   dot median, bar 90th percentile')
     c.plot([0,1],[0,1],ls='--',c=GRAY)
     keep = qq[qq.test.isin(['T1','T2'])].groupby(['platform','test','expected'])['observed'].mean().reset_index()
@@ -180,9 +186,65 @@ def benchmark(root):
     for axis,label in zip([a,b,c,ax_size,ax_compact],['A   Rejections (%) at nominal 5%','B   False discoveries',
                                        'C   Null quantiles','D   Size','E   Contact']):
         axis.set_title(f'{label}  /  {n} sections',size=10)
-    fig.suptitle(f'Released counts   ·   {gen}   ·   sizes ≥ 100',size=15,weight='bold')
+    shape = 'transferred shapes' if gen=='transplant' else 'growth model'
+    fig.suptitle(f'Released counts   ·   {shape}   ·   sizes ≥ 100',size=15,weight='bold')
     save(fig,root,3)
     mechanism_panels(root,all_states)
+    primary_panel(root,gate)
+
+
+def primary_panel(root,gate):
+    """Show both protected endpoints including the lower of the two rates."""
+    records = []
+    for row in gate['inputs'].get('platforms',[]):
+        if row['state']!='released':
+            continue
+        for c in row['candidates']:
+            records.append(dict(platform=row['platform'],endpoint=c['gene_class'],
+                **{k:c[k] for k in ('sections','unit','rate','lo','hi','tests','rejections')},
+                selected=c['gene_class']==row['gene_class']))
+    if not records:
+        return
+    table = pd.DataFrame(records)
+    base = root/'results/E3'
+    table.to_csv(base/'tables/primary_endpoints.tsv',sep='\t',index=False)
+    names = {'score':'Summed markers','foreign':'Individual markers','high':'Intrinsic · upper third'}
+    order = [c for c in names if c in set(table.endpoint)]
+    platforms = list(dict.fromkeys(table.platform))
+    fig,axes = plt.subplots(1,len(order),squeeze=False,figsize=(3.9*len(order)+2.2,1.9+.78*len(platforms)),
+                           sharey=True)
+    for i,(ax,kind) in enumerate(zip(axes.ravel(),order)):
+        data = table[table.endpoint==kind].set_index('platform')
+        ax.set_title(f'{chr(65+i)}   {names[kind]}',size=11,pad=14)
+        ax.axvline(.05,ls='--',lw=1,c=GRAY)
+        ax.axvline(.15,ls=':',lw=1.3,c=INK)
+        for j,p in enumerate(platforms):
+            if p not in data.index:
+                continue
+            r = data.loc[p]
+            ax.errorbar(r.rate,j,xerr=[[r.rate-r.lo],[r.hi-r.rate]],capsize=3,
+                        marker='o' if r.unit=='section' else 'D',mfc=ORANGE if r.selected else 'white',
+                        color=ORANGE,lw=2,ms=7)
+            ax.text(.985,j-.17,f'{r.rate:.1%}',ha='right',va='center',color=INK,size=11,weight='bold',
+                    transform=ax.get_yaxis_transform())
+            ax.text(.985,j+.14,f'{int(r.tests):,} tests',ha='right',va='center',color=GRAY,size=9,
+                    transform=ax.get_yaxis_transform())
+        ax.set_ylim(len(platforms)-.45,-.55)
+        xmax = max(.3,float(table.hi.max())*1.52)
+        ax.set_xlim(-.015,xmax)
+        ax.xaxis.set_major_formatter(PercentFormatter(1,decimals=0))
+        ax.set_xticks(np.arange(0,xmax,.2 if xmax>.5 else .1))
+        ax.spines[['left']].set_visible(False)
+        ax.set_yticks(range(len(platforms)),[f"{p}\n{int(table.loc[table.platform==p,'sections'].max())} sections"
+                                             for p in platforms])
+        ax.tick_params(axis='y',length=0,pad=11)
+        ax.set_xlabel('Rejection rate',labelpad=7)
+    fig.subplots_adjust(left=.215 if len(order)>1 else .32,right=.98,top=.81,bottom=.245,wspace=.10)
+    fig.text(.56,.035,'Dashed  5% nominal      ·      Dotted  15% threshold      ·      Bars  95% intervals',
+             color=GRAY,ha='center',fontsize=9)
+    fig.savefig(base/'figures/primary_endpoints.png',dpi=220,bbox_inches='tight')
+    fig.savefig(base/'figures/primary_endpoints.pdf',bbox_inches='tight')
+    plt.close(fig)
 
 
 def mechanism_panels(root, frame):

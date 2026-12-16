@@ -62,23 +62,32 @@ def run(root,state,figures,gates,limitations):
     add('# '+TITLES[direction])
     add('*Independent methods benchmark · Research draft · Human review pending*')
     add('## Abstract')
-    summary = ('Descendants often occupy a common region. A clone contrast can therefore measure a shared neighbourhood even when lineage has no effect on expression. ')
+    summary = ('Related cells often occupy a common region. A test of clonal expression can therefore detect a shared neighbourhood even when ancestry has no effect. ')
     sources = [oper,'design.json']
     if len(tested):
-        summary += (f"We placed {len(tested):,} synthetic labels on {len(tested[['dataset','section_id']].drop_duplicates())} sections "
+        summary += (f"We placed {len(tested):,} synthetic labels independently of expression on {len(tested[['dataset','section_id']].drop_duplicates())} tissue sections "
                     f"across {tested.platform.nunique()} platforms. ")
         sources.append('E3/tables/masks.parquet')
     if primary:
-        summary += (f"Mean or rank tests at nominal {design['alpha']:.0%} gave evaluable primary results on "
-                    f"{len(primary)} platforms. Rejection reached ")+', '.join(
-            f"{rate(r)} on {r['platform']} ({r['gene_class']})" for r in primary)+'. '
-        summary += f"Cross-platform inflation was {v['H2'].replace('_',' ')}. "
+        if all(r['gene_class']=='score' for r in primary) and gates[2]['generator']=='transplant':
+            summary += (f"On the {len(primary)} platforms with eligible marker sets and transferred clone shapes, we tested sums of markers expected in neighbouring cell types. "
+                        f"At nominal {design['alpha']:.0%}, mean or rank tests rejected ")+', '.join(
+                f"{rate(r)} on {r['platform']}" for r in primary)+'. '
+            if any(r['unit']=='clone' for r in primary):
+                summary += 'Intervals resample sections or, for '+', '.join(r['platform'] for r in primary if r['unit']=='clone')+', labels within sections. '
+        else:
+            summary += f"At nominal {design['alpha']:.0%}, mean or rank tests rejected "+', '.join(
+                f"{rate(r)} on {r['platform']} ({r['gene_class']})" for r in primary)+'. '
+        summary += f"The cross-platform inflation hypothesis was {v['H2'].replace('_',' ')}. "
         sources.append('gates/G2.json')
     elif len(focal):
         summary += f"In simulated regional tissue, the naive test rejected {rate(sim('naive'))} of compact null labels. "
         summary += "The primary real-tissue comparison could not be evaluated. "
         sources.append(simsrc)
-    summary += f"The evidence for misassignment as a driver was {v['H3'].replace('_',' ')} under the decision rule. "
+    if v['H3']=='inconclusive' and len(inputs.get('mechanism',[]))==2 and inputs['mechanism'][0]['hi']<0 and inputs['mechanism'][1]['lo']>0:
+        summary += 'Nuclear counts reduced rejection, but individual foreign markers rejected less often than intrinsic genes. Evidence for misassignment as the cause was inconclusive. '
+    else:
+        summary += f"The misassignment hypothesis was {v['H3'].replace('_',' ')}. "
     selected = flags.get('selected_null')
     if selected:
         summary += f"{selected} met the {flags['null_quality']} criterion. "
@@ -91,16 +100,16 @@ def run(root,state,figures,gates,limitations):
             summary += 'It failed the power or retention safeguard. '
         sources.append('gates/G3.json')
     elif selection:
-        summary += 'No reference distribution qualified across the required scenarios. '
+        summary += 'No alternative null met both coverage and calibration requirements, so no power trade-off could be established for a selected method. '
         sources.append('gates/G3.json')
     if v['H5']=='supported':
         summary += f"Up to {max(r['fraction'] for r in changes):.1%} of reproduced calls lost support. "
         sources.append('gates/G4.json')
-    summary += 'Check calibration on the tissue of interest and seek replication across independent regions before attributing expression differences to ancestry.'
+    summary += 'Test realistic null labels on the same tissue and seek replication across independent regions before attributing expression differences to ancestry.'
     add(summary,'|'.join(sources),'Released primary, all included masks, simulation focal setting and gate decisions')
     add('## Introduction')
     bib = 'EL/bibliography.tsv'
-    add('Cells descended from a common ancestor share a history. When they remain close together, they also encounter similar stromal cells, oxygen supply and local signals. A transcript assigned across a cell boundary gives a second route by which location can predict measured expression. The estimand here is a difference associated with lineage conditional on location. An unconstrained comparison to distant cells also includes differences between locations.')
+    add('A clone at the edge of a tumour may express a different set of genes from cells in its centre. Common ancestry is one possible explanation. The cells may also encounter different stromal cells, oxygen supplies and local signals. Even with identical intracellular expression, transcripts assigned across a cell boundary could produce an apparent difference. The question is whether expression is associated with lineage conditional on location. An unconstrained comparison with distant cells also measures differences between locations.')
     add('SpaceBar uses imaged barcode combinations to contrast expression across clones, while PEtracer uses reconstructed ancestry to distinguish lineage from proximity (Kinsler et al., Koblan et al.). Segmentation errors alter differential expression and interaction calls (Mitchel et al.). Spatial differential expression models address correlation and neighbourhood composition (Vasconcelos et al.), extending a broader concern about pseudoreplication in single-cell studies (Zimmerman et al.).',bib,'Kinsler, Koblan, Mitchel, Vasconcelos, Zimmerman')
     add('In a related preprint, Weine et al. describe SOUR, which estimates contributions of ancestry and position jointly. We ask a complementary question. If a synthetic lineage label is placed without using expression, how often does a conventional test declare a difference? A null clone has no causal effect by construction. Its location can still predict expression, so the benchmark evaluates error relative to a lineage interpretation, even when the marginal difference is real.',bib,'Weine, abstract only')
     add('## Results')
@@ -149,12 +158,51 @@ def run(root,state,figures,gates,limitations):
         if v['H1']=='refuted':
             add('We interpret the growth-model placements as hypothetical compact clones. The primary generator instead transported measured shapes onto eligible tissue. Its results are conditional on finding an acceptable location.','gates/G1.json','branch and compactness',3)
         add(f"Of {len(check)} section–test combinations, {int(check.passed.sum())} met the scattered-label calibration criterion. We excluded the others. This screen conditions the benchmark on acceptable performance under dispersed labels. It cannot certify performance for a compact clone.",'E3/tables/instrument_check.tsv','all rows',3)
+    placement = table('E3/tables/placement_coverage.tsv')
+    if len(placement):
+        area = placement[(placement.generator==gates[2]['generator'])&
+                         (placement['size']>=design['rules']['min_size'])]
+        if len(area):
+            per_section = area.groupby(['dataset','section_id']).placed.sum()
+            add(f"Across the primary size range, {int((per_section>0).sum())} of {len(per_section)} scheduled sections admitted a placement. "+
+                ' '.join(f"At size {size:,}, {group.placed.sum():,} of {group.planned.sum():,} requested labels were placed ({group.placed.sum()/group.planned.sum():.1%})." for size,group in area.groupby('size'))+
+                ' The pooled analysis gives more weight to sections where more placements succeeded and to panels with more testable endpoints. A missing placement contributed neither a rejection nor a negative result.',
+                'E3/tables/placement_coverage.tsv|design.json','primary generator and size window, by size and section',3)
     if primary:
         src = 'gates/G2.json'
+        add('We asked how often a clone comparison rejected the null at locations chosen without using expression. Foreign markers are genes expected to be expressed predominantly by other cell types. We tested them individually and as sums grouped by their likely source cell type. The decision rule uses the larger of the two rejection rates on each platform.','design.json|gates/G2.json','primary endpoint definition',3)
         for r in primary:
-            add(f"On {r['platform']}, {r['rejections']:,} of {r['tests']:,} primary tests rejected across {r['sections']} sections. The larger eligible rate was {rate(r)} for the {r['gene_class']} class."+
+            label = dict(score='summed markers',foreign='individual foreign markers',high='high-autocorrelation genes').get(r['gene_class'],r['gene_class'])
+            alt = [c for c in r['candidates'] if c['gene_class']!=r['gene_class']]
+            add(f"On {r['platform']}, {r['rejections']:,} of {r['tests']:,} comparisons of {label} rejected across {r['sections']} sections, a rate of {rate(r)}."+
+                (f" For individual markers the rate was {rate(alt[0])}." if alt and alt[0]['gene_class']=='foreign' else '')+
+                (' The interval resamples labels within the available tissue and cannot describe differences across donors.' if r['unit']=='clone' else ' The interval resamples sections.')+
                 (' This estimate was borderline under the prespecified rule.' if r['borderline'] else ''),src,r['platform']+' released',3)
         add(f"The prespecified cross-platform test of miscalibration was {v['H2'].replace('_',' ')}. These are rejection frequencies among gene–label pairs, which can reuse cells and genes. The number of independent tissue samples is much smaller.",src,'H2 and primary rows',3)
+        if primary and all(r['gene_class']=='score' for r in primary):
+            single = [c for r in primary for c in r['candidates'] if c['gene_class']=='foreign']
+            if len(single)==len(primary) and all(c['rate']<design['rules']['inflation'] for c in single):
+                add('The cross-platform result depends on aggregation. Individual-marker rejection remained below the prespecified inflation threshold on every evaluable platform. The sets are also different because markers too sparse for an individual test can contribute to a sum.',src,'both candidate endpoints by platform',3)
+        if len(placement):
+            tags = area[area.platform=='Slide-tags']
+            if len(tags) and tags.placed.sum() and tags[tags['size']==tags['size'].max()].placed.sum()==0:
+                add(f"Slide-tags contributed {tags.placed.sum():,} of {tags.planned.sum():,} scheduled placements in this size range. No transferred label of size {tags['size'].max():,} could be placed. The high rate on this platform therefore describes a restricted set of smaller groups.",'E3/tables/placement_coverage.tsv','Slide-tags, primary generator and size window',3)
+        if geometry:
+            recs = pd.read_parquet(base/'E1/tables/clone_geometry.parquet',columns=['dataset','sample_id','section_id'])
+            matching = {k['section_id'] for r in primary for k in r['exact_strata'] if k['dataset']=='D2'}
+            mice = recs[(recs.dataset=='D2')&recs.section_id.isin(matching)].sample_id.nunique()
+            if mice and matching:
+                add(f"The primary PEtracer measurements came from {len(matching)} sections of {mice} mouse"+('s' if mice>1 else '')+'. These tissues were part of the same collection that supplied the shape templates.','gates/G2.json|E1/tables/clone_geometry.parquet','unique D2 sample IDs on the primary strata',3)
+        if (base/'E3/figures/primary_endpoints.png').exists():
+            add('![Rejection of summed and individual marker tests](../results/E3/figures/primary_endpoints.png)')
+            add('**Extended endpoints.** A test pairs a null placement with a gene or summed marker set. The solid symbols identify the larger rate used for each platform. Circles show section intervals and diamonds show conditional intervals across placements. Intervals describe each endpoint separately and do not account for choosing the larger rate.','E3/tables/primary_endpoints.tsv','all released candidate rates','Extended endpoints')
+        paired_shapes = table('E3/tables/matched_geometries.tsv')
+        if len(paired_shapes):
+            common = paired_shapes[paired_shapes.alternative=='scattered']
+            if len(common):
+                add('As a descriptive check, we held the selected endpoint fixed and compared the two geometries only at shared section–size combinations. We averaged across sizes within each section and then across sections. '+
+                    ' '.join(f"On {r.platform}, rejection was {r.primary:.1%} for the primary geometry and {r.other:.1%} for scattered labels ({r.sections} sections)." for r in common.itertuples())+
+                    ' These estimates use different weights from the pooled decision rule.','E3/tables/matched_geometries.tsv','scattered comparison, endpoints chosen by G2',3)
     elif len(valid):
         add('The primary cross-platform endpoint could not be estimated. Missing combinations cannot be interpreted as zero false discoveries.',oper,'H2')
     if len(tested):
@@ -167,7 +215,15 @@ def run(root,state,figures,gates,limitations):
             if discoveries.significant.sum()>0:
                 below,total = discoveries.lower.sum(),discoveries.significant.sum()
                 add(f"Of {total:,} nominally significant foreign gene comparisons, {below:,} ({below/total:.1%}) had lower mean expression inside the label. Summed scores and adjusted discoveries are excluded from this direction count.",'E3/tables/discoveries.tsv','lower and significant, sum over all platforms',3)
-        fig(3,f"Null tests for {len(shown):,} primary mask placements on {len(shown[['dataset','section_id']].drop_duplicates())} sections. Heatmaps give rejection percentages for each admitted test. Blank entries are unavailable. Discovery counts adjust across individual genes. Quantile curves average section and size summaries. The size and contact panels pool gene classes using the primary test within each section. Contact is the fraction of immediate neighbours with the same label, averaged over members.",'E3/tables/masks.parquet|E3/tables/fpr.parquet','primary generator and size window')
+        interactions = table('E3/tables/interactions.parquet')
+        if len(interactions):
+            lr = interactions[(interactions.state=='released')&(interactions.generator==gates[2]['generator'])&
+                (interactions['size']>=design['rules']['min_size'])&(interactions.tested>0)]
+            if len(lr):
+                add('Interaction testing was possible only for a subset of placements. '+
+                    ' '.join(f"On {p}, {x.calls.sum():,} of {x.tested.sum():,} ligand–receptor tests met the nominal threshold in {x.section_id.nunique()} section"+('s' if x.section_id.nunique()>1 else '')+'.' for p,x in lr.groupby('platform'))+
+                    ' These totals include repeated neighbours and molecular pairs. The random label removes a lineage interpretation but preserves actual tissue interactions.','E3/tables/interactions.parquet','released primary generator and sizes, tested pairs and calls by platform',3)
+        fig(3,f"Null tests for {len(shown):,} primary mask placements on {len(shown[['dataset','section_id']].drop_duplicates())} sections. Heatmaps give rejection percentages for each admitted test. Dashes indicate missing values. Discovery counts use an inverse hyperbolic sine scale and adjust across individual genes. Quantile curves average section and size summaries. The size and contact panels pool gene classes using the primary test within each section. Contact is the fraction of immediate neighbours with the same label, averaged over members.",'E3/tables/masks.parquet|E3/tables/fpr.parquet','primary generator and size window')
     contrasts = inputs.get('mechanism',[])
     if contrasts:
         add('### What can be attributed to misassignment?')
@@ -175,6 +231,19 @@ def run(root,state,figures,gates,limitations):
             add(f"The contrast {c['contrast']} was {100*c['difference']:.2f} percentage points (95% interval {100*c['lo']:.2f} to {100*c['hi']:.2f}) across {c['n_sections']} sections."+
                 (' The contrast was borderline because the interval included zero.' if c['borderline'] else ''),'gates/G2.json',c['contrast'],4)
         add('The mechanism hypothesis was '+v['H3'].replace('_',' ')+'. The foreign-gene contrast can also reflect baseline abundance and spatial structure.','gates/G2.json','H3',4)
+        if len(adm) and 'flags' in adm and 'unpaired_tumours' in ' '.join(adm['flags'].astype(str)):
+            add('The intended comparison of Slide-tags with Slide-seq required a verified match between tumours. The public puck identifiers did not establish that match. An unpaired difference between technologies could confound assay, tissue and tumour identity.','admission.tsv','D4 flags',4)
+        for r in inputs.get('platforms',[]):
+            if r['state']=='nuclear':
+                add(f"On {r['platform']}, the larger rejection rate with nucleus-only counts was {rate(r)} for {r['gene_class']} tests. "+
+                    ('The available correction did not satisfy the cross-platform criterion.' if flags['corrections_sufficient'] is False else 'Correction adequacy was assessed separately from the paired comparison.'),'gates/G2.json','nuclear candidate rates and corrections_sufficient',4)
+        sensitivity = table('E3/tables/paired_sensitivity.tsv')
+        if len(sensitivity):
+            extra = sensitivity[sensitivity.contrast.isin(['foreign minus outer thirds','released minus nuclear, foreign','released minus nuclear, score'])]
+            if len(extra):
+                add('In supplementary analyses we restricted the comparison to prespecified gene classes. '+
+                    ' '.join(f"For {r.contrast}, the paired difference was {100*r.difference:.2f} percentage points ({100*r.lo:.2f} to {100*r.hi:.2f}) across {r.sections} sections." for r in extra.itertuples())+
+                    ' These exploratory contrasts do not enter the decision rule.','E3/tables/paired_sensitivity.tsv','outer thirds, foreign and score contrasts',4)
         if figures[4]:
             z=table('E3/tables/Fig4.tsv')
             pairs = ', '.join(f"{name.lower()} in {len(g)} sections" for name,g in z.groupby('contrast',sort=False))
