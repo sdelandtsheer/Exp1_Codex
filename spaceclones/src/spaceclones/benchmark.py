@@ -370,8 +370,10 @@ def run(root,config,rows,seconds,use_foreign):
         projections[level] = elapsed*factor*sum(states[p]*max(1,sizes.get(p.stem,0)/len(pilot.genes)) for p in selected(level))+projected_lr
     del pilot
     budget = seconds-(time.monotonic()-start)
-    level = next((k for k,v in projections.items() if v<=budget),'L1')
+    affordable = next((k for k,v in projections.items() if v<=budget),'L1')
+    level = config.get('replay_level',affordable)
     (out/'scale.json').write_text(json.dumps(dict(level=level,seed=seed,pilot=good[0].stem,
+              replay='replay_level' in config,estimated_level=affordable,
               pilot_seconds=elapsed,lr_seconds=latency,projected_seconds=projections,remaining_seconds=budget),indent=2))
     complete,folders = True,[]
     seen = set()

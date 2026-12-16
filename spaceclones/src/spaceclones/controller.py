@@ -140,6 +140,12 @@ def step(root,name,state,cfg,seconds):
             return ('done' if count else 'skipped'),f'{count} sections with evaluable foreign signals'
         if name=='E3':
             from . import benchmark
+            scale = root/'results/E3/tables/scale.json'
+            if state.get('rebuild') and scale.exists():
+                locked = json.loads(scale.read_text(encoding='utf8'))
+                if locked['seed']!=seed or locked['level'] not in benchmark.LEVELS:
+                    raise ValueError('Saved schedule is incompatible with the run')
+                cfg = dict(cfg,replay_level=locked['level'])
             return benchmark.run(root,cfg,rows,seconds,not flags['no_foreign_genes'])
         if name=='E4':
             from . import nulls
