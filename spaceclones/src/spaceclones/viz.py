@@ -329,3 +329,61 @@ def reanalysis(root):
     fig.savefig(folder/'Fig6.pdf',bbox_inches='tight')
     plt.close(fig)
 
+
+def score_panel(root,seed):
+    """Summed markers are descriptive and were not part of method selection."""
+    from .gates import pooled
+    base = root/'results/E4'
+    path = base/'tables/score_sensitivity_masks.parquet'
+    if not path.exists():
+        return
+    masks = pd.read_parquet(path)
+    rows = []
+    for (platform,method),part in masks.groupby(['platform','null'],observed=True):
+        keep = part[part.status=='matched'].copy()
+        row = dict(platform=platform,method=method,attempts=len(part),matched=len(keep))
+        if len(keep):
+            estimates = pooled(keep.rename(columns={'hits_199':'reject','tests':'genes'}),seed)
+            row.update(**estimates)
+            row['double_resolution'] = keep.hits_399.sum()/keep.tests.sum()
+        rows.append(row)
+    summary = pd.DataFrame(rows)
+    summary.to_csv(base/'tables/score_rates.tsv',sep='\t',index=False)
+    if 'rate' not in summary:
+        return
+    panels = sorted(summary.platform.unique())
+    fig,axes = plt.subplots(1,len(panels),figsize=(3.9*len(panels)+1.4,4.4),squeeze=False,sharey=True)
+    names = ['Scramble','Regrow','Relocate','Shift','Local pairs']
+    sites = np.arange(len(names))
+    for ax,platform in zip(axes.ravel(),panels):
+        part = summary[summary.platform==platform]
+        ax.axvspan(.03,.07,color='#daedf4')
+        ax.axvline(.05,ls='--',color=GRAY,lw=1)
+        for r in part.itertuples():
+            j = int(r.method[1:])
+            if r.matched:
+                color = BLUE if j else ORANGE
+                ax.errorbar(r.rate,j,xerr=[[r.rate-r.lo],[r.hi-r.rate]],capsize=3,marker='o' if r.unit=='section' else 'D',
+                            color=color,ms=6,lw=1.6)
+                text = f'{r.rate:.1%}'
+            else:
+                text='Unavailable'
+            ax.text(.99,j-.17,text,ha='right',va='center',size=10,weight='bold',transform=ax.get_yaxis_transform())
+            ax.text(.99,j+.16,f'{int(r.matched):,} / {int(r.attempts):,}',ha='right',va='center',size=9,
+                    color=GRAY,transform=ax.get_yaxis_transform())
+        ax.set_yticks(sites,[f'N{j}   {n}' for j,n in enumerate(names)])
+        ax.set_ylim(len(names)-.44,-.56)
+        ax.tick_params(axis='y',length=0,pad=8)
+        ax.set_xlim(-.02,max(.75,summary.hi.max()*1.5))
+        ax.set_xticks(np.arange(0,.61,.2))
+        ax.xaxis.set_major_formatter(PercentFormatter(1,decimals=0))
+        ax.set_title(platform,size=11,pad=12)
+        ax.set_xlabel('Rejection rate',labelpad=7)
+        ax.spines[['left']].set_visible(False)
+    fig.subplots_adjust(left=.14,right=.98,top=.88,bottom=.245,wspace=.16)
+    fig.text(.56,.035,'Matched / attempted labels   ·   Bars show 95% intervals   ·   Shading marks the 3–7% band',
+             color=GRAY,ha='center',size=10)
+    fig.savefig(base/'figures/score_rates.png',dpi=220,bbox_inches='tight')
+    fig.savefig(base/'figures/score_rates.pdf',bbox_inches='tight')
+    plt.close(fig)
+

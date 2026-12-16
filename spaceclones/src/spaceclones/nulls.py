@@ -739,67 +739,82 @@ def figure(root):
     trend = curve.groupby(group, as_index=False)[["hits", "tests", "clones"]].sum()
     trend["power"] = trend.hits / trend.tests
     generators = sorted(trend.generator.unique())
-    fig = Figure(figsize=(13, 9.5 if generators else 5.5), layout="constrained")
-    layout = fig.add_gridspec(2 if generators else 1, 1)
-    top = layout[0].subgridspec(1, 2, width_ratios=[1, 2.1])
-    qa, ca = fig.add_subplot(top[0]), fig.add_subplot(top[1])
+    ncol = min(3, len(platforms))
+    nrow = (len(platforms) + ncol - 1) // ncol
+    height = 3.35 * nrow
+    heights = [height, 3.4] if generators else [height]
+    fig = Figure(figsize=(14.5, sum(heights)+.9), layout="constrained")
+    layout = fig.add_gridspec(len(heights), 1, height_ratios=heights)
+    top = layout[0].subgridspec(1, 2, width_ratios=[1, 2.45])
+    qa = fig.add_subplot(top[0])
     qa.plot([0, 1], [0, 1], lw=1, ls="--", color="#6e7578")
     for name in methods:
         g = qq[qq.null == name]
         qa.step(np.r_[0, g.cdf], np.r_[g.p.iloc[0], g.p], where="pre", color=colours[name],
-                label=f"{name} {labels[name]} · {g.clones.iloc[0]:,} clones", marker=markers[name],
-                markersize=3.5, markevery=max(len(g)//8, 1))
+                label=f"{name} {labels[name]} · {g.clones.iloc[0]:,} labels", marker=markers[name],
+                markersize=4, markevery=max(len(g)//8, 1))
     qa.set(xlim=(0, 1), ylim=(0, 1), xlabel="Uniform quantile", ylabel="Observed p-value")
-    qa.set_title("a    Null p-values · all sections", loc="left")
-    qa.legend(loc="lower right", fontsize=8, frameon=False)
-    ca.axhspan(.03, .07, color="#e2eff7")
-    ca.axhline(.05, lw=1.1, ls="--", color="#667780")
-    xticks = []
+    qa.set_title("A   Null quantiles", loc="left")
+    qa.set_box_aspect(1)
+    qa.legend(loc="upper left", bbox_to_anchor=(0, -.19), ncol=1, fontsize=9, frameon=False)
+    grid = top[1].subgridspec(nrow,ncol)
+    abbrev = dict(base="All",fpp25="Disperse",transplant="Shape",corrupt="Swap",eligibility="Types")
+    limit = max(.1,np.ceil(float(frame.high.max())*10)*.10)
     for i, platform in enumerate(platforms):
-        if i:
-            ca.axvline(i * len(scenarios)-.5, lw=.7, color="#cad4da")
+        ca = fig.add_subplot(grid[i//ncol,i%ncol])
+        ca.axhspan(.03, .07, color="#e2eff7")
+        ca.axhline(.05, lw=1.1, ls="--", color="#667780")
+        xticks = []
         for j, scenario in enumerate(scenarios):
             part = frame[(frame.platform == platform) & (frame.scenario == scenario)]
-            xticks.append(f"{platform}\n{scenario}\nn={int(part.expected.max())}")
+            xticks.append(f"{abbrev[scenario]}\n{int(part.expected.max()):,}")
             for idx, method in enumerate(methods):
                 row = part[part.null == method]
                 if row.empty or row.rate.isna().all():
                     continue
-                x = i * len(scenarios) + j + (idx - (len(methods)-1)/2) * .145
+                x = j + (idx - (len(methods)-1)/2) * .16
                 r = row.iloc[0]
                 ca.vlines(x, r.low, r.high, color=colours[method], lw=1.1)
                 ca.plot(x, r.rate, marker=markers[method], mec=colours[method], ms=5,
                         mfc=colours[method] if r.evaluable == r.expected else "white")
-    ca.set(ylabel="Rejection rate", xticks=np.arange(len(xticks)), xticklabels=xticks)
-    ca.tick_params(axis="x", labelsize=8, labelrotation=60 if len(xticks) > 10 else 30)
-    ca.yaxis.set_major_formatter(PercentFormatter(1))
-    ca.set_ylim(bottom=0)
-    ca.set_title("b    Calibration · n expected clones · open markers indicate incomplete coverage", loc="left")
+        ca.set(xlim=(-.48,len(xticks)-.52),ylim=(0,limit),xticks=np.arange(len(xticks)),xticklabels=xticks)
+        ca.tick_params(axis="x",labelsize=8,pad=5)
+        ca.tick_params(axis="y",labelsize=9)
+        ca.yaxis.set_major_formatter(PercentFormatter(1,decimals=0))
+        ca.set_title(("B   " if i==0 else "")+platform,fontsize=11)
+        if i%ncol==0:
+            ca.set_ylabel("Rejection rate")
+        else:
+            ca.tick_params(labelleft=False)
     if generators:
-        bottom = layout[1].subgridspec(1, len(generators))
+        bottom = layout[1].subgridspec(1,len(generators))
+        top_power = max(.1,np.ceil(trend.power.max()*10)*.1)
         for j, generator in enumerate(generators):
             ax = fig.add_subplot(bottom[j])
             counts = []
             for name, g in trend[trend.generator == generator].groupby("null"):
                 ax.plot(g.effect, g.power, color=colours[name], marker=markers[name], lw=1.6, ms=5)
                 counts.extend(g.clones)
-            unit = str(min(counts)) if min(counts) == max(counts) else f"{min(counts)}–{max(counts)}"
-            ax.set(ylim=(0, 1), xlabel="Spike", xticks=list(EFFECTS))
-            ax.set_title(f"{'c    ' if j == 0 else ''}{generator}\n{unit} clones per estimate", fontsize=10)
+            unit = f"{min(counts):,}" if min(counts) == max(counts) else f"{min(counts):,}–{max(counts):,}"
+            ax.set(ylim=(0,top_power), xlabel="Added signal", xticks=list(EFFECTS))
+            names = dict(fpp="Growth", scattered="Scattered", transplant="Transferred shape")
+            ax.set_title(("C   " if j==0 else "")+names.get(generator,generator)+f"   /   {unit} labels", fontsize=11)
             ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
             ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
             if j == 0:
-                support = "100-cell clones" if set(curve["size"]) == {100} else "clones of all sizes"
-                ax.set_ylabel(f"Power conditional on evaluable\n{support}")
+                support = "100-cell labels" if set(curve["size"]) == {100} else "all sizes"
+                ax.set_ylabel(f"Detection among evaluable\n{support}")
             else:
                 ax.tick_params(labelleft=False)
             ax.grid(axis="y", alpha=.2)
     for ax in fig.axes:
         ax.spines[["top", "right"]].set_visible(False)
-    fig.suptitle("Monte Carlo calibration and spike detection", fontsize=16, weight="bold")
+    fig.suptitle("Monte Carlo calibration and spike detection\n"
+                 "Panel B shows scheduled label counts. Open symbols indicate incomplete coverage.", fontsize=13)
     pd.concat([qq.assign(panel="a"), frame.assign(panel="b"), trend.assign(panel="c")],
               ignore_index=True).to_csv(tables / "Fig5.tsv", sep="\t", index=False)
     target = tables.parent / "figures/Fig5.png"
     target.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(target, dpi=220)
+    fig.savefig(target.with_suffix(".pdf"))
     return target

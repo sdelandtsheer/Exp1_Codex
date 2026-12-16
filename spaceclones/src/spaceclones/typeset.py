@@ -74,7 +74,13 @@ def build(root,proofs=None):
             reserve = 60 if heading else 0
             if heading and i+1<len(blocks):
                 following = blocks[i+1]
-                reserve = min(215,max(reserve,15*(len(following)//80+1)))
+                reserve = min(300,max(reserve,15*(len(following)//78+2)))
+                if following.startswith('#'):
+                    reserve += 60
+                if block.startswith('## ') and block!='## Abstract':
+                    reserve = max(reserve,165)
+            if block in ['## Methods','## References'] and y>top+95:
+                fig,y = advance()
             if y+len(lines)*leading+reserve>height-bottom:
                 fig,y = advance()
             for line in lines:

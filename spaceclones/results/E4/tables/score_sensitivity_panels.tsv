@@ -1,0 +1,51 @@
+platform	dataset	section_id	column	score	markers	detected_cells
+MERFISH/MERSCOPE	D2	M1-1	0	sum_b cell	12	5097
+MERFISH/MERSCOPE	D2	M1-1	1	sum_cdc	10	5385
+MERFISH/MERSCOPE	D2	M1-1	2	sum_endothelial	13	6584
+MERFISH/MERSCOPE	D2	M1-1	3	sum_fibroblast	4	2953
+MERFISH/MERSCOPE	D2	M1-1	4	sum_macrophage	2	885
+MERFISH/MERSCOPE	D2	M1-1	5	sum_neutrophil	1	686
+MERFISH/MERSCOPE	D2	M1-1	6	sum_nk	8	3851
+MERFISH/MERSCOPE	D2	M1-1	7	sum_pdc	8	4854
+MERFISH/MERSCOPE	D2	M1-1	8	sum_t cell	9	3609
+MERFISH/MERSCOPE	D2	M1-2	0	sum_b cell	12	8629
+MERFISH/MERSCOPE	D2	M1-2	1	sum_cdc	10	8538
+MERFISH/MERSCOPE	D2	M1-2	2	sum_endothelial	13	12548
+MERFISH/MERSCOPE	D2	M1-2	3	sum_fibroblast	4	4645
+MERFISH/MERSCOPE	D2	M1-2	4	sum_macrophage	2	1291
+MERFISH/MERSCOPE	D2	M1-2	5	sum_neutrophil	1	942
+MERFISH/MERSCOPE	D2	M1-2	6	sum_nk	8	5405
+MERFISH/MERSCOPE	D2	M1-2	7	sum_pdc	8	8921
+MERFISH/MERSCOPE	D2	M1-2	8	sum_t cell	9	5399
+MERFISH/MERSCOPE	D2	M1-3	0	sum_b cell	12	11140
+MERFISH/MERSCOPE	D2	M1-3	1	sum_cdc	10	8933
+MERFISH/MERSCOPE	D2	M1-3	2	sum_endothelial	13	12614
+MERFISH/MERSCOPE	D2	M1-3	3	sum_fibroblast	4	6534
+MERFISH/MERSCOPE	D2	M1-3	4	sum_macrophage	2	1918
+MERFISH/MERSCOPE	D2	M1-3	5	sum_neutrophil	1	1357
+MERFISH/MERSCOPE	D2	M1-3	6	sum_nk	8	7785
+MERFISH/MERSCOPE	D2	M1-3	7	sum_pdc	8	9055
+MERFISH/MERSCOPE	D2	M1-3	8	sum_t cell	9	6658
+Xenium	S1	GSM9509134	0	sum_endothelial	19	1275
+Xenium	S1	GSM9509134	1	sum_epithelial	20	362
+Xenium	S1	GSM9509134	2	sum_fibroblast	17	200
+Xenium	S1	GSM9509134	3	sum_immune	45	565
+Xenium	S1	GSM9509134	4	sum_other	17	652
+Slide-tags	D4	L1_Puck1	0	sum_alveolar macrophage	38	923
+Slide-tags	D4	L1_Puck1	1	sum_at2	28	79
+Slide-tags	D4	L1_Puck1	2	sum_b cell	61	1018
+Slide-tags	D4	L1_Puck1	3	sum_icaf	81	1767
+Slide-tags	D4	L1_Puck1	4	sum_mesothelial	40	537
+Slide-tags	D4	L1_Puck1	5	sum_monomac	42	1029
+Slide-tags	D4	L2_Puck1	0	sum_alveolar macrophage	92	1143
+Slide-tags	D4	L2_Puck1	1	sum_at2	115	375
+Slide-tags	D4	L2_Puck1	2	sum_b cell	66	627
+Slide-tags	D4	L2_Puck1	3	sum_icaf	100	1205
+Xenium	S2	GSM7780153	0	sum_endothelial	5	5106
+Xenium	S2	GSM7780153	1	sum_epithelial	6	8360
+Xenium	S2	GSM7780153	2	sum_immune	5	3770
+Xenium	S2	GSM7780153	3	sum_other	10	11984
+Xenium	S2	GSM7780154	0	sum_endothelial	13	7025
+Xenium	S2	GSM7780154	1	sum_epithelial	6	5898
+Xenium	S2	GSM7780154	2	sum_immune	5	2354
+Xenium	S2	GSM7780154	3	sum_other	7	5694

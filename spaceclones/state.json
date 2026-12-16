@@ -130,6 +130,48 @@
       "started": "2026-12-16T02:19:49.555955+00:00",
       "note": "skip",
       "finished": "2026-12-16T02:19:49.571666+00:00"
+    },
+    "EL4": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0,
+      "interruptions": 0,
+      "started": "2026-12-16T02:21:38.236995+00:00",
+      "note": "See archived searches and screening log",
+      "finished": "2026-12-16T02:21:38.238895+00:00"
+    },
+    "E7": {
+      "attempts": 0,
+      "status": "skipped",
+      "core_hours": 0,
+      "interruptions": 0,
+      "started": "2026-12-16T02:21:38.240090+00:00",
+      "note": "Gate conditions unmet",
+      "finished": "2026-12-16T02:21:38.241390+00:00"
+    },
+    "EXTENDED": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.14280815972222222,
+      "interruptions": 0,
+      "started": "2026-12-16T02:21:38.243211+00:00",
+      "note": "B=199 vs 399 on 2453 released primary masks, 10995/12265 matched mask-method pairs in 246.4 s. Rates conditional on matched masks. See draw_sensitivity_failures.tsv.",
+      "finished": "2026-12-16T02:25:46.579672+00:00"
+    },
+    "SOURCE": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.001171875,
+      "interruptions": 0,
+      "started": "2026-12-16T02:28:52.722281+00:00",
+      "note": "Post hoc PEtracer population check on 104218 cells. No gate changed.",
+      "finished": "2026-12-16T02:29:00.271327+00:00"
+    },
+    "FINALISE": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.01349826388888889,
+      "note": "Reports regenerated"
     }
   },
   "flags": {
@@ -143,10 +185,10 @@
     "too_conservative": "not_evaluable",
     "preempted": true
   },
-  "updated": "2026-12-16T02:19:49.571680+00:00",
+  "updated": "2026-12-16T02:40:24.577159+00:00",
   "budget": {
-    "core_hours_used": 17.706530573333332,
-    "wall_hours_used": 5.427901606388889
+    "core_hours_used": 17.864008871944442,
+    "wall_hours_used": 5.770958683888889
   },
   "cache_tag": "",
   "verdicts": {

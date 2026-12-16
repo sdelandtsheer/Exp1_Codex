@@ -1,0 +1,204 @@
+{
+  "protocol_version": "2.0",
+  "started": "2026-12-15T20:54:09.125897+00:00",
+  "steps": {
+    "SETUP": {
+      "status": "done",
+      "attempts": 1,
+      "core_hours": 0,
+      "note": "See ENVIRONMENT.md"
+    },
+    "E0": {
+      "status": "done",
+      "attempts": 1,
+      "core_hours": 0.1318638888888889,
+      "note": "Conservative reference wall plus measured port CPU. See checks.tsv."
+    },
+    "DATA": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 12.131055573333333,
+      "interruptions": 0,
+      "started": "2026-12-15T21:00:24.424460+00:00",
+      "note": "12 admission decisions (conservative CPU bound for concurrent admission)",
+      "finished": "2026-12-15T22:01:03.741118+00:00"
+    },
+    "G0": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 4.774305555555556e-05,
+      "interruptions": 0,
+      "started": "2026-12-15T22:01:03.742902+00:00",
+      "note": "FULL",
+      "finished": "2026-12-15T22:01:04.279231+00:00"
+    },
+    "E1": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0024696180555555556,
+      "interruptions": 0,
+      "started": "2026-12-15T22:01:04.280844+00:00",
+      "note": "166 primary clone records",
+      "finished": "2026-12-15T22:01:15.924889+00:00"
+    },
+    "G1": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 1.3020833333333334e-05,
+      "interruptions": 0,
+      "started": "2026-12-15T22:01:15.925969+00:00",
+      "note": "transplant",
+      "finished": "2026-12-15T22:01:16.007786+00:00"
+    },
+    "E2": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.010733506944444445,
+      "interruptions": 0,
+      "started": "2026-12-15T22:01:16.008728+00:00",
+      "note": "23 sections with evaluable foreign signals",
+      "finished": "2026-12-15T22:02:14.080837+00:00"
+    },
+    "E3": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 2.3860633680555554,
+      "interruptions": 0,
+      "started": "2026-12-15T22:02:14.081980+00:00",
+      "note": "L2, 33 sections. See omissions and instrument diagnostics.",
+      "finished": "2026-12-16T00:47:57.530369+00:00"
+    },
+    "G2": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0002126736111111111,
+      "interruptions": 0,
+      "started": "2026-12-16T00:47:57.533144+00:00",
+      "note": "full",
+      "finished": "2026-12-16T00:47:58.605113+00:00"
+    },
+    "EL2": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0,
+      "interruptions": 0,
+      "started": "2026-12-16T00:49:31.888666+00:00",
+      "note": "See archived searches and screening log",
+      "finished": "2026-12-16T00:49:31.890903+00:00"
+    },
+    "E4": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 2.966519097222222,
+      "interruptions": 0,
+      "started": "2026-12-16T00:49:31.892677+00:00",
+      "note": "33 sections, none. 19800 E4-only step 2 masks requested. Method priority under budget pressure: False. See coverage.tsv and failures.tsv. N5 not run.",
+      "finished": "2026-12-16T02:13:47.526977+00:00"
+    },
+    "G3": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0,
+      "interruptions": 0,
+      "started": "2026-12-16T02:13:47.529108+00:00",
+      "note": "N4 exploratory",
+      "finished": "2026-12-16T02:13:47.541060+00:00"
+    },
+    "E5": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.07755208333333333,
+      "interruptions": 0,
+      "started": "2026-12-16T02:13:47.543434+00:00",
+      "note": "PEtracer M3-T1, test and paired local sensitivity",
+      "finished": "2026-12-16T02:19:49.543028+00:00"
+    },
+    "E6": {
+      "attempts": 1,
+      "status": "skipped",
+      "core_hours": 0.0,
+      "interruptions": 0,
+      "started": "2026-12-16T02:19:49.544471+00:00",
+      "note": "No qualifying real positive control",
+      "finished": "2026-12-16T02:19:49.553694+00:00"
+    },
+    "G4": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0,
+      "interruptions": 0,
+      "started": "2026-12-16T02:19:49.555955+00:00",
+      "note": "skip",
+      "finished": "2026-12-16T02:19:49.571666+00:00"
+    },
+    "EL4": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0,
+      "interruptions": 0,
+      "started": "2026-12-16T02:21:38.236995+00:00",
+      "note": "See archived searches and screening log",
+      "finished": "2026-12-16T02:21:38.238895+00:00"
+    },
+    "E7": {
+      "attempts": 0,
+      "status": "skipped",
+      "core_hours": 0,
+      "interruptions": 0,
+      "started": "2026-12-16T02:21:38.240090+00:00",
+      "note": "Gate conditions unmet",
+      "finished": "2026-12-16T02:21:38.241390+00:00"
+    },
+    "EXTENDED": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.14280815972222222,
+      "interruptions": 0,
+      "started": "2026-12-16T02:21:38.243211+00:00",
+      "note": "B=199 vs 399 on 2453 released primary masks, 10995/12265 matched mask-method pairs in 246.4 s. Rates conditional on matched masks. See draw_sensitivity_failures.tsv.",
+      "finished": "2026-12-16T02:25:46.579672+00:00"
+    },
+    "SOURCE": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.001171875,
+      "interruptions": 0,
+      "started": "2026-12-16T02:28:52.722281+00:00",
+      "note": "Post hoc PEtracer population check on 104218 cells. No gate changed.",
+      "finished": "2026-12-16T02:29:00.271327+00:00"
+    },
+    "FINALISE": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.01349826388888889,
+      "note": "Reports regenerated"
+    }
+  },
+  "flags": {
+    "toy_env_drift": false,
+    "toy_port_failed": false,
+    "synthetic_shapes_only": false,
+    "no_foreign_genes": false,
+    "corrections_sufficient": false,
+    "null_quality": "none",
+    "selected_null": null,
+    "too_conservative": "not_evaluable",
+    "preempted": true
+  },
+  "updated": "2026-12-16T02:40:24.577159+00:00",
+  "budget": {
+    "core_hours_used": 17.864008871944442,
+    "wall_hours_used": 5.770958683888889
+  },
+  "cache_tag": "",
+  "verdicts": {
+    "H1": "refuted",
+    "H2": "supported",
+    "H3": "inconclusive",
+    "H4": "refuted",
+    "H5": "not_evaluable"
+  },
+  "direction": "W",
+  "outcome": "COMPLETE_W",
+  "route": "FULL"
+}

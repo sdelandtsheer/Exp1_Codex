@@ -15,7 +15,7 @@ TITLES = {
 
 
 def rate(r):
-    return f"{r['rate']:.1%} (95% interval {r['lo']:.1%}–{r['hi']:.1%})"
+    return f"{float(r['rate']):.1%} (95% interval {float(r['lo']):.1%}–{float(r['hi']):.1%})"
 
 
 def run(root,state,figures,gates,limitations):
@@ -61,11 +61,13 @@ def run(root,state,figures,gates,limitations):
     tested = pd.read_parquet(mask_file,columns=['dataset','section_id','generator','platform','size']) if mask_file.exists() else pd.DataFrame()
     add('# '+TITLES[direction])
     add('*Independent methods benchmark · Research draft · Human review pending*')
+    if direction=='W' and selection.get('evaluated_candidates')==[]:
+        add('**Scope of inference.** No method met the joint coverage and calibration rule in this benchmark. Every candidate lacked results in some required settings. The evidence cannot rule out a useful correction in a particular tissue.','gates/G3.json','evaluated_candidates, quality')
     add('## Abstract')
     summary = ('Related cells often occupy a common region. A test of clonal expression can therefore detect a shared neighbourhood even when ancestry has no effect. ')
     sources = [oper,'design.json']
     if len(tested):
-        summary += (f"We placed {len(tested):,} synthetic labels independently of expression on {len(tested[['dataset','section_id']].drop_duplicates())} tissue sections "
+        summary += (f"We placed {len(tested):,} synthetic labels within eligible cell populations on {len(tested[['dataset','section_id']].drop_duplicates())} tissue sections "
                     f"across {tested.platform.nunique()} platforms. ")
         sources.append('E3/tables/masks.parquet')
     if primary:
@@ -100,7 +102,15 @@ def run(root,state,figures,gates,limitations):
             summary += 'It failed the power or retention safeguard. '
         sources.append('gates/G3.json')
     elif selection:
-        summary += 'No alternative null met both coverage and calibration requirements, so no power trade-off could be established for a selected method. '
+        summary += 'No alternative met both coverage and calibration requirements. '
+        if (base/'E4/tables/score_rates.tsv').is_file():
+            rec = table('E4/tables/score_rates.tsv')
+            moved = rec[(rec.method=='N2')&(rec.matched>0)]
+            if len(moved) and len(rec[(rec.method=='N2')&(rec.matched==0)]):
+                values = pd.to_numeric(moved.rate)
+                summary += (f"Exploratory rigid relocation yielded {values.min():.1%}–{values.max():.1%} rejection where feasible, "
+                            'but was unavailable on '+', '.join(rec.loc[(rec.method=='N2')&(rec.matched==0),'platform'])+'. ')
+                sources.append('E4/tables/score_rates.tsv')
         sources.append('gates/G3.json')
     if v['H5']=='supported':
         summary += f"Up to {max(r['fraction'] for r in changes):.1%} of reproduced calls lost support. "
@@ -109,6 +119,12 @@ def run(root,state,figures,gates,limitations):
     add(summary,'|'.join(sources),'Released primary, all included masks, simulation focal setting and gate decisions')
     add('## Introduction')
     bib = 'EL/bibliography.tsv'
+    other_bib = 'EL/protocol_references.tsv'
+    catalogue = 'EL/collections.tsv'
+    collections = table(catalogue)
+    names = collections.set_index('dataset').name.to_dict() if len(collections) else {}
+    source_keys = collections.set_index('dataset').key.to_dict() if len(collections) else {}
+    cited = set()
     add('A clone at the edge of a tumour may express a different set of genes from cells in its centre. Common ancestry is one possible explanation. The cells may also encounter different stromal cells, oxygen supplies and local signals. Even with identical intracellular expression, transcripts assigned across a cell boundary could produce an apparent difference. The question is whether expression is associated with lineage conditional on location. An unconstrained comparison with distant cells also measures differences between locations.')
     add('SpaceBar uses imaged barcode combinations to contrast expression across clones, while PEtracer uses reconstructed ancestry to distinguish lineage from proximity (Kinsler et al., Koblan et al.). Segmentation errors alter differential expression and interaction calls (Mitchel et al.). Spatial differential expression models address correlation and neighbourhood composition (Vasconcelos et al.), extending a broader concern about pseudoreplication in single-cell studies (Zimmerman et al.).',bib,'Kinsler, Koblan, Mitchel, Vasconcelos, Zimmerman')
     add('In a related preprint, Weine et al. describe SOUR, which estimates contributions of ancestry and position jointly. We ask a complementary question. If a synthetic lineage label is placed without using expression, how often does a conventional test declare a difference? A null clone has no causal effect by construction. Its location can still predict expression, so the benchmark evaluates error relative to a lineage interpretation, even when the marginal difference is real.',bib,'Weine, abstract only')
@@ -126,7 +142,7 @@ def run(root,state,figures,gates,limitations):
         add('### Which tissues inform the comparison?')
         add(f"Of {len(adm)} candidate collections, {len(valid)} passed the admission checks. They contained {pd.to_numeric(valid.sections).sum():,} section records and {pd.to_numeric(valid.eligible).sum():,} eligible observations. These totals count sections and cells or spots, including repeated sampling of biological specimens. They do not measure independent biological replication.",'admission.tsv','admitted and admitted_with_flags')
     if geometry:
-        add(' '.join(f"{r['dataset']} contributed {r['clones']:,} qualifying clone records in {r['sections']} sections. Its median fraction of same-clone neighbours was {r['median']:.3f} ({r['lo']:.3f}–{r['hi']:.3f})." for r in geometry)+
+        add(' '.join(f"{names.get(r['dataset'],r['dataset'])} contributed {r['clones']:,} qualifying clone records in {r['sections']} sections. Its median fraction of same-clone neighbours was {r['median']:.3f} ({r['lo']:.3f}–{r['hi']:.3f})." for r in geometry)+
             f" The compactness hypothesis was {v['H1'].replace('_',' ')}."+
             (' This was borderline because the interval overlaps a decision threshold.' if gates[1]['borderline'] else ''),'gates/G1.json','inputs, all primary rows',2)
     strata = table('E1/tables/geometry_strata.tsv')
@@ -141,7 +157,8 @@ def run(root,state,figures,gates,limitations):
             add('**Extended geometry.** Points are observed labels. Distinct clades can be nested and repeated sections can sample the same tumour. The denominator includes neighbours outside the eligible population.','E1/tables/geometry_by_size.tsv','all rows','Extended geometry')
     if len(spill):
         released = spill.loc[spill.segmentation=='released']
-        add(' '.join(f"{ds} had a median foreign-count fraction of {pd.to_numeric(g.foreign_share).median():.2%} across {len(g)} sections." for ds,g in released.groupby('dataset'))+
+        add('Median fractions of counts assigned to foreign markers were '+
+            ', '.join(f"{pd.to_numeric(g.foreign_share).median():.4%} in {names.get(ds,ds)} ({len(g)} sections)" for ds,g in released.groupby('dataset'))+'.'+
             ' The slope against neighbouring counts is descriptive. It cannot distinguish molecule transfer from biological co-expression or errors in cell labels.','E2/tables/spillover.tsv','released by dataset',2)
         paired = table('E2/tables/nuclear_pairs.tsv')
         if len(paired):
@@ -174,7 +191,7 @@ def run(root,state,figures,gates,limitations):
         for r in primary:
             label = dict(score='summed markers',foreign='individual foreign markers',high='high-autocorrelation genes').get(r['gene_class'],r['gene_class'])
             alt = [c for c in r['candidates'] if c['gene_class']!=r['gene_class']]
-            add(f"On {r['platform']}, {r['rejections']:,} of {r['tests']:,} comparisons of {label} rejected across {r['sections']} sections, a rate of {rate(r)}."+
+            add(f"On {r['platform']}, tests of {label} rejected the null in {r['rejections']:,} of {r['tests']:,} comparisons across {r['sections']} sections, a rate of {rate(r)}."+
                 (f" For individual markers the rate was {rate(alt[0])}." if alt and alt[0]['gene_class']=='foreign' else '')+
                 (' The interval resamples labels within the available tissue and cannot describe differences across donors.' if r['unit']=='clone' else ' The interval resamples sections.')+
                 (' This estimate was borderline under the prespecified rule.' if r['borderline'] else ''),src,r['platform']+' released',3)
@@ -237,6 +254,9 @@ def run(root,state,figures,gates,limitations):
             if r['state']=='nuclear':
                 add(f"On {r['platform']}, the larger rejection rate with nucleus-only counts was {rate(r)} for {r['gene_class']} tests. "+
                     ('The available correction did not satisfy the cross-platform criterion.' if flags['corrections_sufficient'] is False else 'Correction adequacy was assessed separately from the paired comparison.'),'gates/G2.json','nuclear candidate rates and corrections_sufficient',4)
+        if (base/other_bib).is_file() and any(r['platform']=='Slide-tags' for r in primary):
+            add('Slide-tags profiles dissociated nuclei after spatial tagging (Russell et al.). Elevated summed-score rejection there weakens a simple explanation based solely on misassignment at imaged cell boundaries. Differences in tissue and marker panels still limit comparison with imaging assays.',other_bib+'|gates/G2.json','Russell and Slide-tags released score',4)
+            cited.add('Russell')
         sensitivity = table('E3/tables/paired_sensitivity.tsv')
         if len(sensitivity):
             extra = sensitivity[sensitivity.contrast.isin(['foreign minus outer thirds','released minus nuclear, foreign','released minus nuclear, score'])]
@@ -251,18 +271,48 @@ def run(root,state,figures,gates,limitations):
     if selection:
         add('### Calibration, applicability and detection')
         evidence = selection['rows']
-        add(' '.join(f"{method} was classified as {quality.replace('_',' ')}." for method,quality in selection['quality'].items())+
-            ' Incomplete coverage indicates that a candidate could not be assessed across all required settings. It does not show excess rejection in the settings without results.'+
-            (' At least one estimate was borderline because its interval included a calibration boundary.' if selection.get('borderline') else ''),'gates/G3.json','quality and coverage',5)
+        add('For each synthetic label we compared expression with random sets of cells, simulated growth, rigidly moved copies of the label, reflected translations and local matched controls. This comparison used individual genes across the filtered panel. Each method had to work across tissues and under changes to the generation or measurement of labels.','gates/G3.json|design.json','design and quality',5)
+        methods = {'N0':'Unrestricted scrambling','N1':'Regrowth','N2':'Rigid relocation','N3':'Reflected shifts','N4':'Matched controls'}
         for method in ['N0','N1','N2','N3','N4']:
             rates = [r for r in evidence if r['null']==method and r['scenario']=='base' and 'rate' in r]
             if rates:
-                text = ', '.join(f"{r['platform']} {r['rate']:.1%} ({r['low']:.1%}–{r['high']:.1%})" for r in rates)
+                total = sum(r['expected'] for r in evidence if r['null']==method and r['scenario']=='base')
+                used = sum(r['evaluable'] for r in rates)
+                low,high = min(r['rate'] for r in rates),max(r['rate'] for r in rates)
                 power = selection['power20'].get(method)
-                suffix = f" At the selection setting, detection reached {power:.1%}." if power is not None else ''
-                add(f"Among evaluable placements, {method} had the following pooled rejection rates with intervals. {text}."+suffix,'E4/tables/selection.json',method+' base and power20',5)
-        add(f"The formal remedy verdict was {v['H4'].replace('_',' ')}. The real positive controls did not meet eligibility criteria. Power estimates therefore refer to injected counts only.",'gates/G3.json|gates/G4.json','H4, retention',5)
-        fig(5,f"Reference distributions evaluated against the available masks from {tested.section_id.nunique()} sections. Each curve or point conditions on successful placements. Coverage by scenario is recorded separately. Spikes are added to observed counts and the resampled statistics include overlap with the target.",'E3/tables/masks.parquet|E4/tables/selection.json','base and perturbation rows')
+                suffix = (f" At size {selection['power_condition']['size']}, detection of a {selection['power_condition']['effect']:.0%} spike was {power:.1%}." if power is not None else '')
+                add(f"{methods[method]} ({method}) covered {used:,} of {total:,} base placements. Rejection across the {len(rates)} evaluable platforms ranged from {low:.1%} to {high:.1%}."+suffix,'E4/tables/selection.json',method+' base and power20',5)
+        interval = selection.get('approximate',[0,1])
+        cold = [r for r in evidence if r.get('complete') and r.get('rate',1)<interval[0] and r['null']!='N0']
+        if cold:
+            offenders = sorted({r['null'] for r in cold})
+            add(f"Even among fully observed combinations of platform and scenario, {', '.join(offenders)} each fell below the {interval[0]:.0%} lower bound for approximate calibration. The problem was often too few rejections. A low detection rate can reflect conservatism, whereas apparent sensitivity to a spike can include false positives already present without the spike.",'E4/tables/selection.json','complete rows below the approximate band',5)
+        if selection.get('borderline'):
+            add('There were borderline calibration estimates whose intervals crossed prespecified boundaries. The decision used point estimates and required complete coverage.','gates/G3.json','borderline',5)
+        quality = selection.get('evaluated_candidates')
+        if quality==[]:
+            add('No candidate had complete evidence for the entire grid. The protocol therefore classifies the remedy hypothesis as refuted. This verdict concerns coverage and calibration together. It cannot establish miscalibration in settings where the test was infeasible.','gates/G3.json','evaluated_candidates, H4',5)
+        else:
+            add(f"The hypothesis that a method met the calibration requirements was {v['H4'].replace('_',' ')}.",'gates/G3.json','H4',5)
+        if not gates[4].get('inputs',{}).get('retention'):
+            add('Neither real positive control met the eligibility criteria. The xenograft reference did not establish separate expression profiles for both lines, and the perturbation sections had too few eligible spots. Power estimates therefore refer to injected counts only.','gates/G4.json|admission.tsv','retention, D5 and D6',5)
+        resolution = table('E4/tables/draw_sensitivity.tsv')
+        if len(resolution):
+            common = resolution[(resolution.scope=='platform') & (resolution.alpha==design['alpha']) & (resolution.matched>0)]
+            if len(common):
+                delta = pd.to_numeric(common.difference)
+                add(f"Extending each reference distribution from {design['draws']} to {design['resolution']['extended_draws']} draws changed the rejection rate by {100*delta.min():.2f} to {100*delta.max():.2f} percentage points across {len(common)} evaluable method–platform combinations. We compared the same labels at both resolutions, conditional on successful evaluation and exact agreement of the original draws with their archived counts.",'E4/tables/draw_sensitivity.tsv|design.json','platform, nominal level, matched rows',5)
+        fig(5,f"Calibration on {tested.section_id.nunique()} sections, conditional on successful placements. In panel B the columns show the base grid, dispersed growth, transferred shapes, boundary swaps and changed cell-type eligibility. Numbers indicate scheduled labels. Missing symbols denote unavailable estimates. Shading indicates the calibration band and bars show bootstrap intervals. Power includes overlap between reference and target labels.",'E3/tables/masks.parquet|E4/tables/selection.json','base and perturbation rows')
+        marker_rates = table('E4/tables/score_rates.tsv')
+        if len(marker_rates):
+            moved = marker_rates[marker_rates.method=='N2']
+            if len(moved):
+                add('The individual-gene calibration grid leaves open how well relocation works for the summed markers that drove the primary result. We therefore applied the same draws to the summed markers in a separate exploratory analysis. '+
+                    ' '.join((f"On {r.platform}, rigid relocation rejected {rate(r._asdict())} on {r.matched:,} of {r.attempts:,} eligible placements with usable reference draws." if r.matched else
+                        f"On {r.platform}, none of the {r.attempts:,} placements yielded a usable relocation comparison.")
+                        for r in moved.itertuples())+' These conditional rates cannot certify a method for labels it could not move.','E4/tables/score_rates.tsv','conditional on matched 199 and 399 draws, N2','Extended scores')
+            add('![Conditional rejection rates for summed markers](../results/E4/figures/score_rates.png)')
+            add('**Extended scores.** Each denominator counts original transferred labels in sections contributing to the primary endpoint. Each numerator counts labels evaluable at both resolutions. Rejection rates use the original draw count. Circles resample sections and diamonds resample labels. The unrestricted comparator ranks raw sums against scrambled labels. The main benchmark also allowed a rank-sum test, so its estimates can differ.','E4/tables/score_rates.tsv|E4/tables/score_sensitivity_panels.tsv','per-method and platform estimates and panels','Extended scores')
     fidelity = table('E5/tables/fidelity.tsv')
     if len(fidelity):
         add('### Published analyses' if v['H5']=='supported' else '### Supplementary re-analysis')
@@ -272,18 +322,39 @@ def run(root,state,figures,gates,limitations):
             original = analysis[analysis.original_call]
             first = fidelity.iloc[0]
             if len(analysis):
-                add(f"PEtracer contributed {first.lineage_cells:,} lineage-labelled cells in {first.sections} sections from the expanded tumour. The local comparison formed {first.matched_pairs:,} disjoint pairs. Of {len(analysis)} genes, the unrestricted analysis called {len(original)}. Among those, {int(original.selected_call.sum())} retained support after local swaps. These counts describe the fitted comparison. They do not adjudicate experimental evidence.",'E5/tables/calls.parquet|E5/tables/fidelity.tsv','D2 primary tests',6)
+                add(f"PEtracer contributed {first.lineage_cells:,} lineage-labelled cells in {first.sections} sections from the expanded tumour. The local comparison formed {first.matched_pairs:,} disjoint pairs. Of {len(analysis)} genes, the unrestricted analysis called {len(original)}. Among those, {int(original.selected_call.sum())} retained support after local swaps. "+
+                    ('The remaining calls were not supported by this analysis under a geometry-preserving null. ' if len(original)>original.selected_call.sum() else '')+
+                    'This exploratory result does not adjudicate experimental evidence or establish that a published result is incorrect.','E5/tables/calls.parquet|E5/tables/fidelity.tsv','D2 primary tests',6)
                 targets = analysis[analysis.gene.isin(['Cldn4','Fgf1','Fgfbp1'])]
                 if len(targets):
                     add('Lineage and spatial Moran coefficients, respectively, were '+', '.join(
                         f"{r.reproduced_statistic:.3f} and {r.spatial_statistic:.3f} for {r.gene}" for r in targets.itertuples())+'.','E5/tables/calls.parquet','fidelity target genes',6)
+                audit = table('E5/tables/source_sensitivity.tsv')
+                if len(audit):
+                    target = audit[audit.gene.isin(['Cldn4','Fgf1','Fgfbp1'])]
+                    row = target.iloc[0]
+                    add(('The expected lineage ordering was reproduced, but the spatial ordering was not. ' if row.lineage_rank_pass and not row.protocol_spatial_rank_pass else '')+
+                        'The prespecified comparison used only malignant cells in the spatial graph. The source code filters by tumour identifier, which can retain cells outside that population. An exploratory reconstruction using the broader population included '+
+                        f"{row.spatial_cells:,} spatially connected cells. Spatial coefficients were "+
+                        ', '.join(f"{r.source_spatial_i:.3f} for {r.gene}" for r in target.itertuples())+
+                        ('. This recovered the expected spatial ordering.' if row.spatial_rank_pass else '. The expected spatial ordering was still absent.')+
+                        ' The source reconstruction does not replace the prespecified analysis or establish exact agreement with the published software.','E5/tables/source_sensitivity.tsv|E5/tables/source_audit.tsv','three target genes and population definition',6)
+                restricted = calls[(~calls.primary)&(calls.study=='D2')]
+                if len(restricted):
+                    alternate = restricted[restricted.original_call]
+                    add(f"Restricting to the upper half of observed site coverage yielded {len(alternate)} unrestricted calls, of which {int(alternate.selected_call.sum())} retained support with paired swaps. A local permutation can remove variation of interest when ancestry and location are tightly associated.",'E5/tables/calls.parquet','D2 upper_site_coverage',6)
                 fig(6,f"Lineage autocorrelation in the expanded PEtracer tumour. Each row represents a gene passing the original permutation analysis ({len(original)} genes). Points compare adjusted p-values for the same statistic. The dashed line marks the decision level. The permutation analysis is distinct from the analytic approximation in the source code.",'E5/tables/calls.parquet','D2 primary original calls')
-        add(' '.join(f"{r.study} reproduction status was {r.fidelity}." for r in fidelity.itertuples())+
-            (' The matched analysis was exploratory because no candidate qualified.' if not selected else '')+
-            f" The changed-call hypothesis was {v['H5'].replace('_',' ')}.",'E5/tables/fidelity.tsv|gates/G4.json','fidelity and H5',6)
+        add(' '.join(f"{r.study} "+('passed' if r.fidelity=='ok' else 'failed')+' the fidelity check.' for r in fidelity.itertuples())+
+            (' No candidate qualified in the calibration experiment.' if not selected else '')+
+            f" The hypothesis concerning changes to published calls was {v['H5'].replace('_',' ')}.",'E5/tables/fidelity.tsv|gates/G4.json','fidelity and H5',6)
         for c in changes:
             add(f"Of {c['calls']} reproduced calls in {c['study']}, {c['fraction']:.1%} were not supported by this analysis under a geometry-preserving null. Independent validation remains informative.",'gates/G4.json',c['study'],6)
     add('## Discussion')
+    if v['H2']=='supported' and v['H3']=='inconclusive':
+        add('Transferring observed shapes produced evidence of a lineage association even though the labels were assigned without using expression. The contrast with scattered labels on the same sections points to the distribution of locations as a consequential part of the test. The opposite signs of the gene-class and measurement comparisons limit stronger claims about the source of the signal.','gates/G2.json|E3/tables/matched_geometries.tsv','H2 and H3, matched scattered controls')
+        add('Raw sums depend on total detected RNA, the number of markers in each set and the covariance between them. Neighbouring cells can share capture efficiency and cellular composition. Restricting measurements to nuclei changes depth and RNA composition as well as boundary exposure. A smaller rejection rate after this restriction does not isolate a causal effect of transcript assignment.')
+    if selection and not selected:
+        add('Calibration has an applicability condition. A reference distribution constructed only for shapes that are easy to move can look well calibrated on that subset. The failures are scientifically relevant because an irregular or tightly bounded tumour may be precisely where a restricted comparison is needed. A defensible analysis should state which placements were feasible and how the result changes when the set of eligible cells changes.','E4/tables/selection.json','qualification and coverage')
     if v['H1']=='refuted':
         add('The compact patches used in the simulation poorly represented the typical observed clade. This limits the external validity of the largest simulated rejection rates. A low same-label fraction can coexist with clustering on a larger scale. A lineage spread across a tumour region can encounter a distinct microenvironment even when most immediate neighbours belong to other lineages.','gates/G1.json','observed compactness',2)
     if len(check):
@@ -457,8 +528,18 @@ def run(root,state,figures,gates,limitations):
             f"and its eligible graph neighbours. We retained increments in any overlapping reference mask. "
             f"The increments themselves were never misassigned, which may overstate power.",
             'design.json','config.analysis.spike_genes, config.analysis.power_effects, config.e4')
+        add('Calibration and spike-in power used the full panel of filtered individual genes. The selection rule did not test calibration of the summed markers that define a separate primary endpoint. Power is conditional on successful evaluation and can refer to different sets of labels for different methods.','design.json','config.e4.selection_endpoint and power support')
+        if len(resolution):
+            add('The supplemental resolution check used the primary geometry, platform, section and size combinations contributing to the cross-platform decision. With the same seeds we doubled the number of ranks available including the observed value, checking the shorter prefix against the original histograms. Differences were bootstrapped within paired observations, by section where possible. This check had no role in model selection.','E4/tables/draw_sensitivity.tsv|design.json','scope and matched eligibility')
+            if len(marker_rates):
+                add('We reused those draw matrices for the supplemental summed scores, including reference-defined markers below the individual-gene detection filter. The score for each source cell type was the sum of its markers across cells in the label. Two-sided empirical tests counted ties in both tails.','E4/tables/score_sensitivity.tsv|E4/tables/score_sensitivity_panels.tsv','marker panels, matched observations')
     if 'lineage_draws' in measurement:
         add('### PEtracer re-analysis')
+        source_check = table('E5/tables/source_sensitivity.tsv')
+        if len(source_check):
+            s = source_check.iloc[0]
+            add(f"The prespecified graph excluded nonmalignant cells. To check a discrepancy with the source population we reconstructed the spatial graph from the deposited {s.coordinate_key} coordinates for all cells sharing the tumour identifier. The pooled radius of {s.radius_um:g} μm yielded {s.edges:,} unordered edges, including {s.cross_section_edges:,} between different sections. We removed {s.isolates:,} isolated cell"+('s' if s.isolates!=1 else '')+
+                ' and recomputed Moran coefficients on raw counts. This additional population check was conducted after the primary analysis.','E5/tables/source_sensitivity.tsv|E5/tables/source_audit.tsv','population, graph and source provenance')
         add(f"In the expanded tumour we linked cells sharing an ancestor within {measurement['lineage_days']} "
             f"days in the collapsed tree. Spatial edges joined malignant cells within "
             f"{measurement['spatial_radius_um']} μm in a section. Following the source analysis we omitted "
@@ -504,19 +585,32 @@ def run(root,state,figures,gates,limitations):
         f"calls. Loss of at least {rules['loss']:.0%} in a qualifying study supported change. Loss below "
         f"{rules['stable']:.0%} throughout refuted it. Missing endpoints were left unevaluated.",
         'design.json','rules, config.e4')
+    if len(check) and (base/other_bib).is_file():
+        add('The interaction analysis used LIANA (Dimitrov et al.).',other_bib,'Dimitrov')
+        cited.add('Dimitrov')
     add('## Data and code availability')
     if len(adm):
         for r in adm.itertuples():
-            add(f"**{r.dataset}** · {r.source} · {r.status.replace('_',' ')}"+(f" ({r.reason.replace('_',' ')})" if r.reason else '')+'.','admission.tsv',r.dataset)
+            key = source_keys.get(r.dataset)
+            if key:
+                cited.add(key)
+            label = f"{r.dataset} · {names[r.dataset]} ({key} et al.)" if key else r.dataset
+            add(f"**{label}** · {r.source.replace('; ', ', ')} · {r.status.replace('_',' ')}"+(f" ({r.reason.replace('_',' ')})" if r.reason else '')+'.',
+                'admission.tsv'+('|'+catalogue if key else ''),r.dataset)
     if len(valid) and 'S1' in set(valid.dataset):
-        add('The lung reference from Dong et al. was obtained from CELLxGENE under CC BY 4.0. We grouped its annotations into broad cell types and transferred labels to the spatial sections.','admission.tsv','S1')
+        terms = valid[valid.dataset=='S1'].iloc[0].get('licence','')
+        credit = ' under '+terms[terms.index('CC BY'):] if 'CC BY' in terms else ''
+        add(f'The lung reference from Dong et al. was obtained from CELLxGENE{credit}. We grouped its annotations into broad cell types and transferred labels to the spatial sections.','admission.tsv','S1')
     if len(valid) and 'S3' in set(valid.dataset):
-        add('The processed tissue arrays from Wang et al. were obtained from the Zenodo release listed above under CC BY 4.0. We converted available matrices to section-level objects.','admission.tsv','S3')
+        terms = valid[valid.dataset=='S3'].iloc[0].get('licence','')
+        add(f'The processed tissue arrays from Wang et al. were obtained from the Zenodo release listed above ({terms}). We converted available matrices to section-level objects.','admission.tsv','S3')
     add('The local package contains the controller, version pins, configurations, gate decisions, figure tables and claim ledger. Raw deposits are excluded. Public availability of a deposit does not establish permission to redistribute derivatives. No submission or public data deposit was made.')
     pins = dict(s.split('==',1) for s in (base/'versions.txt').read_text().splitlines() if '==' in s)
     add('Analysis packages included '+', '.join(k+' '+pins[k] for k in ['numpy','scipy','pandas','anndata','matplotlib'] if k in pins)+'. The full environment is recorded in requirements.txt.','versions.txt','named analysis packages')
     add('## References')
-    for r in table(bib).itertuples():
-        add(f"{r.author} ({r.year}). {r.title}. {r.venue}. [doi:{r.doi}](https://doi.org/{r.doi})",bib,r.key)
+    for source in [bib,other_bib]:
+        for r in table(source).itertuples():
+            if source==bib or r.key in cited:
+                add(f"{r.author} ({r.year}). {r.title}. {r.venue}. [doi:{r.doi}](https://doi.org/{r.doi})",source,r.key)
     (dest/'MANUSCRIPT.md').write_text('\n\n'.join(parts)+'\n',encoding='utf8')
     pd.DataFrame(ledger).to_csv(dest/'claims.tsv',sep='\t',index=False)

@@ -17,3 +17,9 @@ The three exact queries ran individually on the public web on 16 December 2026 a
 * The third search retrieved [cellAdmix](https://www.nature.com/articles/s41588-025-02497-4) on segmentation and [ClonalGE](https://pmc.ncbi.nlm.nih.gov/articles/PMC13681668/) on clone-specific expression. A publisher full-text lookup for ClonalGE failed. The indexed PubMed Central text described a permutation to align predicted topics with known clones. That procedure does not establish spatial null calibration.
 
 The overlap flag remains true. No additional qualifying study was confirmed. This is a conservative screening judgement about preserving the observed spatial arrangement under simulation. It does not imply that SOUR introduced a clone relocation test.
+
+## G4 refresh
+
+On 16 December 2026 at 02:20 UTC the same three queries ran again, with the same search settings. The first search returned the same links. The second again retrieved the [SOUR preprint](https://pmc.ncbi.nlm.nih.gov/articles/PMC13803403/) and also returned [Spatio-DARLIN](https://pubmed.ncbi.nlm.nih.gov/42373956/). A publisher text search failed for Spatio-DARLIN. The PubMed abstract describes clonal mapping and tissue patterns, with insufficient detail to establish a qualifying null. The third search also retrieved [MisTIC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12724677/), which addresses misassigned transcripts. Its retrieved text offered no evidence of a test that preserves clone structure.
+
+The searches confirmed the earlier decision to frame the study as an independent benchmark. No additional qualifying work was identified. The short interval between checks and substantial overlap in indexed records limit how much new evidence the repeat could supply.

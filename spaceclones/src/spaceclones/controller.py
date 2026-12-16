@@ -12,7 +12,7 @@ import yaml
 from .budget import remaining
 
 ROOT = Path(__file__).resolve().parents[2]
-ORDER = 'SETUP E0 DATA G0 E1 G1 E2 E3 G2 EL2 E4 G3 E5 E6 G4 EL4 E7 FINALISE'.split()
+ORDER = 'SETUP E0 DATA G0 E1 G1 E2 E3 G2 EL2 E4 G3 E5 E6 G4 EL4 E7 EXTENDED SOURCE FINALISE'.split()
 NA = 'not_evaluable'
 
 
@@ -115,6 +115,15 @@ def step(root,name,state,cfg,seconds):
             flags['preempted']=json.loads(screen.read_text(encoding='utf8'))['preempted']
             return 'done','See archived searches and screening log'
         return 'skipped','No search record'
+    elif name=='EXTENDED':
+        from . import draw_sensitivity
+        # Additional §9 diagnostics cannot change any gate or borrow the reserve.
+        return draw_sensitivity.run(root,cfg,min(seconds,remaining(cfg,state,'E4')))
+    elif name=='SOURCE':
+        from . import source_sensitivity
+        if remaining(cfg,state,'E5')<=0:
+            return 'skipped','No E5 budget remaining'
+        return source_sensitivity.run(root,cfg)
     elif name=='FINALISE':
         from . import finalise
         finalise.run(root,state,cfg)
@@ -169,6 +178,10 @@ def enabled(name,state):
         return state['steps']['E4']['status']!='skipped'
     if name=='E7':
         return state['steps']['G4'].get('note')=='E7'
+    if name=='EXTENDED':
+        return state['steps'].get('E4',{}).get('status') in ('done','partial')
+    if name=='SOURCE':
+        return state['steps'].get('E5',{}).get('status')=='done'
     return True
 
 def fallback(root,state):

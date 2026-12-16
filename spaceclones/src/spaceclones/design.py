@@ -61,6 +61,7 @@ def read_design(path: Path) -> dict:
     # T2 doubles the smaller tail. T3 uses the upper tail and a strict
     # Bonferroni inequality, so equality already makes a call impossible.
     spec["resolution"] = dict(
+        extended_draws=2 * (spec["draws"] + 1) - 1,
         t2_floor=2 / (a["t2_draws"] + 1),
         t3_floor=1 / (a["t3_shuffles"] + 1),
         t3_first_unreachable=math.ceil(screen["t3_alpha"] * (a["t3_shuffles"] + 1)),

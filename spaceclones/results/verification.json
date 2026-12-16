@@ -1,0 +1,13 @@
+{
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "50",
+    "time": "71.325",
+    "timestamp": "2026-12-16T03:37:53.122642+01:00"
+  },
+  "clean_rebuild": false,
+  "test_summary": "50 tests passed in the working checkout. The synthetic interaction test emitted three LIANA view warnings. GNU Make is unavailable. A clean reconstruction from raw inputs has not been verified."
+}

@@ -1,0 +1,35 @@
+platform	dataset	section_id	size	generator	null	status	reason	clones
+MERFISH/MERSCOPE	D2	M1-1	100	transplant	N4	base_failure	Incomplete disjoint local matches	70
+MERFISH/MERSCOPE	D2	M1-1	400	transplant	N4	base_failure	Incomplete disjoint local matches	49
+MERFISH/MERSCOPE	D2	M1-2	100	transplant	N4	base_failure	Incomplete disjoint local matches	86
+MERFISH/MERSCOPE	D2	M1-2	400	transplant	N4	base_failure	Incomplete disjoint local matches	73
+MERFISH/MERSCOPE	D2	M1-3	100	transplant	N4	base_failure	Incomplete disjoint local matches	27
+MERFISH/MERSCOPE	D2	M1-3	400	transplant	N4	base_failure	Incomplete disjoint local matches	41
+Slide-tags	D4	L1_Puck1	100	transplant	N2	base_failure	200 failures	65
+Slide-tags	D4	L1_Puck1	100	transplant	N4	base_failure	Incomplete disjoint local matches	15
+Slide-tags	D4	L2_Puck1	100	transplant	N2	base_failure	200 failures	164
+Slide-tags	D4	L2_Puck1	100	transplant	N4	base_failure	Incomplete disjoint local matches	64
+Xenium	S1	GSM9509134	100	transplant	N2	base_failure	200 failures	200
+Xenium	S1	GSM9509134	100	transplant	N4	base_failure	Incomplete disjoint local matches	108
+Xenium	S1	GSM9509134	400	transplant	N2	base_failure	200 failures	24
+Xenium	S1	GSM9509134	400	transplant	N4	base_failure	Incomplete disjoint local matches	24
+Xenium	S2	GSM7780153	100	transplant	N4	base_failure	Incomplete disjoint local matches	25
+Xenium	S2	GSM7780153	400	transplant	N4	base_failure	Incomplete disjoint local matches	11
+Xenium	S2	GSM7780154	100	transplant	N2	base_failure	200 failures	6
+Xenium	S2	GSM7780154	100	transplant	N2	extended_failure	Only 199/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	100	transplant	N2	extended_failure	Only 207/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	100	transplant	N2	extended_failure	Only 295/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	100	transplant	N2	extended_failure	Only 343/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	100	transplant	N2	extended_failure	Only 367/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	100	transplant	N2	extended_failure	Only 376/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	100	transplant	N2	extended_failure	Only 385/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	100	transplant	N4	base_failure	Incomplete disjoint local matches	11
+Xenium	S2	GSM7780154	400	transplant	N2	base_failure	200 failures	191
+Xenium	S2	GSM7780154	400	transplant	N2	extended_failure	Only 200/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	400	transplant	N2	extended_failure	Only 205/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	400	transplant	N2	extended_failure	Only 217/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	400	transplant	N2	extended_failure	Only 226/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	400	transplant	N2	extended_failure	Only 233/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	400	transplant	N2	extended_failure	Only 241/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	400	transplant	N2	extended_failure	Only 351/399 placements before 200 failures	1
+Xenium	S2	GSM7780154	400	transplant	N4	base_failure	Incomplete disjoint local matches	2

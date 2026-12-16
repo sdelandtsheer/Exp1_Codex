@@ -65,6 +65,7 @@ def run(root,state,cfg):
     if (base/'E4/tables/selection.json').exists():
         from . import nulls
         attempt('Fig5',lambda:nulls.figure(root))
+        attempt('scores',lambda:viz.score_panel(root,cfg['seed']))
     attempt('Fig6',lambda:viz.reanalysis(root))
     figures = {i:asset(root,i) for i in range(1,8)}
     gates = {i:read(f'gates/G{i}.json') for i in range(5)}
@@ -104,11 +105,13 @@ def run(root,state,cfg):
     def key_number():
         if len(primary):
             r=primary.sort_values(['sections','tests'],ascending=False).iloc[0]
-            return f"On {r.platform}, {r.gene_class} rejection was {r.rate:.1%} (95% interval {r.lo:.1%}–{r.hi:.1%})."
+            label = 'summed marker tests' if r.gene_class=='score' else r.gene_class+' tests'
+            return f"On {r.platform}, {label} rejected the null in {r.rate:.1%} of comparisons (95% interval {r.lo:.1%}–{r.hi:.1%})."
         r=tsv('E0/tables/summary.tsv').query('arch=="regional" and genes==5 and kind=="10x" and rho==.1 and size==100 and method=="naive"').iloc[0]
         return f"In simulated regional tissue, rejection was {r.rate:.1%} (95% interval {r.lo:.1%}–{r.hi:.1%})."
     verification = read('verification.json')
     sections = ['# SPACECLONES run report',f"Outcome **{state['outcome']}**. The protocol selected direction **{state['direction']}**. "+attempt('headline',key_number),
+                '[Article (PDF)](MANUSCRIPT.pdf) · [Article (Markdown)](MANUSCRIPT.md) · [Claim ledger](claims.tsv) · [Handover](HANDOVER.md)',
                 '## Execution',md(steps),'Scale selection in [pilot results](../results/E3/tables/scale.json). '+str(scale) if scale else 'No pilot available.',
                 verification.get('test_summary','Test results have not been recorded.'),
                 (base/'environment.txt').read_text(encoding='utf8') if (base/'environment.txt').exists() else 'Hardware record unavailable.',
@@ -170,8 +173,25 @@ def run(root,state,cfg):
             rows = pd.DataFrame(gates[3]['inputs']['rows'])
             sections += ['Coverage and calibration by platform. An absent estimate indicates that no eligible placements contributed.',
                          md(rows[rows.scenario=='base'])]
+            resolution = tsv('E4/tables/draw_sensitivity.tsv')
+            if len(resolution):
+                subset = resolution[(resolution.scope=='platform') & (resolution.alpha==cfg['alpha'])]
+                sections += ['[Sensitivity to Monte Carlo resolution](../results/E4/tables/draw_sensitivity.tsv) '
+                             'uses the primary platform strata and all filtered individual genes. '
+                             'Rates use only matched reference distributions. [Failures by reason](../results/E4/tables/draw_sensitivity_failures.tsv).',
+                             md(subset[['platform','null','targets','matched','tests','rate_199','rate_399','difference','low','high','mismatch']])]
+                if (base/'E4/figures/score_rates.png').exists():
+                    sections += ['[Secondary summed-marker analysis](../results/E4/tables/score_sensitivity.tsv) '
+                                 'on placements with successful reference draws at both resolutions. '
+                                 '[Marker panels](../results/E4/tables/score_sensitivity_panels.tsv).',
+                                 '![Summed scores and coverage](../results/E4/figures/score_rates.png)']
         if i==5 and (base/'E5/tables/calls.parquet').exists():
             sections.append('[All reproduced statistics and local sensitivity results](../results/E5/tables/calls.parquet).')
+            if (base/'E5/tables/source_sensitivity.tsv').exists():
+                source_check = tsv('E5/tables/source_sensitivity.tsv')
+                sections.append('[Population check](../results/E5/tables/source_sensitivity.tsv) motivated by the '
+                                '[source code audit](../results/E5/tables/source_audit.tsv). This is separate from the fidelity gate.')
+                sections.append(md(source_check[source_check.target==True][['gene','lineage_i','protocol_spatial_i','source_spatial_i']]))
         for j in {0:[1],2:[2],3:[3,4],4:[5],5:[6],7:[7]}.get(i,[]):
             sections.append(f'![Figure {j}]({figures[j]})' if figures[j] else
                             f'Figure {j} omitted. No corresponding figure available for this run.')
@@ -184,7 +204,9 @@ def run(root,state,cfg):
                    'are linked. A clone confined to one region cannot identify a lineage effect conditional on location. '
                    'Marker selection using in-situ interiors can retain both ambient RNA and tissue gradients. '
                    'Sections can share donors, so a section bootstrap does not quantify between-donor variation. '
-                   'After-measurement spikes can overstate sensitivity. Dataset authors were not consulted.')
+                   'After-measurement spikes can overstate sensitivity. Published labels may have spatially correlated errors. '
+                   'Only one imaging study contributed clone labels. Software, file formats and missing independent references limited comparisons. '
+                   'Some citations rely on abstracts and supplied metadata. Dataset authors were not consulted.')
     sections += ['## Limitations',limitations,'## Outstanding work',
         'The scope of each untested arm is recorded above. A causal attribution needs orthogonal measurements, '
         'independent tissue replicates and spatially overlapping lineages. Verify the matched references, '
@@ -215,12 +237,16 @@ def run(root,state,cfg):
                  f'**{score} of {len(checklist)}. {rating}.**']
     (dest/'FINAL_REPORT.md').write_text('\n\n'.join(sections)+'\n',encoding='utf8')
     hand = ['# Before any release','Read the draft against [claims.tsv](claims.tsv), including the analysis denominators.',
-        'Check the preprint found by EL and every abstract-only reference, including Zimmerman. Check current corrections and the literature again.',
+        'Verify the SOUR preprint and each source available only as an abstract or protocol entry. Review the [literature record](LITERATURE.md) and check corrections, especially Wang and Russell.',
         'Resolve all data licences and permissions, including sources with no terms stated. Exclude restricted derivatives.',
         'Contact the authors of every study re-examined before a preprint and share the relevant tables with them.',
         'Decide authorship, venue, responsibility for the analysis and required AI disclosures. Only then consider deposition or submission.']
     if flags.get('null_quality')!='calibrated':
         hand.append('No null certified across the required scenarios. Review missing placements, matching failures, calibration and positive controls before making any recommendation.')
+    if len(fidelity):
+        hand.append('Review the PEtracer raw-count population, graph construction and the failed spatial target with the authors. Share the [fidelity table](../results/E5/tables/fidelity.tsv), [call table](../results/E5/tables/calls.parquet) and any population checks with them before release.')
+    if not checklist['Reproducible']:
+        hand.append('Verify the raw manifests and reproduce the full workflow and test suite from a clean checkout before release. The current record does not certify that step.')
     if flags.get('too_conservative') is True:
         hand.append('Resolve the power loss flagged by G4.')
     (dest/'HANDOVER.md').write_text('\n\n'.join(hand)+'\n',encoding='utf8')
