@@ -87,12 +87,49 @@
       "finished": "2026-12-16T00:49:31.890903+00:00"
     },
     "E4": {
-      "attempts": 0,
-      "status": "running",
-      "core_hours": 0,
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 2.966519097222222,
       "interruptions": 0,
       "started": "2026-12-16T00:49:31.892677+00:00",
-      "note": ""
+      "note": "33 sections, none. 19800 E4-only step 2 masks requested. Method priority under budget pressure: False. See coverage.tsv and failures.tsv. N5 not run.",
+      "finished": "2026-12-16T02:13:47.526977+00:00"
+    },
+    "G3": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0,
+      "interruptions": 0,
+      "started": "2026-12-16T02:13:47.529108+00:00",
+      "note": "N4 exploratory",
+      "finished": "2026-12-16T02:13:47.541060+00:00"
+    },
+    "E5": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.07755208333333333,
+      "interruptions": 0,
+      "started": "2026-12-16T02:13:47.543434+00:00",
+      "note": "PEtracer M3-T1, test and paired local sensitivity",
+      "finished": "2026-12-16T02:19:49.543028+00:00"
+    },
+    "E6": {
+      "attempts": 1,
+      "status": "skipped",
+      "core_hours": 0.0,
+      "interruptions": 0,
+      "started": "2026-12-16T02:19:49.544471+00:00",
+      "note": "No qualifying real positive control",
+      "finished": "2026-12-16T02:19:49.553694+00:00"
+    },
+    "G4": {
+      "attempts": 1,
+      "status": "done",
+      "core_hours": 0.0,
+      "interruptions": 0,
+      "started": "2026-12-16T02:19:49.555955+00:00",
+      "note": "skip",
+      "finished": "2026-12-16T02:19:49.571666+00:00"
     }
   },
   "flags": {
@@ -101,25 +138,25 @@
     "synthetic_shapes_only": false,
     "no_foreign_genes": false,
     "corrections_sufficient": false,
-    "null_quality": "not_evaluable",
+    "null_quality": "none",
     "selected_null": null,
     "too_conservative": "not_evaluable",
     "preempted": true
   },
-  "updated": "2026-12-16T00:49:31.892702+00:00",
+  "updated": "2026-12-16T02:19:49.571680+00:00",
   "budget": {
-    "core_hours_used": 14.662459392777777,
-    "wall_hours_used": 3.9229907791666663
+    "core_hours_used": 17.706530573333332,
+    "wall_hours_used": 5.427901606388889
   },
   "cache_tag": "",
   "verdicts": {
     "H1": "refuted",
     "H2": "supported",
     "H3": "inconclusive",
-    "H4": "not_evaluable",
+    "H4": "refuted",
     "H5": "not_evaluable"
   },
-  "direction": null,
-  "outcome": null,
+  "direction": "W",
+  "outcome": "COMPLETE_W",
   "route": "FULL"
 }

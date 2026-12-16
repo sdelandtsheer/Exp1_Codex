@@ -1,0 +1,395 @@
+platform	null	size	generator	scenario	reason	clones
+BMKMANU S3000	N0	25	fpp	corrupt	Too few distinct boundary swaps	1
+BMKMANU S3000	N0	25	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N0	100	fpp	corrupt	Too few distinct boundary swaps	4
+BMKMANU S3000	N0	100	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N0	400	fpp	corrupt	Too few distinct boundary swaps	33
+BMKMANU S3000	N0	400	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N1	25	fpp	corrupt	Too few distinct boundary swaps	1
+BMKMANU S3000	N1	25	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N1	100	fpp	corrupt	Too few distinct boundary swaps	4
+BMKMANU S3000	N1	100	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N1	400	fpp	corrupt	Too few distinct boundary swaps	33
+BMKMANU S3000	N1	400	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N2	25	fpp	corrupt	Too few distinct boundary swaps	1
+BMKMANU S3000	N2	25	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N2	25	scattered	base	200 failures	546
+BMKMANU S3000	N2	100	fpp	base	200 failures	2
+BMKMANU S3000	N2	100	fpp	corrupt	200 failures	1
+BMKMANU S3000	N2	100	fpp	corrupt	Too few distinct boundary swaps	4
+BMKMANU S3000	N2	100	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N2	100	scattered	base	200 failures	598
+BMKMANU S3000	N2	400	fpp	base	200 failures	352
+BMKMANU S3000	N2	400	fpp	corrupt	200 failures	289
+BMKMANU S3000	N2	400	fpp	corrupt	Too few distinct boundary swaps	33
+BMKMANU S3000	N2	400	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N2	400	fpp25	fpp25	200 failures	203
+BMKMANU S3000	N2	400	scattered	base	200 failures	600
+BMKMANU S3000	N3	25	fpp	corrupt	Too few distinct boundary swaps	1
+BMKMANU S3000	N3	25	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N3	100	fpp	corrupt	Too few distinct boundary swaps	4
+BMKMANU S3000	N3	100	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N3	400	fpp	corrupt	Too few distinct boundary swaps	33
+BMKMANU S3000	N3	400	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N4	25	fpp	base	No neighbouring foreign score	600
+BMKMANU S3000	N4	25	fpp	corrupt	No neighbouring foreign score	599
+BMKMANU S3000	N4	25	fpp	corrupt	Too few distinct boundary swaps	1
+BMKMANU S3000	N4	25	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N4	25	fpp25	fpp25	No neighbouring foreign score	600
+BMKMANU S3000	N4	25	scattered	base	No neighbouring foreign score	600
+BMKMANU S3000	N4	25	transplant	base	No neighbouring foreign score	600
+BMKMANU S3000	N4	100	fpp	base	No neighbouring foreign score	600
+BMKMANU S3000	N4	100	fpp	corrupt	No neighbouring foreign score	596
+BMKMANU S3000	N4	100	fpp	corrupt	Too few distinct boundary swaps	4
+BMKMANU S3000	N4	100	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N4	100	fpp25	fpp25	No neighbouring foreign score	600
+BMKMANU S3000	N4	100	scattered	base	No neighbouring foreign score	600
+BMKMANU S3000	N4	100	transplant	base	No neighbouring foreign score	600
+BMKMANU S3000	N4	400	fpp	base	No neighbouring foreign score	600
+BMKMANU S3000	N4	400	fpp	corrupt	No neighbouring foreign score	567
+BMKMANU S3000	N4	400	fpp	corrupt	Too few distinct boundary swaps	33
+BMKMANU S3000	N4	400	fpp	eligibility	No alternative cell type	600
+BMKMANU S3000	N4	400	fpp25	fpp25	No neighbouring foreign score	600
+BMKMANU S3000	N4	400	scattered	base	No neighbouring foreign score	600
+BMKMANU S3000	N4	400	transplant	base	No neighbouring foreign score	600
+CosMx	N0	25	fpp	corrupt	Too few distinct boundary swaps	6
+CosMx	N0	25	fpp	eligibility	No alternative cell type	1200
+CosMx	N0	100	fpp	corrupt	Too few distinct boundary swaps	29
+CosMx	N0	100	fpp	eligibility	No alternative cell type	1200
+CosMx	N0	400	fpp	corrupt	Too few distinct boundary swaps	277
+CosMx	N0	400	fpp	eligibility	No alternative cell type	1200
+CosMx	N1	25	fpp	corrupt	Too few distinct boundary swaps	6
+CosMx	N1	25	fpp	eligibility	No alternative cell type	1200
+CosMx	N1	100	fpp	corrupt	Too few distinct boundary swaps	29
+CosMx	N1	100	fpp	eligibility	No alternative cell type	1200
+CosMx	N1	400	fpp	corrupt	Too few distinct boundary swaps	277
+CosMx	N1	400	fpp	eligibility	No alternative cell type	1200
+CosMx	N2	25	fpp	corrupt	Too few distinct boundary swaps	6
+CosMx	N2	25	fpp	eligibility	No alternative cell type	1200
+CosMx	N2	25	scattered	base	200 failures	1200
+CosMx	N2	100	fpp	base	200 failures	37
+CosMx	N2	100	fpp	corrupt	200 failures	35
+CosMx	N2	100	fpp	corrupt	Too few distinct boundary swaps	29
+CosMx	N2	100	fpp	eligibility	No alternative cell type	1200
+CosMx	N2	100	fpp25	fpp25	200 failures	6
+CosMx	N2	100	scattered	base	200 failures	1200
+CosMx	N2	100	transplant	base	200 failures	290
+CosMx	N2	400	fpp	base	200 failures	483
+CosMx	N2	400	fpp	corrupt	200 failures	362
+CosMx	N2	400	fpp	corrupt	Too few distinct boundary swaps	277
+CosMx	N2	400	fpp	eligibility	No alternative cell type	1200
+CosMx	N2	400	fpp25	fpp25	200 failures	348
+CosMx	N2	400	scattered	base	200 failures	1200
+CosMx	N2	400	transplant	base	200 failures	6
+CosMx	N3	25	fpp	corrupt	Too few distinct boundary swaps	6
+CosMx	N3	25	fpp	eligibility	No alternative cell type	1200
+CosMx	N3	100	fpp	corrupt	Too few distinct boundary swaps	29
+CosMx	N3	100	fpp	eligibility	No alternative cell type	1200
+CosMx	N3	400	fpp	corrupt	Too few distinct boundary swaps	277
+CosMx	N3	400	fpp	eligibility	No alternative cell type	1200
+CosMx	N4	25	fpp	base	No neighbouring foreign score	1200
+CosMx	N4	25	fpp	corrupt	No neighbouring foreign score	1194
+CosMx	N4	25	fpp	corrupt	Too few distinct boundary swaps	6
+CosMx	N4	25	fpp	eligibility	No alternative cell type	1200
+CosMx	N4	25	fpp25	fpp25	No neighbouring foreign score	1200
+CosMx	N4	25	scattered	base	No neighbouring foreign score	1200
+CosMx	N4	25	transplant	base	No neighbouring foreign score	1200
+CosMx	N4	100	fpp	base	No neighbouring foreign score	1200
+CosMx	N4	100	fpp	corrupt	No neighbouring foreign score	1171
+CosMx	N4	100	fpp	corrupt	Too few distinct boundary swaps	29
+CosMx	N4	100	fpp	eligibility	No alternative cell type	1200
+CosMx	N4	100	fpp25	fpp25	No neighbouring foreign score	1200
+CosMx	N4	100	scattered	base	No neighbouring foreign score	1200
+CosMx	N4	100	transplant	base	No neighbouring foreign score	1144
+CosMx	N4	400	fpp	base	No neighbouring foreign score	1200
+CosMx	N4	400	fpp	corrupt	No neighbouring foreign score	923
+CosMx	N4	400	fpp	corrupt	Too few distinct boundary swaps	277
+CosMx	N4	400	fpp	eligibility	No alternative cell type	1200
+CosMx	N4	400	fpp25	fpp25	No neighbouring foreign score	1200
+CosMx	N4	400	scattered	base	No neighbouring foreign score	1200
+CosMx	N4	400	transplant	base	No neighbouring foreign score	800
+MERFISH/MERSCOPE	N0	25	fpp	corrupt	Too few distinct boundary swaps	22
+MERFISH/MERSCOPE	N0	25	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N0	100	fpp	corrupt	Too few distinct boundary swaps	75
+MERFISH/MERSCOPE	N0	100	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N0	400	fpp	corrupt	Too few distinct boundary swaps	535
+MERFISH/MERSCOPE	N0	400	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N1	25	fpp	corrupt	Too few distinct boundary swaps	22
+MERFISH/MERSCOPE	N1	25	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N1	100	fpp	corrupt	Too few distinct boundary swaps	75
+MERFISH/MERSCOPE	N1	100	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N1	400	fpp	corrupt	Too few distinct boundary swaps	535
+MERFISH/MERSCOPE	N1	400	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N2	25	fpp	corrupt	Too few distinct boundary swaps	22
+MERFISH/MERSCOPE	N2	25	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N2	25	scattered	base	200 failures	1200
+MERFISH/MERSCOPE	N2	100	fpp	base	200 failures	13
+MERFISH/MERSCOPE	N2	100	fpp	corrupt	200 failures	6
+MERFISH/MERSCOPE	N2	100	fpp	corrupt	Too few distinct boundary swaps	75
+MERFISH/MERSCOPE	N2	100	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N2	100	scattered	base	200 failures	1200
+MERFISH/MERSCOPE	N2	100	transplant	base	200 failures	128
+MERFISH/MERSCOPE	N2	400	fpp	base	200 failures	519
+MERFISH/MERSCOPE	N2	400	fpp	corrupt	200 failures	160
+MERFISH/MERSCOPE	N2	400	fpp	corrupt	Too few distinct boundary swaps	535
+MERFISH/MERSCOPE	N2	400	fpp	eligibility	200 failures	69
+MERFISH/MERSCOPE	N2	400	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N2	400	fpp25	fpp25	200 failures	221
+MERFISH/MERSCOPE	N2	400	scattered	base	200 failures	1200
+MERFISH/MERSCOPE	N2	400	transplant	base	200 failures	340
+MERFISH/MERSCOPE	N3	25	fpp	corrupt	Too few distinct boundary swaps	22
+MERFISH/MERSCOPE	N3	25	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N3	100	fpp	corrupt	Too few distinct boundary swaps	75
+MERFISH/MERSCOPE	N3	100	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N3	400	fpp	corrupt	Too few distinct boundary swaps	535
+MERFISH/MERSCOPE	N3	400	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N4	25	fpp	base	Incomplete disjoint local matches	2
+MERFISH/MERSCOPE	N4	25	fpp	base	No neighbouring foreign score	600
+MERFISH/MERSCOPE	N4	25	fpp	corrupt	Incomplete disjoint local matches	1
+MERFISH/MERSCOPE	N4	25	fpp	corrupt	No neighbouring foreign score	597
+MERFISH/MERSCOPE	N4	25	fpp	corrupt	Too few distinct boundary swaps	22
+MERFISH/MERSCOPE	N4	25	fpp	eligibility	Incomplete disjoint local matches	1
+MERFISH/MERSCOPE	N4	25	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N4	25	fpp25	fpp25	Incomplete disjoint local matches	5
+MERFISH/MERSCOPE	N4	25	fpp25	fpp25	No neighbouring foreign score	600
+MERFISH/MERSCOPE	N4	25	scattered	base	Incomplete disjoint local matches	45
+MERFISH/MERSCOPE	N4	25	scattered	base	No neighbouring foreign score	600
+MERFISH/MERSCOPE	N4	25	transplant	base	Incomplete disjoint local matches	28
+MERFISH/MERSCOPE	N4	25	transplant	base	No neighbouring foreign score	600
+MERFISH/MERSCOPE	N4	100	fpp	base	Incomplete disjoint local matches	92
+MERFISH/MERSCOPE	N4	100	fpp	base	No neighbouring foreign score	600
+MERFISH/MERSCOPE	N4	100	fpp	corrupt	Incomplete disjoint local matches	54
+MERFISH/MERSCOPE	N4	100	fpp	corrupt	No neighbouring foreign score	590
+MERFISH/MERSCOPE	N4	100	fpp	corrupt	Too few distinct boundary swaps	75
+MERFISH/MERSCOPE	N4	100	fpp	eligibility	Incomplete disjoint local matches	23
+MERFISH/MERSCOPE	N4	100	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N4	100	fpp25	fpp25	Incomplete disjoint local matches	72
+MERFISH/MERSCOPE	N4	100	fpp25	fpp25	No neighbouring foreign score	600
+MERFISH/MERSCOPE	N4	100	scattered	base	Incomplete disjoint local matches	156
+MERFISH/MERSCOPE	N4	100	scattered	base	No neighbouring foreign score	600
+MERFISH/MERSCOPE	N4	100	transplant	base	Incomplete disjoint local matches	183
+MERFISH/MERSCOPE	N4	100	transplant	base	No neighbouring foreign score	600
+MERFISH/MERSCOPE	N4	400	fpp	base	Incomplete disjoint local matches	600
+MERFISH/MERSCOPE	N4	400	fpp	base	No neighbouring foreign score	600
+MERFISH/MERSCOPE	N4	400	fpp	corrupt	Incomplete disjoint local matches	190
+MERFISH/MERSCOPE	N4	400	fpp	corrupt	No neighbouring foreign score	475
+MERFISH/MERSCOPE	N4	400	fpp	corrupt	Too few distinct boundary swaps	535
+MERFISH/MERSCOPE	N4	400	fpp	eligibility	Incomplete disjoint local matches	503
+MERFISH/MERSCOPE	N4	400	fpp	eligibility	No alternative cell type	600
+MERFISH/MERSCOPE	N4	400	fpp25	fpp25	Incomplete disjoint local matches	599
+MERFISH/MERSCOPE	N4	400	fpp25	fpp25	No neighbouring foreign score	600
+MERFISH/MERSCOPE	N4	400	scattered	base	Incomplete disjoint local matches	394
+MERFISH/MERSCOPE	N4	400	scattered	base	No neighbouring foreign score	600
+MERFISH/MERSCOPE	N4	400	transplant	base	Incomplete disjoint local matches	163
+MERFISH/MERSCOPE	N4	400	transplant	base	No neighbouring foreign score	599
+Slide-tags	N0	25	fpp	corrupt	Too few distinct boundary swaps	41
+Slide-tags	N0	100	fpp	corrupt	Too few distinct boundary swaps	151
+Slide-tags	N0	400	fpp	corrupt	Too few distinct boundary swaps	543
+Slide-tags	N1	25	fpp	corrupt	Too few distinct boundary swaps	41
+Slide-tags	N1	100	fpp	corrupt	Too few distinct boundary swaps	151
+Slide-tags	N1	400	fpp	corrupt	Too few distinct boundary swaps	543
+Slide-tags	N2	25	fpp	base	200 failures	24
+Slide-tags	N2	25	fpp	corrupt	200 failures	13
+Slide-tags	N2	25	fpp	corrupt	Too few distinct boundary swaps	41
+Slide-tags	N2	25	fpp	eligibility	200 failures	28
+Slide-tags	N2	25	scattered	base	200 failures	600
+Slide-tags	N2	25	transplant	base	200 failures	54
+Slide-tags	N2	100	fpp	base	200 failures	599
+Slide-tags	N2	100	fpp	corrupt	200 failures	446
+Slide-tags	N2	100	fpp	corrupt	Too few distinct boundary swaps	151
+Slide-tags	N2	100	fpp	eligibility	200 failures	600
+Slide-tags	N2	100	fpp25	fpp25	200 failures	509
+Slide-tags	N2	100	scattered	base	200 failures	600
+Slide-tags	N2	100	transplant	base	200 failures	229
+Slide-tags	N2	400	fpp	base	200 failures	600
+Slide-tags	N2	400	fpp	corrupt	200 failures	57
+Slide-tags	N2	400	fpp	corrupt	Too few distinct boundary swaps	543
+Slide-tags	N2	400	fpp	eligibility	200 failures	600
+Slide-tags	N2	400	fpp25	fpp25	200 failures	600
+Slide-tags	N2	400	scattered	base	200 failures	600
+Slide-tags	N3	25	fpp	corrupt	Too few distinct boundary swaps	41
+Slide-tags	N3	100	fpp	corrupt	Too few distinct boundary swaps	151
+Slide-tags	N3	400	fpp	corrupt	Too few distinct boundary swaps	543
+Slide-tags	N4	25	fpp	base	Incomplete disjoint local matches	2
+Slide-tags	N4	25	fpp	corrupt	Too few distinct boundary swaps	41
+Slide-tags	N4	25	fpp	eligibility	Incomplete disjoint local matches	2
+Slide-tags	N4	25	fpp25	fpp25	Incomplete disjoint local matches	41
+Slide-tags	N4	25	scattered	base	Incomplete disjoint local matches	257
+Slide-tags	N4	25	transplant	base	Incomplete disjoint local matches	43
+Slide-tags	N4	100	fpp	base	Incomplete disjoint local matches	356
+Slide-tags	N4	100	fpp	corrupt	Incomplete disjoint local matches	218
+Slide-tags	N4	100	fpp	corrupt	Too few distinct boundary swaps	151
+Slide-tags	N4	100	fpp	eligibility	Incomplete disjoint local matches	365
+Slide-tags	N4	100	fpp25	fpp25	Incomplete disjoint local matches	350
+Slide-tags	N4	100	scattered	base	Incomplete disjoint local matches	491
+Slide-tags	N4	100	transplant	base	Incomplete disjoint local matches	79
+Slide-tags	N4	400	fpp	base	Incomplete disjoint local matches	600
+Slide-tags	N4	400	fpp	corrupt	Incomplete disjoint local matches	57
+Slide-tags	N4	400	fpp	corrupt	Too few distinct boundary swaps	543
+Slide-tags	N4	400	fpp	eligibility	Incomplete disjoint local matches	600
+Slide-tags	N4	400	fpp25	fpp25	Incomplete disjoint local matches	600
+Slide-tags	N4	400	scattered	base	Incomplete disjoint local matches	600
+Xenium	N0	25	fpp	corrupt	Too few distinct boundary swaps	85
+Xenium	N0	25	fpp	eligibility	No alternative cell type	800
+Xenium	N0	100	fpp	corrupt	Too few distinct boundary swaps	263
+Xenium	N0	100	fpp	eligibility	No alternative cell type	800
+Xenium	N0	100	fpp25	fpp25	No connected component large enough	200
+Xenium	N0	400	fpp	corrupt	Too few distinct boundary swaps	743
+Xenium	N0	400	fpp	eligibility	No alternative cell type	800
+Xenium	N0	400	fpp25	fpp25	No connected component large enough	200
+Xenium	N1	25	fpp	corrupt	Too few distinct boundary swaps	85
+Xenium	N1	25	fpp	eligibility	No alternative cell type	800
+Xenium	N1	100	fpp	corrupt	Too few distinct boundary swaps	263
+Xenium	N1	100	fpp	eligibility	No alternative cell type	800
+Xenium	N1	100	fpp25	fpp25	No connected component large enough	200
+Xenium	N1	100	scattered	base	No connected component large enough	200
+Xenium	N1	400	fpp	corrupt	Too few distinct boundary swaps	743
+Xenium	N1	400	fpp	eligibility	No alternative cell type	800
+Xenium	N1	400	fpp25	fpp25	No connected component large enough	200
+Xenium	N1	400	scattered	base	No connected component large enough	200
+Xenium	N2	25	fpp	base	200 failures	200
+Xenium	N2	25	fpp	corrupt	200 failures	165
+Xenium	N2	25	fpp	corrupt	Too few distinct boundary swaps	85
+Xenium	N2	25	fpp	eligibility	No alternative cell type	800
+Xenium	N2	25	fpp25	fpp25	200 failures	201
+Xenium	N2	25	scattered	base	200 failures	1800
+Xenium	N2	25	transplant	base	200 failures	151
+Xenium	N2	100	fpp	base	200 failures	385
+Xenium	N2	100	fpp	corrupt	200 failures	171
+Xenium	N2	100	fpp	corrupt	Too few distinct boundary swaps	263
+Xenium	N2	100	fpp	eligibility	200 failures	68
+Xenium	N2	100	fpp	eligibility	No alternative cell type	800
+Xenium	N2	100	fpp25	fpp25	200 failures	250
+Xenium	N2	100	fpp25	fpp25	No connected component large enough	200
+Xenium	N2	100	scattered	base	200 failures	1800
+Xenium	N2	100	transplant	base	200 failures	247
+Xenium	N2	400	fpp	base	200 failures	752
+Xenium	N2	400	fpp	corrupt	200 failures	127
+Xenium	N2	400	fpp	corrupt	Too few distinct boundary swaps	743
+Xenium	N2	400	fpp	eligibility	200 failures	648
+Xenium	N2	400	fpp	eligibility	No alternative cell type	800
+Xenium	N2	400	fpp25	fpp25	200 failures	684
+Xenium	N2	400	fpp25	fpp25	No connected component large enough	200
+Xenium	N2	400	scattered	base	200 failures	1800
+Xenium	N2	400	transplant	base	200 failures	376
+Xenium	N3	25	fpp	corrupt	Too few distinct boundary swaps	85
+Xenium	N3	25	fpp	eligibility	No alternative cell type	800
+Xenium	N3	100	fpp	corrupt	Too few distinct boundary swaps	263
+Xenium	N3	100	fpp	eligibility	No alternative cell type	800
+Xenium	N3	100	fpp25	fpp25	No connected component large enough	200
+Xenium	N3	400	fpp	corrupt	Too few distinct boundary swaps	743
+Xenium	N3	400	fpp	eligibility	No alternative cell type	800
+Xenium	N3	400	fpp25	fpp25	No connected component large enough	200
+Xenium	N4	25	fpp	base	Incomplete disjoint local matches	32
+Xenium	N4	25	fpp	base	No neighbouring foreign score	800
+Xenium	N4	25	fpp	corrupt	Incomplete disjoint local matches	21
+Xenium	N4	25	fpp	corrupt	No neighbouring foreign score	798
+Xenium	N4	25	fpp	corrupt	Too few distinct boundary swaps	85
+Xenium	N4	25	fpp	eligibility	Incomplete disjoint local matches	7
+Xenium	N4	25	fpp	eligibility	No alternative cell type	800
+Xenium	N4	25	fpp25	fpp25	Incomplete disjoint local matches	65
+Xenium	N4	25	fpp25	fpp25	No neighbouring foreign score	800
+Xenium	N4	25	scattered	base	Incomplete disjoint local matches	231
+Xenium	N4	25	scattered	base	No neighbouring foreign score	800
+Xenium	N4	25	transplant	base	Incomplete disjoint local matches	158
+Xenium	N4	25	transplant	base	No neighbouring foreign score	800
+Xenium	N4	100	fpp	base	Incomplete disjoint local matches	325
+Xenium	N4	100	fpp	base	No neighbouring foreign score	800
+Xenium	N4	100	fpp	corrupt	Incomplete disjoint local matches	149
+Xenium	N4	100	fpp	corrupt	No neighbouring foreign score	779
+Xenium	N4	100	fpp	corrupt	Too few distinct boundary swaps	263
+Xenium	N4	100	fpp	eligibility	Incomplete disjoint local matches	77
+Xenium	N4	100	fpp	eligibility	No alternative cell type	800
+Xenium	N4	100	fpp25	fpp25	Incomplete disjoint local matches	327
+Xenium	N4	100	fpp25	fpp25	No connected component large enough	200
+Xenium	N4	100	fpp25	fpp25	No neighbouring foreign score	800
+Xenium	N4	100	scattered	base	Incomplete disjoint local matches	478
+Xenium	N4	100	scattered	base	No neighbouring foreign score	800
+Xenium	N4	100	transplant	base	Incomplete disjoint local matches	144
+Xenium	N4	100	transplant	base	No neighbouring foreign score	800
+Xenium	N4	400	fpp	base	Incomplete disjoint local matches	800
+Xenium	N4	400	fpp	base	No neighbouring foreign score	800
+Xenium	N4	400	fpp	corrupt	Incomplete disjoint local matches	169
+Xenium	N4	400	fpp	corrupt	No neighbouring foreign score	688
+Xenium	N4	400	fpp	corrupt	Too few distinct boundary swaps	743
+Xenium	N4	400	fpp	eligibility	Incomplete disjoint local matches	739
+Xenium	N4	400	fpp	eligibility	No alternative cell type	800
+Xenium	N4	400	fpp25	fpp25	Incomplete disjoint local matches	797
+Xenium	N4	400	fpp25	fpp25	No connected component large enough	200
+Xenium	N4	400	fpp25	fpp25	No neighbouring foreign score	800
+Xenium	N4	400	scattered	base	Incomplete disjoint local matches	692
+Xenium	N4	400	scattered	base	No neighbouring foreign score	800
+Xenium	N4	400	transplant	base	Incomplete disjoint local matches	37
+Xenium	N4	400	transplant	base	No neighbouring foreign score	800
+bead array	N0	25	fpp	corrupt	Too few distinct boundary swaps	188
+bead array	N0	25	fpp	eligibility	No alternative cell type	1200
+bead array	N0	100	fpp	corrupt	Too few distinct boundary swaps	218
+bead array	N0	100	fpp	eligibility	No alternative cell type	1000
+bead array	N0	100	fpp25	fpp25	No connected component large enough	200
+bead array	N0	400	fpp	corrupt	Too few distinct boundary swaps	11
+bead array	N0	400	fpp	eligibility	No alternative cell type	600
+bead array	N0	400	fpp25	fpp25	No connected component large enough	600
+bead array	N1	25	fpp	corrupt	Too few distinct boundary swaps	188
+bead array	N1	25	fpp	eligibility	No alternative cell type	1200
+bead array	N1	100	fpp	corrupt	Too few distinct boundary swaps	218
+bead array	N1	100	fpp	eligibility	No alternative cell type	1000
+bead array	N1	100	fpp25	fpp25	No connected component large enough	200
+bead array	N1	100	scattered	base	No connected component large enough	200
+bead array	N1	100	transplant	base	No connected component large enough	200
+bead array	N1	400	fpp	corrupt	Too few distinct boundary swaps	11
+bead array	N1	400	fpp	eligibility	No alternative cell type	600
+bead array	N1	400	fpp25	fpp25	No connected component large enough	600
+bead array	N1	400	scattered	base	No connected component large enough	600
+bead array	N1	400	transplant	base	No connected component large enough	1
+bead array	N2	25	fpp	base	200 failures	2
+bead array	N2	25	fpp	corrupt	200 failures	2
+bead array	N2	25	fpp	corrupt	Too few distinct boundary swaps	188
+bead array	N2	25	fpp	eligibility	No alternative cell type	1200
+bead array	N2	25	scattered	base	200 failures	824
+bead array	N2	100	fpp	base	200 failures	351
+bead array	N2	100	fpp	corrupt	200 failures	136
+bead array	N2	100	fpp	corrupt	Too few distinct boundary swaps	218
+bead array	N2	100	fpp	eligibility	No alternative cell type	1000
+bead array	N2	100	fpp25	fpp25	200 failures	31
+bead array	N2	100	fpp25	fpp25	No connected component large enough	200
+bead array	N2	100	scattered	base	200 failures	1077
+bead array	N2	100	transplant	base	200 failures	22
+bead array	N2	400	fpp	base	200 failures	39
+bead array	N2	400	fpp	corrupt	200 failures	34
+bead array	N2	400	fpp	corrupt	Too few distinct boundary swaps	11
+bead array	N2	400	fpp	eligibility	No alternative cell type	600
+bead array	N2	400	fpp25	fpp25	200 failures	2
+bead array	N2	400	fpp25	fpp25	No connected component large enough	600
+bead array	N2	400	scattered	base	200 failures	1197
+bead array	N2	400	transplant	base	200 failures	1
+bead array	N3	25	fpp	corrupt	Too few distinct boundary swaps	188
+bead array	N3	25	fpp	eligibility	No alternative cell type	1200
+bead array	N3	100	fpp	corrupt	Too few distinct boundary swaps	218
+bead array	N3	100	fpp	eligibility	No alternative cell type	1000
+bead array	N3	100	fpp25	fpp25	No connected component large enough	200
+bead array	N3	400	fpp	corrupt	Too few distinct boundary swaps	11
+bead array	N3	400	fpp	eligibility	No alternative cell type	600
+bead array	N3	400	fpp25	fpp25	No connected component large enough	600
+bead array	N4	25	fpp	base	No neighbouring foreign score	1200
+bead array	N4	25	fpp	corrupt	No neighbouring foreign score	1012
+bead array	N4	25	fpp	corrupt	Too few distinct boundary swaps	188
+bead array	N4	25	fpp	eligibility	No alternative cell type	1200
+bead array	N4	25	fpp25	fpp25	No neighbouring foreign score	1200
+bead array	N4	25	scattered	base	No neighbouring foreign score	1200
+bead array	N4	25	transplant	base	No neighbouring foreign score	1200
+bead array	N4	100	fpp	base	No neighbouring foreign score	1000
+bead array	N4	100	fpp	corrupt	No neighbouring foreign score	782
+bead array	N4	100	fpp	corrupt	Too few distinct boundary swaps	218
+bead array	N4	100	fpp	eligibility	No alternative cell type	1000
+bead array	N4	100	fpp25	fpp25	No connected component large enough	200
+bead array	N4	100	fpp25	fpp25	No neighbouring foreign score	1000
+bead array	N4	100	scattered	base	No neighbouring foreign score	1200
+bead array	N4	100	transplant	base	No neighbouring foreign score	1004
+bead array	N4	400	fpp	base	No neighbouring foreign score	600
+bead array	N4	400	fpp	corrupt	No neighbouring foreign score	589
+bead array	N4	400	fpp	corrupt	Too few distinct boundary swaps	11
+bead array	N4	400	fpp	eligibility	No alternative cell type	600
+bead array	N4	400	fpp25	fpp25	No connected component large enough	600
+bead array	N4	400	fpp25	fpp25	No neighbouring foreign score	600
+bead array	N4	400	scattered	base	No neighbouring foreign score	1200
+bead array	N4	400	transplant	base	No neighbouring foreign score	601
