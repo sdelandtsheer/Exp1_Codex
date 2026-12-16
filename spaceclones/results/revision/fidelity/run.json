@@ -1,0 +1,9 @@
+{
+  "precision_threshold": 1e-06,
+  "seed": "deterministic",
+  "alpha": 0.05,
+  "design_sha256": "3497b1915770c14521f6611865600db65a56a78736747ecaa67de58b7253e995",
+  "status": "done",
+  "cpu_seconds": 1.5625,
+  "gates_changed": false
+}

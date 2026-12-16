@@ -1,0 +1,139 @@
+{
+  "D5": {
+    "samples": [
+      "GSM9268840",
+      "GSM9268841",
+      "GSM9268842",
+      "GSM9268843"
+    ],
+    "expression_matrices": [
+      "GSM9268843_Mouse_xenograft_filtered_feature_bc_matrix.h5"
+    ],
+    "reference_sample": "GSM9268843",
+    "source_names": [
+      "Capan-2 and SW1990"
+    ],
+    "spatial_obs": [
+      "SCT_snn_res.0.2",
+      "_index",
+      "log10_nCount_RNA",
+      "log10_nFeature_RNA",
+      "log10_numReads",
+      "log_umi",
+      "nCount_RNA",
+      "nCount_SCT",
+      "nFeature_RNA",
+      "nFeature_SCT",
+      "numReads",
+      "percent.mt",
+      "seurat_clusters"
+    ],
+    "spatial_files": [
+      "GSM9269159_Mouse_xenograft_BeadBarcodes.txt.gz",
+      "GSM9269159_Mouse_xenograft_spatial.h5ad",
+      "GSM9269165_Mouse_xenograft_spatial_maegatk.rds"
+    ],
+    "result": "not_evaluable",
+    "reason": "Combined reference, no separate line samples"
+  },
+  "D6": {
+    "sections": [
+      {
+        "section": "GSM5808054",
+        "eligible": 540,
+        "annotated": 328,
+        "annotation_fields": [
+          "barcode",
+          "nCount_Spatial",
+          "nFeature_Spatial",
+          "kmeans",
+          "leiden_clusters",
+          "phenotypes"
+        ],
+        "position_rows": 4992,
+        "one_to_one_with_leiden": true,
+        "labels": [
+          "Jak2_1",
+          "KP_1-1",
+          "KP_1-2",
+          "KP_1-3",
+          "Tgfbr2_1"
+        ]
+      },
+      {
+        "section": "GSM5808055",
+        "eligible": 639,
+        "annotated": 383,
+        "annotation_fields": [
+          "barcode",
+          "nCount_Spatial",
+          "nFeature_Spatial",
+          "kmeans",
+          "leiden_clusters",
+          "phenotypes"
+        ],
+        "position_rows": 4992,
+        "one_to_one_with_leiden": true,
+        "labels": [
+          "Ifngr2_2",
+          "KP_2-1",
+          "KP_2-2",
+          "KP_2-3",
+          "Tgfbr2_2"
+        ]
+      },
+      {
+        "section": "GSM5808056",
+        "eligible": 713,
+        "annotated": 329,
+        "annotation_fields": [
+          "barcode",
+          "nCount_Spatial",
+          "nFeature_Spatial",
+          "kmeans",
+          "leiden_clusters",
+          "phenotypes"
+        ],
+        "position_rows": 4992,
+        "one_to_one_with_leiden": true,
+        "labels": [
+          "Ifngr2_3",
+          "KP_3-1",
+          "KP_3-2",
+          "KP_3-3"
+        ]
+      },
+      {
+        "section": "GSM5808057",
+        "eligible": 724,
+        "annotated": 349,
+        "annotation_fields": [
+          "barcode",
+          "nCount_Spatial",
+          "nFeature_Spatial",
+          "kmeans",
+          "leiden_clusters",
+          "phenotypes"
+        ],
+        "position_rows": 4992,
+        "one_to_one_with_leiden": true,
+        "labels": [
+          "KP_4-1",
+          "KP_4-2",
+          "KP_4-3",
+          "KP_4-4",
+          "Tgfbr2_4-1",
+          "Tgfbr2_4-2"
+        ]
+      }
+    ],
+    "admission_minimum": 1000,
+    "result": "not_evaluable",
+    "reason": "Size exclusion and no unambiguous per-lesion control identity"
+  },
+  "sources": {
+    "D5": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE309537",
+    "D6": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193460",
+    "D6_label_interpretation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8992964/"
+  }
+}

@@ -1,0 +1,9 @@
+patient	section	labelled_spots	missing_coordinates	count_spots	missing_counts	unlabelled	zero_library	paired_spots
+A	A1	348	0	346	2	0	0	15
+B	B1	295	0	295	0	0	0	14
+C	C1	177	0	176	1	0	0	13
+D	D1	309	0	306	3	0	0	37
+E	E1	587	0	587	0	0	0	6
+F	F1	692	1	691	0	0	0	44
+G	G2	475	8	467	0	0	0	42
+H	H1	613	0	613	0	0	0	0

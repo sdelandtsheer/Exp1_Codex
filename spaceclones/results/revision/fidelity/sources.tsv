@@ -1,0 +1,3 @@
+label	url	status	part	attempts	bytes	sha256	stored_sha256	errors
+S26	https://pmc-oa-opendata.s3.amazonaws.com/PMC12766569.1/NIHMS2114502-supplement-Supplementary_tables.xlsx	available	S26 autocorr gene expr	1	5404152	b5ec1d956450e22207031a0c2f6905c7c9a5a9698cab2c82276a3558a72897fb	d9be7dacc2d98f4607b1f2e01531b9d709f571b1d15088365c1008be3c41b30f	
+release	https://raw.githubusercontent.com/jweissmanlab/PEtracer-2025/3a8076a2ac4d6a99f305c4ae1caa984b77188549/tumor_tracing/results/heritability.csv	available	CSV	1	69257	2c8f82d7340b7fded67469376439acb80cfea2a2f21da4f977c6312b3e35018a	2c8f82d7340b7fded67469376439acb80cfea2a2f21da4f977c6312b3e35018a	

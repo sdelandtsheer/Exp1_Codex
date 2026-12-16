@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<HOME>\PycharmProjects\Exp1_Codex\spaceclones\src\spaceclones\revisit_control.py", line 113, in fetch
+    with dest.open("xb") as f:
+         ~~~~~~~~~^^^^^^
+  File "<HOME>\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '<HOME>\\PycharmProjects\\Exp1_Codex\\spaceclones\\data\\revision\\control\\her2_tree.json'

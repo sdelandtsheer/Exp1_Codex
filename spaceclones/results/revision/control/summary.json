@@ -1,0 +1,53 @@
+{
+  "primary": {
+    "patients": 8,
+    "positive": 4,
+    "mean": 3.001498088396259,
+    "low": -6.878015224135324,
+    "high": 13.11503890043671,
+    "two_sided_p": 0.671875,
+    "assignments": 256,
+    "null_rejections": 12,
+    "null_size": 0.046875,
+    "connective_spots": 617,
+    "invasive_spots": 1758,
+    "mean_connective": 52.27089168687897,
+    "mean_invasive": 49.269393598482715,
+    "decision": "not_detected"
+  },
+  "adjacent": {
+    "patients": 7,
+    "positive": 3,
+    "mean": 0.4832667079849016,
+    "low": -9.091348488305094,
+    "high": 10.679541597199295,
+    "two_sided_p": 0.921875,
+    "assignments": 128,
+    "null_rejections": 6,
+    "null_size": 0.046875,
+    "connective_spots": 171,
+    "invasive_spots": 171,
+    "mean_connective": 61.41128304639381,
+    "mean_invasive": 60.9280163384089,
+    "decision": "descriptive"
+  },
+  "dataset": "HER2ST",
+  "post_hoc": true,
+  "original_E6_evaluable": false,
+  "design_sha256": "e3fdbdedde0d80600e65c56f8ccb41144d213b2763a8ffb9237c4085af96622f",
+  "control_type": "regional expression",
+  "source": "https://github.com/almaan/HER2st/tree/85df7411b987a7dec3feff9718b869a7a82091ec",
+  "license": "none stated on GitHub",
+  "reference": "https://doi.org/10.1038/s41467-021-26271-2",
+  "bootstrap_draws": 2000,
+  "seed": 20261215,
+  "alpha": 0.05,
+  "scale": 10000,
+  "genes": [
+    "COL1A1",
+    "COL1A2",
+    "COL3A1",
+    "DCN",
+    "LUM"
+  ]
+}

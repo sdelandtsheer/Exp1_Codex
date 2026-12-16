@@ -1,0 +1,483 @@
+study	platform	dataset	section_id	size	generator	null	panel	status	reason	masks
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N0	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N0	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N1	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N1	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N2	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N2	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N3	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N3	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	70
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N4	intrinsic	ok		130
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N4	score	base_failure	Incomplete disjoint local matches	70
+original	MERFISH/MERSCOPE	D2	M1-1	100	transplant	N4	score	ok		130
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N0	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N0	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N1	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N1	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N2	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N2	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N3	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N3	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	49
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N4	intrinsic	ok		151
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N4	score	base_failure	Incomplete disjoint local matches	49
+original	MERFISH/MERSCOPE	D2	M1-1	400	transplant	N4	score	ok		151
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N0	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N0	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N1	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N1	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N2	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N2	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N3	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N3	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	86
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N4	intrinsic	ok		114
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N4	score	base_failure	Incomplete disjoint local matches	86
+original	MERFISH/MERSCOPE	D2	M1-2	100	transplant	N4	score	ok		114
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N0	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N0	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N1	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N1	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N2	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N2	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N3	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N3	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	73
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N4	intrinsic	ok		127
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N4	score	base_failure	Incomplete disjoint local matches	73
+original	MERFISH/MERSCOPE	D2	M1-2	400	transplant	N4	score	ok		127
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N0	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N0	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N1	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N1	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N2	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N2	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N3	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N3	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	27
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N4	intrinsic	ok		173
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N4	score	base_failure	Incomplete disjoint local matches	27
+original	MERFISH/MERSCOPE	D2	M1-3	100	transplant	N4	score	ok		173
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N0	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N0	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N1	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N1	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N2	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N2	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N3	intrinsic	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N3	score	ok		200
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	41
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N4	intrinsic	ok		159
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N4	score	base_failure	Incomplete disjoint local matches	41
+original	MERFISH/MERSCOPE	D2	M1-3	400	transplant	N4	score	ok		159
+original	Slide-tags	D4	L1_Puck1	100	transplant	N0	intrinsic	ok		65
+original	Slide-tags	D4	L1_Puck1	100	transplant	N0	score	ok		65
+original	Slide-tags	D4	L1_Puck1	100	transplant	N1	intrinsic	ok		65
+original	Slide-tags	D4	L1_Puck1	100	transplant	N1	score	ok		65
+original	Slide-tags	D4	L1_Puck1	100	transplant	N2	intrinsic	base_failure	200 failures	65
+original	Slide-tags	D4	L1_Puck1	100	transplant	N2	score	base_failure	200 failures	65
+original	Slide-tags	D4	L1_Puck1	100	transplant	N3	intrinsic	ok		65
+original	Slide-tags	D4	L1_Puck1	100	transplant	N3	score	ok		65
+original	Slide-tags	D4	L1_Puck1	100	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	15
+original	Slide-tags	D4	L1_Puck1	100	transplant	N4	intrinsic	ok		50
+original	Slide-tags	D4	L1_Puck1	100	transplant	N4	score	base_failure	Incomplete disjoint local matches	15
+original	Slide-tags	D4	L1_Puck1	100	transplant	N4	score	ok		50
+original	Slide-tags	D4	L2_Puck1	100	transplant	N0	intrinsic	ok		164
+original	Slide-tags	D4	L2_Puck1	100	transplant	N0	score	ok		164
+original	Slide-tags	D4	L2_Puck1	100	transplant	N1	intrinsic	ok		164
+original	Slide-tags	D4	L2_Puck1	100	transplant	N1	score	ok		164
+original	Slide-tags	D4	L2_Puck1	100	transplant	N2	intrinsic	base_failure	200 failures	164
+original	Slide-tags	D4	L2_Puck1	100	transplant	N2	score	base_failure	200 failures	164
+original	Slide-tags	D4	L2_Puck1	100	transplant	N3	intrinsic	ok		164
+original	Slide-tags	D4	L2_Puck1	100	transplant	N3	score	ok		164
+original	Slide-tags	D4	L2_Puck1	100	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	64
+original	Slide-tags	D4	L2_Puck1	100	transplant	N4	intrinsic	ok		100
+original	Slide-tags	D4	L2_Puck1	100	transplant	N4	score	base_failure	Incomplete disjoint local matches	64
+original	Slide-tags	D4	L2_Puck1	100	transplant	N4	score	ok		100
+original	Xenium	S1	GSM9509134	100	transplant	N0	intrinsic	ok		200
+original	Xenium	S1	GSM9509134	100	transplant	N0	score	ok		200
+original	Xenium	S1	GSM9509134	100	transplant	N1	intrinsic	ok		200
+original	Xenium	S1	GSM9509134	100	transplant	N1	score	ok		200
+original	Xenium	S1	GSM9509134	100	transplant	N2	intrinsic	base_failure	200 failures	200
+original	Xenium	S1	GSM9509134	100	transplant	N2	score	base_failure	200 failures	200
+original	Xenium	S1	GSM9509134	100	transplant	N3	intrinsic	ok		200
+original	Xenium	S1	GSM9509134	100	transplant	N3	score	ok		200
+original	Xenium	S1	GSM9509134	100	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	108
+original	Xenium	S1	GSM9509134	100	transplant	N4	intrinsic	ok		92
+original	Xenium	S1	GSM9509134	100	transplant	N4	score	base_failure	Incomplete disjoint local matches	108
+original	Xenium	S1	GSM9509134	100	transplant	N4	score	ok		92
+original	Xenium	S1	GSM9509134	400	transplant	N0	intrinsic	ok		24
+original	Xenium	S1	GSM9509134	400	transplant	N0	score	ok		24
+original	Xenium	S1	GSM9509134	400	transplant	N1	intrinsic	ok		24
+original	Xenium	S1	GSM9509134	400	transplant	N1	score	ok		24
+original	Xenium	S1	GSM9509134	400	transplant	N2	intrinsic	base_failure	200 failures	24
+original	Xenium	S1	GSM9509134	400	transplant	N2	score	base_failure	200 failures	24
+original	Xenium	S1	GSM9509134	400	transplant	N3	intrinsic	ok		24
+original	Xenium	S1	GSM9509134	400	transplant	N3	score	ok		24
+original	Xenium	S1	GSM9509134	400	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	24
+original	Xenium	S1	GSM9509134	400	transplant	N4	score	base_failure	Incomplete disjoint local matches	24
+original	Xenium	S2	GSM7780153	100	transplant	N0	intrinsic	ok		200
+original	Xenium	S2	GSM7780153	100	transplant	N0	score	ok		200
+original	Xenium	S2	GSM7780153	100	transplant	N1	intrinsic	ok		200
+original	Xenium	S2	GSM7780153	100	transplant	N1	score	ok		200
+original	Xenium	S2	GSM7780153	100	transplant	N2	intrinsic	ok		200
+original	Xenium	S2	GSM7780153	100	transplant	N2	score	ok		200
+original	Xenium	S2	GSM7780153	100	transplant	N3	intrinsic	ok		200
+original	Xenium	S2	GSM7780153	100	transplant	N3	score	ok		200
+original	Xenium	S2	GSM7780153	100	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	25
+original	Xenium	S2	GSM7780153	100	transplant	N4	intrinsic	ok		175
+original	Xenium	S2	GSM7780153	100	transplant	N4	score	base_failure	Incomplete disjoint local matches	25
+original	Xenium	S2	GSM7780153	100	transplant	N4	score	ok		175
+original	Xenium	S2	GSM7780153	400	transplant	N0	intrinsic	ok		200
+original	Xenium	S2	GSM7780153	400	transplant	N0	score	ok		200
+original	Xenium	S2	GSM7780153	400	transplant	N1	intrinsic	ok		200
+original	Xenium	S2	GSM7780153	400	transplant	N1	score	ok		200
+original	Xenium	S2	GSM7780153	400	transplant	N2	intrinsic	ok		200
+original	Xenium	S2	GSM7780153	400	transplant	N2	score	ok		200
+original	Xenium	S2	GSM7780153	400	transplant	N3	intrinsic	ok		200
+original	Xenium	S2	GSM7780153	400	transplant	N3	score	ok		200
+original	Xenium	S2	GSM7780153	400	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	11
+original	Xenium	S2	GSM7780153	400	transplant	N4	intrinsic	ok		189
+original	Xenium	S2	GSM7780153	400	transplant	N4	score	base_failure	Incomplete disjoint local matches	11
+original	Xenium	S2	GSM7780153	400	transplant	N4	score	ok		189
+original	Xenium	S2	GSM7780154	100	transplant	N0	intrinsic	ok		200
+original	Xenium	S2	GSM7780154	100	transplant	N0	score	ok		200
+original	Xenium	S2	GSM7780154	100	transplant	N1	intrinsic	ok		200
+original	Xenium	S2	GSM7780154	100	transplant	N1	score	ok		200
+original	Xenium	S2	GSM7780154	100	transplant	N2	intrinsic	base_failure	200 failures	6
+original	Xenium	S2	GSM7780154	100	transplant	N2	intrinsic	extended_failure	Only 199/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	intrinsic	extended_failure	Only 207/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	intrinsic	extended_failure	Only 295/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	intrinsic	extended_failure	Only 343/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	intrinsic	extended_failure	Only 367/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	intrinsic	extended_failure	Only 376/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	intrinsic	extended_failure	Only 385/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	intrinsic	ok		187
+original	Xenium	S2	GSM7780154	100	transplant	N2	score	base_failure	200 failures	6
+original	Xenium	S2	GSM7780154	100	transplant	N2	score	extended_failure	Only 199/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	score	extended_failure	Only 207/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	score	extended_failure	Only 295/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	score	extended_failure	Only 343/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	score	extended_failure	Only 367/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	score	extended_failure	Only 376/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	score	extended_failure	Only 385/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	100	transplant	N2	score	ok		187
+original	Xenium	S2	GSM7780154	100	transplant	N3	intrinsic	ok		200
+original	Xenium	S2	GSM7780154	100	transplant	N3	score	ok		200
+original	Xenium	S2	GSM7780154	100	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	11
+original	Xenium	S2	GSM7780154	100	transplant	N4	intrinsic	ok		189
+original	Xenium	S2	GSM7780154	100	transplant	N4	score	base_failure	Incomplete disjoint local matches	11
+original	Xenium	S2	GSM7780154	100	transplant	N4	score	ok		189
+original	Xenium	S2	GSM7780154	400	transplant	N0	intrinsic	ok		200
+original	Xenium	S2	GSM7780154	400	transplant	N0	score	ok		200
+original	Xenium	S2	GSM7780154	400	transplant	N1	intrinsic	ok		200
+original	Xenium	S2	GSM7780154	400	transplant	N1	score	ok		200
+original	Xenium	S2	GSM7780154	400	transplant	N2	intrinsic	base_failure	200 failures	191
+original	Xenium	S2	GSM7780154	400	transplant	N2	intrinsic	extended_failure	Only 200/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	intrinsic	extended_failure	Only 205/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	intrinsic	extended_failure	Only 217/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	intrinsic	extended_failure	Only 226/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	intrinsic	extended_failure	Only 233/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	intrinsic	extended_failure	Only 241/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	intrinsic	extended_failure	Only 351/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	intrinsic	ok		2
+original	Xenium	S2	GSM7780154	400	transplant	N2	score	base_failure	200 failures	191
+original	Xenium	S2	GSM7780154	400	transplant	N2	score	extended_failure	Only 200/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	score	extended_failure	Only 205/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	score	extended_failure	Only 217/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	score	extended_failure	Only 226/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	score	extended_failure	Only 233/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	score	extended_failure	Only 241/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	score	extended_failure	Only 351/399 placements before 200 failures	1
+original	Xenium	S2	GSM7780154	400	transplant	N2	score	ok		2
+original	Xenium	S2	GSM7780154	400	transplant	N3	intrinsic	ok		200
+original	Xenium	S2	GSM7780154	400	transplant	N3	score	ok		200
+original	Xenium	S2	GSM7780154	400	transplant	N4	intrinsic	base_failure	Incomplete disjoint local matches	2
+original	Xenium	S2	GSM7780154	400	transplant	N4	intrinsic	ok		198
+original	Xenium	S2	GSM7780154	400	transplant	N4	score	base_failure	Incomplete disjoint local matches	2
+original	Xenium	S2	GSM7780154	400	transplant	N4	score	ok		198
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	intrinsic	ok		191
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	intrinsic	placement_failure	Only 0/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	intrinsic	placement_failure	Only 100/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	intrinsic	placement_failure	Only 125/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	intrinsic	placement_failure	Only 174/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	intrinsic	placement_failure	Only 26/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	intrinsic	placement_failure	Only 27/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	intrinsic	placement_failure	Only 3/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	intrinsic	placement_failure	Only 42/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	intrinsic	placement_failure	Only 54/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	score	ok		191
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	score	placement_failure	Only 0/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	score	placement_failure	Only 100/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	score	placement_failure	Only 125/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	score	placement_failure	Only 174/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	score	placement_failure	Only 26/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	score	placement_failure	Only 27/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	score	placement_failure	Only 3/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	score	placement_failure	Only 42/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N2	score	placement_failure	Only 54/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N4	intrinsic	ok		166
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N4	intrinsic	placement_failure	Incomplete disjoint local matches	34
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N4	score	ok		166
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp	N4	score	placement_failure	Incomplete disjoint local matches	34
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N2	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N2	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N4	intrinsic	ok		169
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N4	intrinsic	placement_failure	Incomplete disjoint local matches	31
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N4	score	ok		169
+transfer	MERFISH/MERSCOPE	D2	M1-4	100	fpp25	N4	score	placement_failure	Incomplete disjoint local matches	31
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	ok		141
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 0/199 placements before 200 failures	6
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 1/199 placements before 200 failures	4
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 11/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 111/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 120/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 132/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 138/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 14/199 placements before 200 failures	2
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 154/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 157/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 16/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 162/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 17/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 178/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 18/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 185/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 19/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 192/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 2/199 placements before 200 failures	4
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 20/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 21/199 placements before 200 failures	2
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 25/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 3/199 placements before 200 failures	2
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 31/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 32/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 36/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 39/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 4/199 placements before 200 failures	5
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 49/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 5/199 placements before 200 failures	3
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 52/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 6/199 placements before 200 failures	2
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 7/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 8/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 82/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 83/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 84/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	intrinsic	placement_failure	Only 91/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	ok		141
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 0/199 placements before 200 failures	6
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 1/199 placements before 200 failures	4
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 11/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 111/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 120/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 132/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 138/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 14/199 placements before 200 failures	2
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 154/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 157/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 16/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 162/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 17/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 178/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 18/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 185/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 19/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 192/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 2/199 placements before 200 failures	4
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 20/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 21/199 placements before 200 failures	2
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 25/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 3/199 placements before 200 failures	2
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 31/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 32/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 36/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 39/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 4/199 placements before 200 failures	5
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 49/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 5/199 placements before 200 failures	3
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 52/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 6/199 placements before 200 failures	2
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 7/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 8/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 82/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 83/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 84/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N2	score	placement_failure	Only 91/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N4	intrinsic	ok		164
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N4	intrinsic	placement_failure	Incomplete disjoint local matches	36
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N4	score	ok		164
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp	N4	score	placement_failure	Incomplete disjoint local matches	36
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	intrinsic	ok		195
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	intrinsic	placement_failure	Only 17/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	intrinsic	placement_failure	Only 181/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	intrinsic	placement_failure	Only 193/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	intrinsic	placement_failure	Only 30/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	intrinsic	placement_failure	Only 9/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	score	ok		195
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	score	placement_failure	Only 17/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	score	placement_failure	Only 181/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	score	placement_failure	Only 193/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	score	placement_failure	Only 30/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N2	score	placement_failure	Only 9/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N4	intrinsic	ok		175
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N4	intrinsic	placement_failure	Incomplete disjoint local matches	25
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N4	score	ok		175
+transfer	MERFISH/MERSCOPE	D2	M2-1	100	fpp25	N4	score	placement_failure	Incomplete disjoint local matches	25
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	intrinsic	ok		195
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	intrinsic	placement_failure	Only 102/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	intrinsic	placement_failure	Only 105/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	intrinsic	placement_failure	Only 109/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	intrinsic	placement_failure	Only 157/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	intrinsic	placement_failure	Only 189/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	score	ok		195
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	score	placement_failure	Only 102/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	score	placement_failure	Only 105/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	score	placement_failure	Only 109/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	score	placement_failure	Only 157/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N2	score	placement_failure	Only 189/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N4	intrinsic	ok		188
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N4	intrinsic	placement_failure	Incomplete disjoint local matches	12
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N4	score	ok		188
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp	N4	score	placement_failure	Incomplete disjoint local matches	12
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N2	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N2	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N4	intrinsic	ok		195
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N4	intrinsic	placement_failure	Incomplete disjoint local matches	5
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N4	score	ok		195
+transfer	MERFISH/MERSCOPE	D2	M3-1	100	fpp25	N4	score	placement_failure	Incomplete disjoint local matches	5
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	intrinsic	ok		191
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	intrinsic	placement_failure	Only 0/199 placements before 200 failures	2
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	intrinsic	placement_failure	Only 149/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	intrinsic	placement_failure	Only 164/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	intrinsic	placement_failure	Only 19/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	intrinsic	placement_failure	Only 20/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	intrinsic	placement_failure	Only 43/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	intrinsic	placement_failure	Only 45/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	intrinsic	placement_failure	Only 90/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	score	ok		191
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	score	placement_failure	Only 0/199 placements before 200 failures	2
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	score	placement_failure	Only 149/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	score	placement_failure	Only 164/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	score	placement_failure	Only 19/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	score	placement_failure	Only 20/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	score	placement_failure	Only 43/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	score	placement_failure	Only 45/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N2	score	placement_failure	Only 90/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N4	intrinsic	ok		177
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N4	intrinsic	placement_failure	Incomplete disjoint local matches	23
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N4	score	ok		177
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp	N4	score	placement_failure	Incomplete disjoint local matches	23
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N2	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N2	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N4	intrinsic	ok		182
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N4	intrinsic	placement_failure	Incomplete disjoint local matches	18
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N4	score	ok		182
+transfer	MERFISH/MERSCOPE	D2	M3-2	100	fpp25	N4	score	placement_failure	Incomplete disjoint local matches	18
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N2	intrinsic	ok		198
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N2	intrinsic	placement_failure	Only 164/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N2	intrinsic	placement_failure	Only 4/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N2	score	ok		198
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N2	score	placement_failure	Only 164/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N2	score	placement_failure	Only 4/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N4	intrinsic	ok		197
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N4	intrinsic	placement_failure	Incomplete disjoint local matches	3
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N4	score	ok		197
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp	N4	score	placement_failure	Incomplete disjoint local matches	3
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N2	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N2	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N4	intrinsic	ok		191
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N4	intrinsic	placement_failure	Incomplete disjoint local matches	9
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N4	score	ok		191
+transfer	MERFISH/MERSCOPE	D2	M3-3	100	fpp25	N4	score	placement_failure	Incomplete disjoint local matches	9
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N2	intrinsic	ok		197
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N2	intrinsic	placement_failure	Only 107/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N2	intrinsic	placement_failure	Only 160/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N2	intrinsic	placement_failure	Only 32/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N2	score	ok		197
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N2	score	placement_failure	Only 107/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N2	score	placement_failure	Only 160/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N2	score	placement_failure	Only 32/199 placements before 200 failures	1
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N4	intrinsic	ok		175
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N4	intrinsic	placement_failure	Incomplete disjoint local matches	25
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N4	score	ok		175
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp	N4	score	placement_failure	Incomplete disjoint local matches	25
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N0	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N0	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N1	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N1	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N2	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N2	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N3	intrinsic	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N3	score	ok		200
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N4	intrinsic	ok		189
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N4	intrinsic	placement_failure	Incomplete disjoint local matches	11
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N4	score	ok		189
+transfer	MERFISH/MERSCOPE	D2	M3-4	100	fpp25	N4	score	placement_failure	Incomplete disjoint local matches	11
