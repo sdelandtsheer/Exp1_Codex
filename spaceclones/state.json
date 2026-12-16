@@ -170,7 +170,7 @@
     "FINALISE": {
       "attempts": 1,
       "status": "done",
-      "core_hours": 0.01349826388888889,
+      "core_hours": 0.014557291666666666,
       "note": "Reports regenerated"
     }
   },
@@ -185,10 +185,10 @@
     "too_conservative": "not_evaluable",
     "preempted": true
   },
-  "updated": "2026-12-16T02:40:24.577159+00:00",
+  "updated": "2026-12-16T02:45:42.466397+00:00",
   "budget": {
-    "core_hours_used": 17.864008871944442,
-    "wall_hours_used": 5.770958683888889
+    "core_hours_used": 17.86506789972222,
+    "wall_hours_used": 5.859261249999999
   },
   "cache_tag": "",
   "verdicts": {

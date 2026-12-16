@@ -31,7 +31,7 @@ Outcome **COMPLETE_W**. The protocol selected direction **W**. On MERFISH/MERSCO
 
 Scale selection in [pilot results](../results/E3/tables/scale.json). {'level': 'L2', 'seed': 20261215, 'pilot': 'M1-1', 'pilot_seconds': 139.2293909001164, 'lr_seconds': 0.7924682998564094, 'projected_seconds': {'L3': 604420.0406114184, 'L2': 127289.55233622857, 'L1': 11088.857469179658}, 'remaining_seconds': 471896.14848360035}
 
-50 tests passed in the working checkout. The synthetic interaction test emitted three LIANA view warnings. GNU Make is unavailable. A clean reconstruction from raw inputs has not been verified.
+50 tests passed in the working checkout and in a clean Git export of commit 5205bb4 using the same pinned environment. The synthetic interaction test emitted three LIANA view warnings. GNU Make is unavailable. A clean reconstruction from raw inputs has not been verified.
 
 # Computing environment
 
