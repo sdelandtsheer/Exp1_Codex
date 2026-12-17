@@ -1,0 +1,32 @@
+{
+  "DATA/tables/D4_assignment.tsv": {
+    "rows": 9,
+    "changed": {
+      "max_delta_um": {
+        "different": 9,
+        "max_absolute": 6.431098710768743e-13
+      }
+    }
+  },
+  "E3/tables/qq.parquet": {
+    "rows": 159681,
+    "changed": {
+      "observed": {
+        "different": 865,
+        "max_absolute": 1.5543122344752192e-15
+      }
+    }
+  },
+  "E4/tables/sections.tsv": {
+    "rows": 33,
+    "changed": {
+      "fingerprint": "run-specific cache fingerprint"
+    }
+  },
+  "design": "equal after omitting cache_tag",
+  "schedule": {
+    "level": "L2",
+    "estimated_level": "L3",
+    "replay": true
+  }
+}

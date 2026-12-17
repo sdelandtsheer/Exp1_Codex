@@ -1,11 +1,11 @@
 {
   "pages": 28,
-  "lines": 771,
+  "lines": 777,
   "figures": 6,
   "tables": 6,
-  "folded_characters": 60590,
-  "abstract_words": 181,
-  "claims": 158,
+  "folded_characters": 61033,
+  "abstract_words": 177,
+  "claims": 159,
   "references": 38,
   "frozen": {
     "config.yaml": "9b2cbe1511fd4cbd318b51d23c9867c2c85668ef462c34ebb53b7e71cde6892f",
@@ -17,9 +17,9 @@
     "results/gates/G4.json": "cc88e3e10ce9515a2f76e9b098074cb11b2995d8b76fda20de34d50941ac0c46"
   },
   "files": {
-    "reports/FINAL_MANUSCRIPT.pdf": "f66d487beebf1f8ea6eb252ce0c98fad529d12d0d3107fab0066c79efeb43b45",
-    "reports/FINAL_MANUSCRIPT.docx": "36e447f6148d2a9a9506f0436675c140a2cc65b820341d4b9b6e7d7d10205736",
-    "reports/FINAL_MANUSCRIPT.md": "c1f819df7ecef591057779a6ff71122ed8cad545cd931997b942589b87d709e6",
-    "reports/revision/claims.tsv": "a9c140916eef43b5f205d3057758d756dff9ea60f86175990f82f3a8354a7d62"
+    "reports/FINAL_MANUSCRIPT.pdf": "b2825181509569c9bbb4297c306491b171b26ea7a0f4937c4e88eefe3a589e32",
+    "reports/FINAL_MANUSCRIPT.docx": "3c091366059727dcf440302fb2ebc063ad059fab40655ee024150d6482bcc0dd",
+    "reports/FINAL_MANUSCRIPT.md": "d8ae9b57e188243d5c4538286bba4340ff48c53f705f904d6d24e5c6837e009a",
+    "reports/revision/claims.tsv": "8299822a44a1e4fda1213506896574cb1f28a0cd281973d9809bf71594062a26"
   }
 }

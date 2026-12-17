@@ -1,5 +1,13 @@
 # SPACECLONES
 
+## Journal revision
+
+Read the complete anonymous article as a [PDF](reports/FINAL_MANUSCRIPT.pdf), [editable Word file](reports/FINAL_MANUSCRIPT.docx) or [Markdown source](reports/FINAL_MANUSCRIPT.md). Start with the [updated checklist](reports/revision/READINESS.md) for what the study establishes and what remains unresolved. The [claim ledger](reports/revision/claims.tsv) maps the text and all table cells to their evidence.
+
+The [journal choice](reports/revision/JOURNAL.md), [simulated review](reports/revision/REVIEW.md), [revision plan](reports/revision/PLAN.md), [response](reports/revision/RESPONSE.md) and [reproduction guide](reports/revision/REPRODUCE.md) document the follow-up work. The original controller decisions and protocol manuscript are preserved below. There has been no submission.
+
+## Protocol edition
+
 The project tests whether clustered labels lead to spurious evidence for a clone effect. Read the [paper (PDF)](reports/MANUSCRIPT.pdf), [editable manuscript](reports/MANUSCRIPT.md), [run report](reports/FINAL_REPORT.md), [claim ledger](reports/claims.tsv) and [handover](reports/HANDOVER.md). The [controller state](state.json) and [self-assessment](results/assessment.json) distinguish completed work from scientific limitations.
 
 ## Reading the results

@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "Breadth": true,
+    "Instrument": true,
+    "Real shapes": true,
+    "Mechanism": true,
+    "Remedy": false,
+    "Positive control": false,
+    "Re-analysis": false,
+    "Reproducible": true,
+    "No open deviation": true
+  },
+  "score": 6,
+  "rating": "Draft needs additional analyses",
+  "previous": {
+    "criteria": {
+      "Breadth": true,
+      "Instrument": true,
+      "Real shapes": true,
+      "Mechanism": true,
+      "Remedy": false,
+      "Positive control": false,
+      "Re-analysis": false,
+      "Reproducible": false,
+      "No open deviation": true
+    },
+    "score": 5,
+    "rating": "Draft needs additional analyses"
+  },
+  "changed": [
+    "Reproducible"
+  ],
+  "source": "SPACECLONES_PROJECT.md section 12.6",
+  "original_gates_changed": false
+}

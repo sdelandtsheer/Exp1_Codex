@@ -125,7 +125,9 @@ class Paper:
         if re.search(r"(?i)codex|chatgpt|openai|[a-z]:\\users\\", s):
             raise ValueError("Identifying text in manuscript")
         target.with_suffix(".md").write_text(s, encoding="utf-8")
-        pd.DataFrame(self.claims).to_csv(revision/"claims.tsv", sep="\t", index=False)
+        # End records on the mandatory selector rather than empty table fields.
+        columns = ["block", "kind", "claim", "figure", "table", "cells", "source", "row"]
+        pd.DataFrame(self.claims, columns=columns).to_csv(revision/"claims.tsv", sep="\t", index=False)
         render_docx(self.blocks, target.with_suffix(".docx"))
         audit = render_pdf(self.blocks, target.with_suffix(".pdf"),
                            self.root/"data/journal-proofs" if proofs else None)
@@ -155,8 +157,8 @@ def opening(p):
     p.add(f"We placed {coverage.placed.sum():,} synthetic groups on {num} sections across "
           f"{coverage.platform.nunique()} platforms. The primary analysis used "
           f"{cohort.targets:,} placements of observed shapes on {cohort.sections} sections. "
-          f"At nominal {alpha}, tests of summed markers of neighbouring cell types rejected in "
-          f"the following proportions — {intervals}. The {pc(p.design['config']['analysis']['confidence'], 0)} intervals "
+          f"At nominal {alpha}, rejection rates for summed markers of neighbouring cell types "
+          f"were {intervals}. The {pc(p.design['config']['analysis']['confidence'], 0)} intervals "
           "resampled sections or, for Slide-tags, placements alone. "
           f"With equal section weights, transferred groups yielded {pc(m.primary.min())}–{pc(m.primary.max())} "
           f"versus {pc(m.other.min())}–{pc(m.other.max())} for scattered groups. "
@@ -908,6 +910,21 @@ def endmatter(p):
           "redistribution pending rights checks. No public archive of the new code and outputs "
           "has been deposited.", "versions.txt|design.json", "software, provenance and release status")
     p.reuse("Analysis packages included")
+    replay = p.json("revision/rebuild/verification.json")
+    comparison = p.tsv("revision/rebuild/comparison.tsv")
+    gates = comparison.table.str.startswith("gates/")
+    other = p.json("revision/rebuild/ancillary.json")
+    if not replay["verified"] or not comparison.agreement.all():
+        raise ValueError("Check replay findings")
+    p.add(f"A clean Windows checkout reproduced the original benchmark from {replay['raw_files']:,} "
+          f"checksum-verified files, archived admission records and the fixed schedule "
+          f"({other['schedule']['level']}). The run used the existing pinned environment and a "
+          "local interpreter for the Makefile recipes. All "
+          f"{int((~gates).sum())} prespecified comparison tables and {int(gates.sum())} decision "
+          "records agreed, including every group membership. Ancillary numerical differences "
+          "were at floating-point precision. We ran and tested the subsequent analyses separately.",
+          "revision/rebuild/verification.json|revision/rebuild/comparison.tsv|revision/rebuild/ancillary.json",
+          "primary reconstruction, paired fields, ancillary diagnostics")
     p.heading("Competing interests")
     p.add("Individual declarations are unavailable in this anonymous version.",
           "design.json", "disclosure status")

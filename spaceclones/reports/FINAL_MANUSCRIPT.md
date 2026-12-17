@@ -8,7 +8,7 @@ Cells from a common ancestor can share a neighbourhood. We asked how often tests
 
 ### Results
 
-We placed 54,911 synthetic groups on 33 sections across 6 platforms. The primary analysis used 2,453 placements of observed shapes on 8 sections. At nominal 5%, tests of summed markers of neighbouring cell types rejected in the following proportions — MERFISH/MERSCOPE 18.4% (12.1%–30.2%), Slide-tags 52.0% (49.5%–54.4%), Xenium 30.0% (5.4%–39.6%). The 95% intervals resampled sections or, for Slide-tags, placements alone. With equal section weights, transferred groups yielded 18.4%–49.7% versus 4.4%–5.3% for scattered groups. Pooled individual-marker rejection reached at most 14.8%. Slide-tags showed a shifted score distribution, MERFISH greater dispersion and Xenium both patterns. Evidence for misassignment was inconclusive. No correction met the joint coverage and calibration rule. Replaying the known placement law yielded 3.4%–4.1% rejection, rising to 4.8%–9.0% after a 20% spike.
+We placed 54,911 synthetic groups on 33 sections across 6 platforms. The primary analysis used 2,453 placements of observed shapes on 8 sections. At nominal 5%, rejection rates for summed markers of neighbouring cell types were MERFISH/MERSCOPE 18.4% (12.1%–30.2%), Slide-tags 52.0% (49.5%–54.4%), Xenium 30.0% (5.4%–39.6%). The 95% intervals resampled sections or, for Slide-tags, placements alone. With equal section weights, transferred groups yielded 18.4%–49.7% versus 4.4%–5.3% for scattered groups. Pooled individual-marker rejection reached at most 14.8%. Slide-tags showed a shifted score distribution, MERFISH greater dispersion and Xenium both patterns. Evidence for misassignment was inconclusive. No correction met the joint coverage and calibration rule. Replaying the known placement law yielded 3.4%–4.1% rejection, rising to 4.8%–9.0% after a 20% spike.
 
 ### Conclusions
 
@@ -369,6 +369,8 @@ The references identify source studies and dataset releases, including repositor
 The local reproducibility package includes the Python source, configuration, pinned environment, gate records, figure data, follow-up analyses and claim provenance. The source directory contains the computational procedures. Results are grouped by experiment, with follow-up tables in results/revision. Downloaded datasets are excluded from redistribution pending rights checks. No public archive of the new code and outputs has been deposited.
 
 Analysis packages included numpy 2.5.3, scipy 1.18.1, pandas 3.1.2, anndata 0.14.0, matplotlib 3.11.2. The full environment is recorded in requirements.txt.
+
+A clean Windows checkout reproduced the original benchmark from 371 checksum-verified files, archived admission records and the fixed schedule (L2). The run used the existing pinned environment and a local interpreter for the Makefile recipes. All 22 prespecified comparison tables and 5 decision records agreed, including every group membership. Ancillary numerical differences were at floating-point precision. We ran and tested the subsequent analyses separately.
 
 ### Competing interests
 

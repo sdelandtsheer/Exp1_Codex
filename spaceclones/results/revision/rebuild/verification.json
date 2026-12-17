@@ -1,0 +1,113 @@
+{
+  "verified": true,
+  "commit": "a412836a614cefda6b2207fc1e3888809b6d67bc",
+  "protocol": "2.0",
+  "runner": "make all via tools/windows/make.cmd and read_makefile.py",
+  "make_exit": 0,
+  "pytest_passed": 50,
+  "pytest_warnings": 3,
+  "python": "3.13.18",
+  "system": "Windows",
+  "existing_environment": true,
+  "raw_manifest": [
+    {
+      "dataset": "D1",
+      "files": 13,
+      "bytes": 148582
+    },
+    {
+      "dataset": "D2",
+      "files": 7,
+      "bytes": 4586678321
+    },
+    {
+      "dataset": "D3",
+      "files": 11,
+      "bytes": 735500
+    },
+    {
+      "dataset": "D4",
+      "files": 2,
+      "bytes": 6090963412
+    },
+    {
+      "dataset": "D5",
+      "files": 24,
+      "bytes": 229245594
+    },
+    {
+      "dataset": "D6",
+      "files": 17,
+      "bytes": 35115297
+    },
+    {
+      "dataset": "D7",
+      "files": 51,
+      "bytes": 4062501379
+    },
+    {
+      "dataset": "S1",
+      "files": 27,
+      "bytes": 3354136218
+    },
+    {
+      "dataset": "S2",
+      "files": 16,
+      "bytes": 1422882254
+    },
+    {
+      "dataset": "S3",
+      "files": 10,
+      "bytes": 820415649
+    },
+    {
+      "dataset": "S4",
+      "files": 192,
+      "bytes": 3146654152
+    },
+    {
+      "dataset": "S5",
+      "files": 1,
+      "bytes": 847
+    }
+  ],
+  "raw_files": 371,
+  "raw_bytes": 23749477205,
+  "comparison_rows": 27,
+  "agreement": 27,
+  "stages_match": true,
+  "decisions_match": true,
+  "stages": {
+    "SETUP": "done",
+    "E0": "done",
+    "DATA": "done",
+    "G0": "done",
+    "E1": "done",
+    "G1": "done",
+    "E2": "done",
+    "E3": "done",
+    "G2": "done",
+    "EL2": "done",
+    "E4": "done",
+    "G3": "done",
+    "E5": "done",
+    "E6": "skipped",
+    "G4": "done",
+    "EL4": "done",
+    "E7": "skipped",
+    "EXTENDED": "done",
+    "SOURCE": "done",
+    "FINALISE": "done"
+  },
+  "outcome": "COMPLETE_W",
+  "verdicts": {
+    "H1": "refuted",
+    "H2": "supported",
+    "H3": "inconclusive",
+    "H4": "refuted",
+    "H5": "not_evaluable"
+  },
+  "started": "2026-12-16T20:23:38.872779+00:00",
+  "last_stage_update": "2026-12-17T01:16:09.254285+00:00",
+  "recorded": "2026-12-17T01:18:36.769900+00:00"
+}
