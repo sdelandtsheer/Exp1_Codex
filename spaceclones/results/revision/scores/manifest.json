@@ -1,0 +1,36 @@
+{
+  "seed": 20261215,
+  "reference_draws": 199,
+  "bootstrap_draws": 2000,
+  "thinnings_per_section": 20,
+  "inputs": {
+    "config.yaml": "9b2cbe1511fd4cbd318b51d23c9867c2c85668ef462c34ebb53b7e71cde6892f",
+    "reports/revision/PLAN.md": "560403493b06d2f6d34ebc3afd96e0ad9a31755885534909f7415984a98b7221",
+    "results/E3/tables/placement_coverage.tsv": "99b40e3681ebb2fa86f0852aa8b47140999701fe573f11d1c18414ca80932874",
+    "results/gates/G2.json": "af207bfee16f91d2c4614c7867ea128502304429acb46e1cd20a96371bc418dd",
+    "results/admission.tsv": "e97b7c9e3be867d24993ac48cbbce0fe71dfcf0deb69295b0d757d59785bc6fa",
+    "results/E3/tables/clone_metrics.parquet": "e33cabaee052cfc85fe1218c20ef6596deeebeb6ddf65b2ebf95e275375c4448",
+    "results/E3/tables/fpr.parquet": "d9320ce2afeaf57700a976d5109421bd10925b57ae534c8240cb58ee8ad5e1bf",
+    "results/E3/tables/masks.parquet": "fae2ccd72e4aa5b94ca2f0ce57ca16f94e22f3a2c9ff9686e662581676d31c56",
+    "results/E3/tables/instrument_check.tsv": "26ef9ccaaa3e728ff04f96b0dcb85a2620ac205511888933aea17c765e140b57"
+  },
+  "outputs": {
+    "sources": 50,
+    "libraries": 8,
+    "instrument": 16,
+    "overlap": 28,
+    "verification": 96,
+    "depth_draws": 480,
+    "strata": 440,
+    "source_rates": 1204,
+    "exact_strata": 40,
+    "gate_audit": 8,
+    "coverage": 32,
+    "section": 248,
+    "size": 156,
+    "platform": 92,
+    "omissions": 248,
+    "contrasts": 94,
+    "depth": 16
+  }
+}
