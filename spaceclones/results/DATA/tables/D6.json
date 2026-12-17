@@ -1,0 +1,16 @@
+{
+  "dataset": "D6",
+  "status": "rejected",
+  "reason": "too_small",
+  "flags": "",
+  "platform": "Visium",
+  "source": "GSE193460",
+  "version": "",
+  "licence": "none stated",
+  "sections": 4,
+  "cells": 6363,
+  "eligible": 2616,
+  "eligible_population": "tumor spots",
+  "clones": 20,
+  "checks": "Observed 4/4 sections. Eligible tumour spots by section 540, 639, 713, 724. Lesion phenotypes recorded excluding periphery."
+}

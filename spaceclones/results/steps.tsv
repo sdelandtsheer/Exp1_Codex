@@ -1,0 +1,21 @@
+step	status	attempts	core_hours	note
+SETUP	done	1	0.0	See ENVIRONMENT.md
+E0	done	1	0.1318638888888889	Conservative reference wall plus measured port CPU. See checks.tsv.
+DATA	done	1	12.131055573333333	12 admission decisions (conservative CPU bound for concurrent admission)
+G0	done	1	4.774305555555556e-05	FULL
+E1	done	1	0.0024696180555555556	166 primary clone records
+G1	done	1	1.3020833333333334e-05	transplant
+E2	done	1	0.010733506944444445	23 sections with evaluable foreign signals
+E3	done	1	2.3860633680555554	L2, 33 sections. See omissions and instrument diagnostics.
+G2	done	1	0.0002126736111111111	full
+EL2	done	1	0.0	See archived searches and screening log
+E4	done	1	2.966519097222222	33 sections, none. 19800 E4-only step 2 masks requested. Method priority under budget pressure: False. See coverage.tsv and failures.tsv. N5 not run.
+G3	done	1	0.0	N4 exploratory
+E5	done	1	0.07755208333333333	PEtracer M3-T1, test and paired local sensitivity
+E6	skipped	1	0.0	No qualifying real positive control
+G4	done	1	0.0	skip
+EL4	done	1	0.0	See archived searches and screening log
+E7	skipped	0	0.0	Gate conditions unmet
+EXTENDED	done	1	0.14280815972222222	B=199 vs 399 on 2453 released primary masks, 10995/12265 matched mask-method pairs in 246.4 s. Rates conditional on matched masks. See draw_sensitivity_failures.tsv.
+SOURCE	done	1	0.001171875	Post hoc PEtracer population check on 104218 cells. No gate changed.
+FINALISE	report build	1	0.0	

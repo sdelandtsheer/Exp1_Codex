@@ -1,0 +1,629 @@
+dataset	metric	group	n	unit	x	cumulative	frequency
+D2	n_cells	Observed	166	clones	10.0	0.030120481927710843	5
+D2	n_cells	Observed	166	clones	11.0	0.03614457831325301	1
+D2	n_cells	Observed	166	clones	12.0	0.06626506024096386	5
+D2	n_cells	Observed	166	clones	13.0	0.0963855421686747	5
+D2	n_cells	Observed	166	clones	14.0	0.13855421686746988	7
+D2	n_cells	Observed	166	clones	15.0	0.1566265060240964	3
+D2	n_cells	Observed	166	clones	16.0	0.1686746987951807	2
+D2	n_cells	Observed	166	clones	18.0	0.18072289156626506	2
+D2	n_cells	Observed	166	clones	19.0	0.1927710843373494	2
+D2	n_cells	Observed	166	clones	20.0	0.19879518072289157	1
+D2	n_cells	Observed	166	clones	22.0	0.20481927710843373	1
+D2	n_cells	Observed	166	clones	23.0	0.21084337349397592	1
+D2	n_cells	Observed	166	clones	28.0	0.22289156626506024	2
+D2	n_cells	Observed	166	clones	30.0	0.2289156626506024	1
+D2	n_cells	Observed	166	clones	31.0	0.24096385542168675	2
+D2	n_cells	Observed	166	clones	32.0	0.25301204819277107	2
+D2	n_cells	Observed	166	clones	33.0	0.25903614457831325	1
+D2	n_cells	Observed	166	clones	34.0	0.26506024096385544	1
+D2	n_cells	Observed	166	clones	39.0	0.27710843373493976	2
+D2	n_cells	Observed	166	clones	40.0	0.28313253012048195	1
+D2	n_cells	Observed	166	clones	41.0	0.29518072289156627	2
+D2	n_cells	Observed	166	clones	43.0	0.3132530120481928	3
+D2	n_cells	Observed	166	clones	48.0	0.3192771084337349	1
+D2	n_cells	Observed	166	clones	49.0	0.3253012048192771	1
+D2	n_cells	Observed	166	clones	50.0	0.3313253012048193	1
+D2	n_cells	Observed	166	clones	53.0	0.3493975903614458	3
+D2	n_cells	Observed	166	clones	56.0	0.35542168674698793	1
+D2	n_cells	Observed	166	clones	57.0	0.3614457831325301	1
+D2	n_cells	Observed	166	clones	58.0	0.3674698795180723	1
+D2	n_cells	Observed	166	clones	61.0	0.37349397590361444	1
+D2	n_cells	Observed	166	clones	62.0	0.3855421686746988	2
+D2	n_cells	Observed	166	clones	63.0	0.39156626506024095	1
+D2	n_cells	Observed	166	clones	66.0	0.40963855421686746	3
+D2	n_cells	Observed	166	clones	71.0	0.41566265060240964	1
+D2	n_cells	Observed	166	clones	75.0	0.42168674698795183	1
+D2	n_cells	Observed	166	clones	79.0	0.42771084337349397	1
+D2	n_cells	Observed	166	clones	80.0	0.4397590361445783	2
+D2	n_cells	Observed	166	clones	81.0	0.4457831325301205	1
+D2	n_cells	Observed	166	clones	84.0	0.4578313253012048	2
+D2	n_cells	Observed	166	clones	86.0	0.463855421686747	1
+D2	n_cells	Observed	166	clones	88.0	0.46987951807228917	1
+D2	n_cells	Observed	166	clones	89.0	0.4759036144578313	1
+D2	n_cells	Observed	166	clones	93.0	0.4819277108433735	1
+D2	n_cells	Observed	166	clones	94.0	0.4879518072289157	1
+D2	n_cells	Observed	166	clones	96.0	0.5	2
+D2	n_cells	Observed	166	clones	98.0	0.5060240963855421	1
+D2	n_cells	Observed	166	clones	99.0	0.5180722891566265	2
+D2	n_cells	Observed	166	clones	100.0	0.5240963855421686	1
+D2	n_cells	Observed	166	clones	108.0	0.5301204819277109	1
+D2	n_cells	Observed	166	clones	112.0	0.536144578313253	1
+D2	n_cells	Observed	166	clones	115.0	0.5421686746987951	1
+D2	n_cells	Observed	166	clones	120.0	0.5481927710843374	1
+D2	n_cells	Observed	166	clones	121.0	0.5542168674698795	1
+D2	n_cells	Observed	166	clones	124.0	0.5602409638554217	1
+D2	n_cells	Observed	166	clones	126.0	0.5662650602409639	1
+D2	n_cells	Observed	166	clones	129.0	0.572289156626506	1
+D2	n_cells	Observed	166	clones	131.0	0.5783132530120482	1
+D2	n_cells	Observed	166	clones	133.0	0.5843373493975904	1
+D2	n_cells	Observed	166	clones	136.0	0.5903614457831325	1
+D2	n_cells	Observed	166	clones	137.0	0.5963855421686747	1
+D2	n_cells	Observed	166	clones	140.0	0.6024096385542169	1
+D2	n_cells	Observed	166	clones	182.0	0.608433734939759	1
+D2	n_cells	Observed	166	clones	220.0	0.6144578313253012	1
+D2	n_cells	Observed	166	clones	223.0	0.6204819277108434	1
+D2	n_cells	Observed	166	clones	230.0	0.6265060240963856	1
+D2	n_cells	Observed	166	clones	231.0	0.6325301204819277	1
+D2	n_cells	Observed	166	clones	234.0	0.6385542168674698	1
+D2	n_cells	Observed	166	clones	241.0	0.6445783132530121	1
+D2	n_cells	Observed	166	clones	250.0	0.6506024096385542	1
+D2	n_cells	Observed	166	clones	390.0	0.6566265060240963	1
+D2	n_cells	Observed	166	clones	454.0	0.6626506024096386	1
+D2	n_cells	Observed	166	clones	477.0	0.6686746987951807	1
+D2	n_cells	Observed	166	clones	487.0	0.6746987951807228	1
+D2	n_cells	Observed	166	clones	634.0	0.6807228915662651	1
+D2	n_cells	Observed	166	clones	635.0	0.6867469879518072	1
+D2	n_cells	Observed	166	clones	686.0	0.6927710843373494	1
+D2	n_cells	Observed	166	clones	689.0	0.6987951807228916	1
+D2	n_cells	Observed	166	clones	723.0	0.7048192771084337	1
+D2	n_cells	Observed	166	clones	727.0	0.7108433734939759	1
+D2	n_cells	Observed	166	clones	737.0	0.7168674698795181	1
+D2	n_cells	Observed	166	clones	1106.0	0.7228915662650602	1
+D2	n_cells	Observed	166	clones	1111.0	0.7289156626506024	1
+D2	n_cells	Observed	166	clones	1117.0	0.7349397590361446	1
+D2	n_cells	Observed	166	clones	1128.0	0.7409638554216867	1
+D2	n_cells	Observed	166	clones	1134.0	0.7469879518072289	1
+D2	n_cells	Observed	166	clones	1148.0	0.7530120481927711	1
+D2	n_cells	Observed	166	clones	1297.0	0.7590361445783133	1
+D2	n_cells	Observed	166	clones	1302.0	0.7650602409638554	1
+D2	n_cells	Observed	166	clones	1318.0	0.7710843373493976	1
+D2	n_cells	Observed	166	clones	1679.0	0.7771084337349398	1
+D2	n_cells	Observed	166	clones	1684.0	0.7831325301204819	1
+D2	n_cells	Observed	166	clones	1700.0	0.7891566265060241	1
+D2	n_cells	Observed	166	clones	1833.0	0.7951807228915663	1
+D2	n_cells	Observed	166	clones	1851.0	0.8012048192771084	1
+D2	n_cells	Observed	166	clones	1866.0	0.8072289156626506	1
+D2	n_cells	Observed	166	clones	1876.0	0.8132530120481928	1
+D2	n_cells	Observed	166	clones	1973.0	0.8192771084337349	1
+D2	n_cells	Observed	166	clones	2019.0	0.8253012048192772	1
+D2	n_cells	Observed	166	clones	2025.0	0.8313253012048193	1
+D2	n_cells	Observed	166	clones	2213.0	0.8373493975903614	1
+D2	n_cells	Observed	166	clones	2696.0	0.8433734939759037	1
+D2	n_cells	Observed	166	clones	2762.0	0.8493975903614458	1
+D2	n_cells	Observed	166	clones	3126.0	0.8554216867469879	1
+D2	n_cells	Observed	166	clones	3139.0	0.8614457831325302	1
+D2	n_cells	Observed	166	clones	3393.0	0.8674698795180723	1
+D2	n_cells	Observed	166	clones	3807.0	0.8734939759036144	1
+D2	n_cells	Observed	166	clones	3904.0	0.8795180722891566	1
+D2	n_cells	Observed	166	clones	4126.0	0.8855421686746988	1
+D2	n_cells	Observed	166	clones	4164.0	0.891566265060241	1
+D2	n_cells	Observed	166	clones	4245.0	0.8975903614457831	1
+D2	n_cells	Observed	166	clones	4324.0	0.9036144578313253	1
+D2	n_cells	Observed	166	clones	4427.0	0.9096385542168675	1
+D2	n_cells	Observed	166	clones	4563.0	0.9156626506024096	1
+D2	n_cells	Observed	166	clones	4564.0	0.9216867469879518	1
+D2	n_cells	Observed	166	clones	4793.0	0.927710843373494	1
+D2	n_cells	Observed	166	clones	5168.0	0.9337349397590361	1
+D2	n_cells	Observed	166	clones	5810.0	0.9397590361445783	1
+D2	n_cells	Observed	166	clones	6526.0	0.9457831325301205	1
+D2	n_cells	Observed	166	clones	8145.0	0.9518072289156626	1
+D2	n_cells	Observed	166	clones	8783.0	0.9578313253012049	1
+D2	n_cells	Observed	166	clones	9886.0	0.963855421686747	1
+D2	n_cells	Observed	166	clones	9998.0	0.9698795180722891	1
+D2	n_cells	Observed	166	clones	11523.0	0.9759036144578314	1
+D2	n_cells	Observed	166	clones	12576.0	0.9819277108433735	1
+D2	n_cells	Observed	166	clones	13257.0	0.9879518072289156	1
+D2	n_cells	Observed	166	clones	15095.0	0.9939759036144579	1
+D2	n_cells	Observed	166	clones	16621.0	1.0	1
+D2	same_clone_frac	Observed	131	clones	0.0	0.007633587786259542	1
+D2	same_clone_frac	Observed	131	clones	0.005868544600938967	0.015267175572519083	1
+D2	same_clone_frac	Observed	131	clones	0.006547619047619048	0.022900763358778626	1
+D2	same_clone_frac	Observed	131	clones	0.0071839080459770105	0.030534351145038167	1
+D2	same_clone_frac	Observed	131	clones	0.007482993197278912	0.03816793893129771	1
+D2	same_clone_frac	Observed	131	clones	0.009166666666666667	0.04580152671755725	1
+D2	same_clone_frac	Observed	131	clones	0.009672619047619048	0.05343511450381679	1
+D2	same_clone_frac	Observed	131	clones	0.010317460317460317	0.061068702290076333	1
+D2	same_clone_frac	Observed	131	clones	0.011904761904761904	0.07633587786259542	2
+D2	same_clone_frac	Observed	131	clones	0.012672811059907833	0.08396946564885496	1
+D2	same_clone_frac	Observed	131	clones	0.017063492063492062	0.0916030534351145	1
+D2	same_clone_frac	Observed	131	clones	0.018064182194616973	0.09923664122137404	1
+D2	same_clone_frac	Observed	131	clones	0.018625192012288783	0.10687022900763359	1
+D2	same_clone_frac	Observed	131	clones	0.02256302521008403	0.11450381679389313	1
+D2	same_clone_frac	Observed	131	clones	0.023106712564543892	0.12213740458015267	1
+D2	same_clone_frac	Observed	131	clones	0.024206349206349207	0.1297709923664122	1
+D2	same_clone_frac	Observed	131	clones	0.024882903981264637	0.13740458015267176	1
+D2	same_clone_frac	Observed	131	clones	0.02529128672745694	0.1450381679389313	1
+D2	same_clone_frac	Observed	131	clones	0.02581967213114754	0.15267175572519084	1
+D2	same_clone_frac	Observed	131	clones	0.026488095238095238	0.16030534351145037	1
+D2	same_clone_frac	Observed	131	clones	0.026707097933513026	0.16793893129770993	1
+D2	same_clone_frac	Observed	131	clones	0.02751937984496124	0.17557251908396945	1
+D2	same_clone_frac	Observed	131	clones	0.028348214285714286	0.183206106870229	1
+D2	same_clone_frac	Observed	131	clones	0.03278018278018278	0.19083969465648856	1
+D2	same_clone_frac	Observed	131	clones	0.03335253456221198	0.1984732824427481	1
+D2	same_clone_frac	Observed	131	clones	0.03335762876579203	0.20610687022900764	1
+D2	same_clone_frac	Observed	131	clones	0.03405257936507936	0.21374045801526717	1
+D2	same_clone_frac	Observed	131	clones	0.03413318452380952	0.22137404580152673	1
+D2	same_clone_frac	Observed	131	clones	0.03430192865676737	0.22900763358778625	1
+D2	same_clone_frac	Observed	131	clones	0.034948979591836724	0.2366412213740458	1
+D2	same_clone_frac	Observed	131	clones	0.035059523809523804	0.24427480916030533	1
+D2	same_clone_frac	Observed	131	clones	0.03515472435030795	0.25190839694656486	1
+D2	same_clone_frac	Observed	131	clones	0.03562429696287964	0.2595419847328244	1
+D2	same_clone_frac	Observed	131	clones	0.03566252587991719	0.26717557251908397	1
+D2	same_clone_frac	Observed	131	clones	0.03612351190476191	0.2748091603053435	1
+D2	same_clone_frac	Observed	131	clones	0.03618197278911565	0.2824427480916031	1
+D2	same_clone_frac	Observed	131	clones	0.036813186813186814	0.2900763358778626	1
+D2	same_clone_frac	Observed	131	clones	0.03692602040816327	0.29770992366412213	1
+D2	same_clone_frac	Observed	131	clones	0.03834325396825397	0.3053435114503817	1
+D2	same_clone_frac	Observed	131	clones	0.03902116402116402	0.31297709923664124	1
+D2	same_clone_frac	Observed	131	clones	0.04074381690660761	0.32061068702290074	1
+D2	same_clone_frac	Observed	131	clones	0.04151785714285714	0.3282442748091603	1
+D2	same_clone_frac	Observed	131	clones	0.041782407407407414	0.33587786259541985	1
+D2	same_clone_frac	Observed	131	clones	0.042174959871589084	0.3435114503816794	1
+D2	same_clone_frac	Observed	131	clones	0.044708994708994705	0.3511450381679389	1
+D2	same_clone_frac	Observed	131	clones	0.048098233003893376	0.35877862595419846	1
+D2	same_clone_frac	Observed	131	clones	0.048152485037730945	0.366412213740458	1
+D2	same_clone_frac	Observed	131	clones	0.04831536388140161	0.37404580152671757	1
+D2	same_clone_frac	Observed	131	clones	0.04860627177700348	0.3816793893129771	1
+D2	same_clone_frac	Observed	131	clones	0.04974800139033716	0.3893129770992366	1
+D2	same_clone_frac	Observed	131	clones	0.04982142857142857	0.3969465648854962	1
+D2	same_clone_frac	Observed	131	clones	0.050113795518207285	0.40458015267175573	1
+D2	same_clone_frac	Observed	131	clones	0.05024916943521594	0.4122137404580153	1
+D2	same_clone_frac	Observed	131	clones	0.05164490527393753	0.4198473282442748	1
+D2	same_clone_frac	Observed	131	clones	0.05324808935920046	0.42748091603053434	1
+D2	same_clone_frac	Observed	131	clones	0.05443409247757074	0.4351145038167939	1
+D2	same_clone_frac	Observed	131	clones	0.05459614225437011	0.44274809160305345	1
+D2	same_clone_frac	Observed	131	clones	0.056644587659625247	0.45038167938931295	1
+D2	same_clone_frac	Observed	131	clones	0.058287419651056015	0.4580152671755725	1
+D2	same_clone_frac	Observed	131	clones	0.06215873015873016	0.46564885496183206	1
+D2	same_clone_frac	Observed	131	clones	0.06405079365079365	0.4732824427480916	1
+D2	same_clone_frac	Observed	131	clones	0.06450254504051972	0.48091603053435117	1
+D2	same_clone_frac	Observed	131	clones	0.06574074074074074	0.48854961832061067	1
+D2	same_clone_frac	Observed	131	clones	0.07746913580246911	0.4961832061068702	1
+D2	same_clone_frac	Observed	131	clones	0.0799575015595758	0.5038167938931297	1
+D2	same_clone_frac	Observed	131	clones	0.08241396825396827	0.5114503816793893	1
+D2	same_clone_frac	Observed	131	clones	0.08356227106227106	0.5190839694656488	1
+D2	same_clone_frac	Observed	131	clones	0.08800295311923219	0.5267175572519084	1
+D2	same_clone_frac	Observed	131	clones	0.1039578111946533	0.5343511450381679	1
+D2	same_clone_frac	Observed	131	clones	0.10554971988795518	0.5419847328244275	1
+D2	same_clone_frac	Observed	131	clones	0.10600212077484804	0.549618320610687	1
+D2	same_clone_frac	Observed	131	clones	0.1188830220657736	0.5572519083969466	1
+D2	same_clone_frac	Observed	131	clones	0.1250757575757576	0.5648854961832062	1
+D2	same_clone_frac	Observed	131	clones	0.12541106128550075	0.5725190839694656	1
+D2	same_clone_frac	Observed	131	clones	0.12693408223823652	0.5801526717557252	1
+D2	same_clone_frac	Observed	131	clones	0.1271581152374056	0.5877862595419847	1
+D2	same_clone_frac	Observed	131	clones	0.12961921991772737	0.5954198473282443	1
+D2	same_clone_frac	Observed	131	clones	0.1327142857142857	0.6030534351145038	1
+D2	same_clone_frac	Observed	131	clones	0.14634353741496597	0.6106870229007634	1
+D2	same_clone_frac	Observed	131	clones	0.14942830239440408	0.6183206106870229	1
+D2	same_clone_frac	Observed	131	clones	0.14994426007391973	0.6259541984732825	1
+D2	same_clone_frac	Observed	131	clones	0.15057652392861395	0.6335877862595419	1
+D2	same_clone_frac	Observed	131	clones	0.15347830634196571	0.6412213740458015	1
+D2	same_clone_frac	Observed	131	clones	0.1536607142857143	0.648854961832061	1
+D2	same_clone_frac	Observed	131	clones	0.15703336258289258	0.6564885496183206	1
+D2	same_clone_frac	Observed	131	clones	0.16394250575548286	0.6641221374045801	1
+D2	same_clone_frac	Observed	131	clones	0.16429156353516325	0.6717557251908397	1
+D2	same_clone_frac	Observed	131	clones	0.1645261401830181	0.6793893129770993	1
+D2	same_clone_frac	Observed	131	clones	0.16484040457596477	0.6870229007633588	1
+D2	same_clone_frac	Observed	131	clones	0.17414765361680062	0.6946564885496184	1
+D2	same_clone_frac	Observed	131	clones	0.17464364506332017	0.7022900763358778	1
+D2	same_clone_frac	Observed	131	clones	0.17705788898818392	0.7099236641221374	1
+D2	same_clone_frac	Observed	131	clones	0.1773232641074051	0.7175572519083969	1
+D2	same_clone_frac	Observed	131	clones	0.1797768793051812	0.7251908396946565	1
+D2	same_clone_frac	Observed	131	clones	0.18056307557036422	0.732824427480916	1
+D2	same_clone_frac	Observed	131	clones	0.18185972343947804	0.7404580152671756	1
+D2	same_clone_frac	Observed	131	clones	0.18475536800972253	0.7480916030534351	1
+D2	same_clone_frac	Observed	131	clones	0.18527131782945735	0.7557251908396947	1
+D2	same_clone_frac	Observed	131	clones	0.1952800740549384	0.7633587786259542	1
+D2	same_clone_frac	Observed	131	clones	0.20080029954368578	0.7709923664122137	1
+D2	same_clone_frac	Observed	131	clones	0.204175308334716	0.7786259541984732	1
+D2	same_clone_frac	Observed	131	clones	0.20877642763593704	0.7862595419847328	1
+D2	same_clone_frac	Observed	131	clones	0.20911002205938636	0.7938931297709924	1
+D2	same_clone_frac	Observed	131	clones	0.20915586946610842	0.8015267175572519	1
+D2	same_clone_frac	Observed	131	clones	0.20932742792147782	0.8091603053435115	1
+D2	same_clone_frac	Observed	131	clones	0.2324653822998194	0.816793893129771	1
+D2	same_clone_frac	Observed	131	clones	0.23266377979763334	0.8244274809160306	1
+D2	same_clone_frac	Observed	131	clones	0.23342534397825718	0.8320610687022901	1
+D2	same_clone_frac	Observed	131	clones	0.23366809116809117	0.8396946564885496	1
+D2	same_clone_frac	Observed	131	clones	0.23800319501358075	0.8473282442748091	1
+D2	same_clone_frac	Observed	131	clones	0.23909135082604474	0.8549618320610687	1
+D2	same_clone_frac	Observed	131	clones	0.2550015894573637	0.8625954198473282	1
+D2	same_clone_frac	Observed	131	clones	0.26181473030585456	0.8702290076335878	1
+D2	same_clone_frac	Observed	131	clones	0.27501836368005417	0.8778625954198473	1
+D2	same_clone_frac	Observed	131	clones	0.2782676613861542	0.8854961832061069	1
+D2	same_clone_frac	Observed	131	clones	0.3719729582219619	0.8931297709923665	1
+D2	same_clone_frac	Observed	131	clones	0.3884443655455856	0.9007633587786259	1
+D2	same_clone_frac	Observed	131	clones	0.3969117146447369	0.9083969465648855	1
+D2	same_clone_frac	Observed	131	clones	0.410287564669008	0.916030534351145	1
+D2	same_clone_frac	Observed	131	clones	0.4107616924927475	0.9236641221374046	1
+D2	same_clone_frac	Observed	131	clones	0.41189962570222644	0.9312977099236641	1
+D2	same_clone_frac	Observed	131	clones	0.4130273806713147	0.9389312977099237	1
+D2	same_clone_frac	Observed	131	clones	0.4232154468212988	0.9465648854961832	1
+D2	same_clone_frac	Observed	131	clones	0.4449161829567848	0.9541984732824428	1
+D2	same_clone_frac	Observed	131	clones	0.47340704523644056	0.9618320610687023	1
+D2	same_clone_frac	Observed	131	clones	0.49706878345235606	0.9694656488549618	1
+D2	same_clone_frac	Observed	131	clones	0.5211539208602352	0.9770992366412213	1
+D2	same_clone_frac	Observed	131	clones	0.5527194201417586	0.9847328244274809	1
+D2	same_clone_frac	Observed	131	clones	0.5586527218981895	0.9923664122137404	1
+D2	same_clone_frac	Observed	131	clones	0.562822795397379	1.0	1
+D2	same_clone_frac	Toy scattered	600	tissues	0.0	0.22492222222222222	80972
+D2	same_clone_frac	Toy scattered	600	tissues	0.005	0.22879166666666667	1393
+D2	same_clone_frac	Toy scattered	600	tissues	0.01	0.24055833333333335	4236
+D2	same_clone_frac	Toy scattered	600	tissues	0.015	0.2647527777777778	8710
+D2	same_clone_frac	Toy scattered	600	tissues	0.02	0.3912555555555556	45541
+D2	same_clone_frac	Toy scattered	600	tissues	0.025	0.43882777777777776	17126
+D2	same_clone_frac	Toy scattered	600	tissues	0.03	0.4895083333333333	18245
+D2	same_clone_frac	Toy scattered	600	tissues	0.035	0.5368194444444444	17032
+D2	same_clone_frac	Toy scattered	600	tissues	0.04	0.5931583333333333	20282
+D2	same_clone_frac	Toy scattered	600	tissues	0.045	0.6210972222222222	10058
+D2	same_clone_frac	Toy scattered	600	tissues	0.05	0.6394444444444445	6605
+D2	same_clone_frac	Toy scattered	600	tissues	0.055	0.6511944444444444	4230
+D2	same_clone_frac	Toy scattered	600	tissues	0.06	0.660175	3233
+D2	same_clone_frac	Toy scattered	600	tissues	0.065	0.663675	1260
+D2	same_clone_frac	Toy scattered	600	tissues	0.07	0.6653305555555555	596
+D2	same_clone_frac	Toy scattered	600	tissues	0.0725	0.6653333333333333	1
+D2	same_clone_frac	Toy scattered	600	tissues	0.07375	0.6653416666666667	3
+D2	same_clone_frac	Toy scattered	600	tissues	0.075	0.6660333333333334	249
+D2	same_clone_frac	Toy scattered	600	tissues	0.07625	0.6660416666666666	3
+D2	same_clone_frac	Toy scattered	600	tissues	0.0775	0.6660611111111111	7
+D2	same_clone_frac	Toy scattered	600	tissues	0.07875	0.6661	14
+D2	same_clone_frac	Toy scattered	600	tissues	0.08	0.6665916666666667	177
+D2	same_clone_frac	Toy scattered	600	tissues	0.08125	0.6666666666666666	27
+D2	same_clone_frac	Toy scattered	600	tissues	0.0825	0.6667861111111111	43
+D2	same_clone_frac	Toy scattered	600	tissues	0.08375	0.6669611111111111	63
+D2	same_clone_frac	Toy scattered	600	tissues	0.085	0.6673416666666667	137
+D2	same_clone_frac	Toy scattered	600	tissues	0.08625	0.6676916666666667	126
+D2	same_clone_frac	Toy scattered	600	tissues	0.0875	0.6681277777777778	157
+D2	same_clone_frac	Toy scattered	600	tissues	0.08875	0.6687277777777778	216
+D2	same_clone_frac	Toy scattered	600	tissues	0.09	0.6696333333333333	326
+D2	same_clone_frac	Toy scattered	600	tissues	0.09125	0.6705916666666667	345
+D2	same_clone_frac	Toy scattered	600	tissues	0.0925	0.6719	471
+D2	same_clone_frac	Toy scattered	600	tissues	0.09375	0.6734611111111111	562
+D2	same_clone_frac	Toy scattered	600	tissues	0.095	0.6754527777777778	717
+D2	same_clone_frac	Toy scattered	600	tissues	0.09625	0.6779694444444444	906
+D2	same_clone_frac	Toy scattered	600	tissues	0.0975	0.6807138888888888	988
+D2	same_clone_frac	Toy scattered	600	tissues	0.09875	0.6841555555555555	1239
+D2	same_clone_frac	Toy scattered	600	tissues	0.1	0.6880805555555556	1413
+D2	same_clone_frac	Toy scattered	600	tissues	0.10125	0.6924527777777778	1574
+D2	same_clone_frac	Toy scattered	600	tissues	0.1025	0.6976888888888889	1885
+D2	same_clone_frac	Toy scattered	600	tissues	0.10375	0.7035972222222222	2127
+D2	same_clone_frac	Toy scattered	600	tissues	0.105	0.7098777777777778	2261
+D2	same_clone_frac	Toy scattered	600	tissues	0.10625	0.7166833333333333	2450
+D2	same_clone_frac	Toy scattered	600	tissues	0.1075	0.7237194444444445	2533
+D2	same_clone_frac	Toy scattered	600	tissues	0.10875	0.7310861111111111	2652
+D2	same_clone_frac	Toy scattered	600	tissues	0.11	0.7389638888888889	2836
+D2	same_clone_frac	Toy scattered	600	tissues	0.11125	0.7467777777777778	2813
+D2	same_clone_frac	Toy scattered	600	tissues	0.1125	0.7547388888888888	2866
+D2	same_clone_frac	Toy scattered	600	tissues	0.11375	0.7627444444444444	2882
+D2	same_clone_frac	Toy scattered	600	tissues	0.115	0.7705222222222222	2800
+D2	same_clone_frac	Toy scattered	600	tissues	0.11625	0.7779861111111112	2687
+D2	same_clone_frac	Toy scattered	600	tissues	0.1175	0.7851527777777778	2580
+D2	same_clone_frac	Toy scattered	600	tissues	0.11875	0.7918027777777777	2394
+D2	same_clone_frac	Toy scattered	600	tissues	0.12	0.7983833333333333	2369
+D2	same_clone_frac	Toy scattered	600	tissues	0.12125	0.8040194444444444	2029
+D2	same_clone_frac	Toy scattered	600	tissues	0.1225	0.8094694444444445	1962
+D2	same_clone_frac	Toy scattered	600	tissues	0.12375	0.8142944444444444	1737
+D2	same_clone_frac	Toy scattered	600	tissues	0.125	0.8189861111111111	1689
+D2	same_clone_frac	Toy scattered	600	tissues	0.12625	0.8231361111111111	1494
+D2	same_clone_frac	Toy scattered	600	tissues	0.1275	0.8271833333333334	1457
+D2	same_clone_frac	Toy scattered	600	tissues	0.12875	0.8309083333333334	1341
+D2	same_clone_frac	Toy scattered	600	tissues	0.13	0.8347583333333334	1386
+D2	same_clone_frac	Toy scattered	600	tissues	0.13125	0.8383638888888889	1298
+D2	same_clone_frac	Toy scattered	600	tissues	0.1325	0.8421527777777778	1364
+D2	same_clone_frac	Toy scattered	600	tissues	0.13375	0.8460527777777778	1404
+D2	same_clone_frac	Toy scattered	600	tissues	0.135	0.8500972222222222	1456
+D2	same_clone_frac	Toy scattered	600	tissues	0.13625	0.8544666666666667	1573
+D2	same_clone_frac	Toy scattered	600	tissues	0.1375	0.8594777777777778	1804
+D2	same_clone_frac	Toy scattered	600	tissues	0.13875	0.8648416666666666	1931
+D2	same_clone_frac	Toy scattered	600	tissues	0.14	0.8703388888888889	1979
+D2	same_clone_frac	Toy scattered	600	tissues	0.14125	0.8761972222222222	2109
+D2	same_clone_frac	Toy scattered	600	tissues	0.1425	0.882375	2224
+D2	same_clone_frac	Toy scattered	600	tissues	0.14375	0.8887944444444444	2311
+D2	same_clone_frac	Toy scattered	600	tissues	0.145	0.8954305555555555	2389
+D2	same_clone_frac	Toy scattered	600	tissues	0.14625	0.902475	2536
+D2	same_clone_frac	Toy scattered	600	tissues	0.1475	0.9096055555555556	2567
+D2	same_clone_frac	Toy scattered	600	tissues	0.14875	0.9167444444444445	2570
+D2	same_clone_frac	Toy scattered	600	tissues	0.15	0.9238194444444444	2547
+D2	same_clone_frac	Toy scattered	600	tissues	0.15125	0.9307083333333334	2480
+D2	same_clone_frac	Toy scattered	600	tissues	0.1525	0.9373222222222222	2381
+D2	same_clone_frac	Toy scattered	600	tissues	0.15375	0.9442083333333333	2479
+D2	same_clone_frac	Toy scattered	600	tissues	0.155	0.9506166666666667	2307
+D2	same_clone_frac	Toy scattered	600	tissues	0.15625	0.9565638888888889	2141
+D2	same_clone_frac	Toy scattered	600	tissues	0.1575	0.9619194444444444	1928
+D2	same_clone_frac	Toy scattered	600	tissues	0.15875	0.9669361111111111	1806
+D2	same_clone_frac	Toy scattered	600	tissues	0.16	0.9714583333333333	1628
+D2	same_clone_frac	Toy scattered	600	tissues	0.16125	0.9755833333333334	1485
+D2	same_clone_frac	Toy scattered	600	tissues	0.1625	0.9796138888888889	1451
+D2	same_clone_frac	Toy scattered	600	tissues	0.16375	0.9828666666666667	1171
+D2	same_clone_frac	Toy scattered	600	tissues	0.165	0.9856916666666666	1017
+D2	same_clone_frac	Toy scattered	600	tissues	0.16625	0.9882694444444444	928
+D2	same_clone_frac	Toy scattered	600	tissues	0.1675	0.9905333333333334	815
+D2	same_clone_frac	Toy scattered	600	tissues	0.16875	0.9923555555555555	656
+D2	same_clone_frac	Toy scattered	600	tissues	0.17	0.9938111111111111	524
+D2	same_clone_frac	Toy scattered	600	tissues	0.17125	0.9951555555555556	484
+D2	same_clone_frac	Toy scattered	600	tissues	0.1725	0.9962027777777778	377
+D2	same_clone_frac	Toy scattered	600	tissues	0.17375	0.9970333333333333	299
+D2	same_clone_frac	Toy scattered	600	tissues	0.175	0.9978083333333333	279
+D2	same_clone_frac	Toy scattered	600	tissues	0.17625	0.9983972222222223	212
+D2	same_clone_frac	Toy scattered	600	tissues	0.1775	0.9987944444444444	143
+D2	same_clone_frac	Toy scattered	600	tissues	0.17875	0.9990638888888889	97
+D2	same_clone_frac	Toy scattered	600	tissues	0.18	0.9993166666666666	91
+D2	same_clone_frac	Toy scattered	600	tissues	0.18125	0.9994722222222222	56
+D2	same_clone_frac	Toy scattered	600	tissues	0.1825	0.9996361111111111	59
+D2	same_clone_frac	Toy scattered	600	tissues	0.18375	0.99975	41
+D2	same_clone_frac	Toy scattered	600	tissues	0.185	0.9998194444444445	25
+D2	same_clone_frac	Toy scattered	600	tissues	0.18625	0.99985	11
+D2	same_clone_frac	Toy scattered	600	tissues	0.1875	0.9998861111111111	13
+D2	same_clone_frac	Toy scattered	600	tissues	0.18875	0.9999166666666667	11
+D2	same_clone_frac	Toy scattered	600	tissues	0.19	0.9999444444444444	10
+D2	same_clone_frac	Toy scattered	600	tissues	0.19125	0.9999611111111111	6
+D2	same_clone_frac	Toy scattered	600	tissues	0.1925	0.9999777777777777	6
+D2	same_clone_frac	Toy scattered	600	tissues	0.19375	0.9999861111111111	3
+D2	same_clone_frac	Toy scattered	600	tissues	0.195	0.9999888888888889	1
+D2	same_clone_frac	Toy scattered	600	tissues	0.19625	0.9999944444444444	2
+D2	same_clone_frac	Toy scattered	600	tissues	0.2	0.9999972222222222	1
+D2	same_clone_frac	Toy scattered	600	tissues	0.21375	1.0	1
+D2	same_clone_frac	Toy FPP	600	tissues	0.48	5.277777777777778e-05	19
+D2	same_clone_frac	Toy FPP	600	tissues	0.5	0.000425	134
+D2	same_clone_frac	Toy FPP	600	tissues	0.52	0.0017972222222222222	494
+D2	same_clone_frac	Toy FPP	600	tissues	0.54	0.005258333333333334	1246
+D2	same_clone_frac	Toy FPP	600	tissues	0.55	0.005261111111111111	1
+D2	same_clone_frac	Toy FPP	600	tissues	0.56	0.012094444444444444	2460
+D2	same_clone_frac	Toy FPP	600	tissues	0.565	0.012105555555555555	4
+D2	same_clone_frac	Toy FPP	600	tissues	0.575	0.012147222222222222	15
+D2	same_clone_frac	Toy FPP	600	tissues	0.58	0.02362222222222222	4131
+D2	same_clone_frac	Toy FPP	600	tissues	0.585	0.023661111111111112	14
+D2	same_clone_frac	Toy FPP	600	tissues	0.59	0.02374722222222222	31
+D2	same_clone_frac	Toy FPP	600	tissues	0.595	0.023866666666666668	43
+D2	same_clone_frac	Toy FPP	600	tissues	0.6	0.042216666666666666	6606
+D2	same_clone_frac	Toy FPP	600	tissues	0.605	0.042527777777777775	112
+D2	same_clone_frac	Toy FPP	600	tissues	0.61	0.04293333333333333	146
+D2	same_clone_frac	Toy FPP	600	tissues	0.615	0.04337222222222222	158
+D2	same_clone_frac	Toy FPP	600	tissues	0.62	0.06962222222222222	9450
+D2	same_clone_frac	Toy FPP	600	tissues	0.625	0.07037777777777778	272
+D2	same_clone_frac	Toy FPP	600	tissues	0.63	0.07140277777777777	369
+D2	same_clone_frac	Toy FPP	600	tissues	0.635	0.0724888888888889	391
+D2	same_clone_frac	Toy FPP	600	tissues	0.63625	0.07249444444444444	2
+D2	same_clone_frac	Toy FPP	600	tissues	0.64	0.10981388888888889	13435
+D2	same_clone_frac	Toy FPP	600	tissues	0.6425	0.10982222222222222	3
+D2	same_clone_frac	Toy FPP	600	tissues	0.645	0.111525	613
+D2	same_clone_frac	Toy FPP	600	tissues	0.64625	0.11153333333333333	3
+D2	same_clone_frac	Toy FPP	600	tissues	0.6475	0.1115388888888889	2
+D2	same_clone_frac	Toy FPP	600	tissues	0.64875	0.11154166666666666	1
+D2	same_clone_frac	Toy FPP	600	tissues	0.65	0.11378611111111112	808
+D2	same_clone_frac	Toy FPP	600	tissues	0.65125	0.11379444444444445	3
+D2	same_clone_frac	Toy FPP	600	tissues	0.6525	0.11380277777777778	3
+D2	same_clone_frac	Toy FPP	600	tissues	0.65375	0.11382777777777778	9
+D2	same_clone_frac	Toy FPP	600	tissues	0.655	0.11605833333333333	803
+D2	same_clone_frac	Toy FPP	600	tissues	0.65625	0.11608055555555556	8
+D2	same_clone_frac	Toy FPP	600	tissues	0.6575	0.11610833333333333	10
+D2	same_clone_frac	Toy FPP	600	tissues	0.65875	0.11613333333333334	9
+D2	same_clone_frac	Toy FPP	600	tissues	0.66	0.1643777777777778	17368
+D2	same_clone_frac	Toy FPP	600	tissues	0.66125	0.1644	8
+D2	same_clone_frac	Toy FPP	600	tissues	0.6625	0.16443611111111112	13
+D2	same_clone_frac	Toy FPP	600	tissues	0.66375	0.1644611111111111	9
+D2	same_clone_frac	Toy FPP	600	tissues	0.665	0.16726944444444444	1011
+D2	same_clone_frac	Toy FPP	600	tissues	0.66625	0.16730555555555557	13
+D2	same_clone_frac	Toy FPP	600	tissues	0.6675	0.16735555555555556	18
+D2	same_clone_frac	Toy FPP	600	tissues	0.66875	0.16741666666666666	22
+D2	same_clone_frac	Toy FPP	600	tissues	0.67	0.17072777777777778	1192
+D2	same_clone_frac	Toy FPP	600	tissues	0.67125	0.17078055555555555	19
+D2	same_clone_frac	Toy FPP	600	tissues	0.6725	0.1708388888888889	21
+D2	same_clone_frac	Toy FPP	600	tissues	0.67375	0.17090833333333333	25
+D2	same_clone_frac	Toy FPP	600	tissues	0.675	0.17459444444444444	1327
+D2	same_clone_frac	Toy FPP	600	tissues	0.67625	0.17464722222222223	19
+D2	same_clone_frac	Toy FPP	600	tissues	0.6775	0.17473055555555556	30
+D2	same_clone_frac	Toy FPP	600	tissues	0.67875	0.17484166666666667	40
+D2	same_clone_frac	Toy FPP	600	tissues	0.68	0.23248611111111112	20752
+D2	same_clone_frac	Toy FPP	600	tissues	0.68125	0.23261666666666667	47
+D2	same_clone_frac	Toy FPP	600	tissues	0.6825	0.23275555555555555	50
+D2	same_clone_frac	Toy FPP	600	tissues	0.68375	0.23286944444444443	41
+D2	same_clone_frac	Toy FPP	600	tissues	0.685	0.23715555555555556	1543
+D2	same_clone_frac	Toy FPP	600	tissues	0.68625	0.23734166666666667	67
+D2	same_clone_frac	Toy FPP	600	tissues	0.6875	0.2375722222222222	83
+D2	same_clone_frac	Toy FPP	600	tissues	0.68875	0.2378222222222222	90
+D2	same_clone_frac	Toy FPP	600	tissues	0.69	0.24242777777777777	1658
+D2	same_clone_frac	Toy FPP	600	tissues	0.69125	0.242675	89
+D2	same_clone_frac	Toy FPP	600	tissues	0.6925	0.24288055555555554	74
+D2	same_clone_frac	Toy FPP	600	tissues	0.69375	0.24313333333333334	91
+D2	same_clone_frac	Toy FPP	600	tissues	0.695	0.24800555555555556	1754
+D2	same_clone_frac	Toy FPP	600	tissues	0.69625	0.2483138888888889	111
+D2	same_clone_frac	Toy FPP	600	tissues	0.6975	0.24860555555555555	105
+D2	same_clone_frac	Toy FPP	600	tissues	0.69875	0.24889444444444445	104
+D2	same_clone_frac	Toy FPP	600	tissues	0.7	0.3078666666666667	21230
+D2	same_clone_frac	Toy FPP	600	tissues	0.70125	0.3081861111111111	115
+D2	same_clone_frac	Toy FPP	600	tissues	0.7025	0.3085861111111111	144
+D2	same_clone_frac	Toy FPP	600	tissues	0.70375	0.30900833333333333	152
+D2	same_clone_frac	Toy FPP	600	tissues	0.705	0.3147888888888889	2081
+D2	same_clone_frac	Toy FPP	600	tissues	0.70625	0.31519444444444444	146
+D2	same_clone_frac	Toy FPP	600	tissues	0.7075	0.3156527777777778	165
+D2	same_clone_frac	Toy FPP	600	tissues	0.70875	0.3160222222222222	133
+D2	same_clone_frac	Toy FPP	600	tissues	0.71	0.32214444444444446	2204
+D2	same_clone_frac	Toy FPP	600	tissues	0.71125	0.32260555555555553	166
+D2	same_clone_frac	Toy FPP	600	tissues	0.7125	0.3231472222222222	195
+D2	same_clone_frac	Toy FPP	600	tissues	0.71375	0.32377222222222224	225
+D2	same_clone_frac	Toy FPP	600	tissues	0.715	0.3302083333333333	2317
+D2	same_clone_frac	Toy FPP	600	tissues	0.71625	0.3307805555555556	206
+D2	same_clone_frac	Toy FPP	600	tissues	0.7175	0.3313583333333333	208
+D2	same_clone_frac	Toy FPP	600	tissues	0.71875	0.3319611111111111	217
+D2	same_clone_frac	Toy FPP	600	tissues	0.72	0.3817111111111111	17910
+D2	same_clone_frac	Toy FPP	600	tissues	0.72125	0.3824361111111111	261
+D2	same_clone_frac	Toy FPP	600	tissues	0.7225	0.38326944444444444	300
+D2	same_clone_frac	Toy FPP	600	tissues	0.72375	0.38401944444444447	270
+D2	same_clone_frac	Toy FPP	600	tissues	0.725	0.39058611111111113	2364
+D2	same_clone_frac	Toy FPP	600	tissues	0.72625	0.3913888888888889	289
+D2	same_clone_frac	Toy FPP	600	tissues	0.7275	0.3923055555555556	330
+D2	same_clone_frac	Toy FPP	600	tissues	0.72875	0.39313611111111113	299
+D2	same_clone_frac	Toy FPP	600	tissues	0.73	0.3996277777777778	2337
+D2	same_clone_frac	Toy FPP	600	tissues	0.73125	0.40050555555555556	316
+D2	same_clone_frac	Toy FPP	600	tissues	0.7325	0.4013805555555556	315
+D2	same_clone_frac	Toy FPP	600	tissues	0.73375	0.4023111111111111	335
+D2	same_clone_frac	Toy FPP	600	tissues	0.735	0.4090111111111111	2412
+D2	same_clone_frac	Toy FPP	600	tissues	0.73625	0.41000277777777777	357
+D2	same_clone_frac	Toy FPP	600	tissues	0.7375	0.4111388888888889	409
+D2	same_clone_frac	Toy FPP	600	tissues	0.73875	0.41231388888888887	423
+D2	same_clone_frac	Toy FPP	600	tissues	0.74	0.44387777777777776	11363
+D2	same_clone_frac	Toy FPP	600	tissues	0.74125	0.4450777777777778	432
+D2	same_clone_frac	Toy FPP	600	tissues	0.7425	0.44624722222222224	421
+D2	same_clone_frac	Toy FPP	600	tissues	0.74375	0.4472361111111111	356
+D2	same_clone_frac	Toy FPP	600	tissues	0.745	0.4542	2507
+D2	same_clone_frac	Toy FPP	600	tissues	0.74625	0.45539722222222223	431
+D2	same_clone_frac	Toy FPP	600	tissues	0.7475	0.45658055555555555	426
+D2	same_clone_frac	Toy FPP	600	tissues	0.74875	0.4578861111111111	470
+D2	same_clone_frac	Toy FPP	600	tissues	0.75	0.46455833333333335	2402
+D2	same_clone_frac	Toy FPP	600	tissues	0.75125	0.46581944444444445	454
+D2	same_clone_frac	Toy FPP	600	tissues	0.7525	0.4670611111111111	447
+D2	same_clone_frac	Toy FPP	600	tissues	0.75375	0.4683611111111111	468
+D2	same_clone_frac	Toy FPP	600	tissues	0.755	0.47524444444444447	2478
+D2	same_clone_frac	Toy FPP	600	tissues	0.75625	0.4765083333333333	455
+D2	same_clone_frac	Toy FPP	600	tissues	0.7575	0.47783611111111113	478
+D2	same_clone_frac	Toy FPP	600	tissues	0.75875	0.4791361111111111	468
+D2	same_clone_frac	Toy FPP	600	tissues	0.76	0.494275	5450
+D2	same_clone_frac	Toy FPP	600	tissues	0.76125	0.4957111111111111	517
+D2	same_clone_frac	Toy FPP	600	tissues	0.7625	0.4971833333333333	530
+D2	same_clone_frac	Toy FPP	600	tissues	0.76375	0.49851666666666666	480
+D2	same_clone_frac	Toy FPP	600	tissues	0.765	0.5051388888888889	2384
+D2	same_clone_frac	Toy FPP	600	tissues	0.76625	0.5065472222222223	507
+D2	same_clone_frac	Toy FPP	600	tissues	0.7675	0.5081	559
+D2	same_clone_frac	Toy FPP	600	tissues	0.76875	0.5095388888888889	518
+D2	same_clone_frac	Toy FPP	600	tissues	0.77	0.51685	2632
+D2	same_clone_frac	Toy FPP	600	tissues	0.77125	0.5182972222222222	521
+D2	same_clone_frac	Toy FPP	600	tissues	0.7725	0.5197	505
+D2	same_clone_frac	Toy FPP	600	tissues	0.77375	0.5211222222222223	512
+D2	same_clone_frac	Toy FPP	600	tissues	0.775	0.5283194444444445	2591
+D2	same_clone_frac	Toy FPP	600	tissues	0.77625	0.5299083333333333	572
+D2	same_clone_frac	Toy FPP	600	tissues	0.7775	0.5313694444444444	526
+D2	same_clone_frac	Toy FPP	600	tissues	0.77875	0.5328722222222222	541
+D2	same_clone_frac	Toy FPP	600	tissues	0.78	0.5409944444444444	2924
+D2	same_clone_frac	Toy FPP	600	tissues	0.78125	0.5426027777777778	579
+D2	same_clone_frac	Toy FPP	600	tissues	0.7825	0.544125	548
+D2	same_clone_frac	Toy FPP	600	tissues	0.78375	0.5456583333333334	552
+D2	same_clone_frac	Toy FPP	600	tissues	0.785	0.5534444444444444	2803
+D2	same_clone_frac	Toy FPP	600	tissues	0.78625	0.5548861111111111	519
+D2	same_clone_frac	Toy FPP	600	tissues	0.7875	0.5563444444444444	525
+D2	same_clone_frac	Toy FPP	600	tissues	0.78875	0.5578555555555555	544
+D2	same_clone_frac	Toy FPP	600	tissues	0.79	0.5664416666666666	3091
+D2	same_clone_frac	Toy FPP	600	tissues	0.79125	0.5679166666666666	531
+D2	same_clone_frac	Toy FPP	600	tissues	0.7925	0.5693222222222222	506
+D2	same_clone_frac	Toy FPP	600	tissues	0.79375	0.5709638888888889	591
+D2	same_clone_frac	Toy FPP	600	tissues	0.795	0.5801472222222223	3306
+D2	same_clone_frac	Toy FPP	600	tissues	0.79625	0.5817	559
+D2	same_clone_frac	Toy FPP	600	tissues	0.7975	0.5832666666666667	564
+D2	same_clone_frac	Toy FPP	600	tissues	0.79875	0.5847944444444444	550
+D2	same_clone_frac	Toy FPP	600	tissues	0.8	0.5953416666666667	3797
+D2	same_clone_frac	Toy FPP	600	tissues	0.80125	0.5969555555555556	581
+D2	same_clone_frac	Toy FPP	600	tissues	0.8025	0.5985527777777778	575
+D2	same_clone_frac	Toy FPP	600	tissues	0.80375	0.5999805555555555	514
+D2	same_clone_frac	Toy FPP	600	tissues	0.805	0.6125444444444444	4523
+D2	same_clone_frac	Toy FPP	600	tissues	0.80625	0.6139805555555555	517
+D2	same_clone_frac	Toy FPP	600	tissues	0.8075	0.615375	502
+D2	same_clone_frac	Toy FPP	600	tissues	0.80875	0.6168361111111111	526
+D2	same_clone_frac	Toy FPP	600	tissues	0.81	0.631125	5144
+D2	same_clone_frac	Toy FPP	600	tissues	0.81125	0.6326472222222222	548
+D2	same_clone_frac	Toy FPP	600	tissues	0.8125	0.6341888888888889	555
+D2	same_clone_frac	Toy FPP	600	tissues	0.81375	0.635625	517
+D2	same_clone_frac	Toy FPP	600	tissues	0.815	0.65225	5985
+D2	same_clone_frac	Toy FPP	600	tissues	0.81625	0.6537611111111111	544
+D2	same_clone_frac	Toy FPP	600	tissues	0.8175	0.6552055555555556	520
+D2	same_clone_frac	Toy FPP	600	tissues	0.81875	0.6567333333333333	550
+D2	same_clone_frac	Toy FPP	600	tissues	0.82	0.6752111111111111	6652
+D2	same_clone_frac	Toy FPP	600	tissues	0.82125	0.6766444444444445	516
+D2	same_clone_frac	Toy FPP	600	tissues	0.8225	0.6781277777777778	534
+D2	same_clone_frac	Toy FPP	600	tissues	0.82375	0.6796916666666667	563
+D2	same_clone_frac	Toy FPP	600	tissues	0.825	0.6998916666666667	7272
+D2	same_clone_frac	Toy FPP	600	tissues	0.82625	0.7012166666666667	477
+D2	same_clone_frac	Toy FPP	600	tissues	0.8275	0.7026333333333333	510
+D2	same_clone_frac	Toy FPP	600	tissues	0.82875	0.7040722222222222	518
+D2	same_clone_frac	Toy FPP	600	tissues	0.83	0.7247944444444444	7460
+D2	same_clone_frac	Toy FPP	600	tissues	0.83125	0.7261583333333334	491
+D2	same_clone_frac	Toy FPP	600	tissues	0.8325	0.72745	465
+D2	same_clone_frac	Toy FPP	600	tissues	0.83375	0.7288361111111111	499
+D2	same_clone_frac	Toy FPP	600	tissues	0.835	0.7482333333333333	6983
+D2	same_clone_frac	Toy FPP	600	tissues	0.83625	0.7496083333333333	495
+D2	same_clone_frac	Toy FPP	600	tissues	0.8375	0.7508888888888889	461
+D2	same_clone_frac	Toy FPP	600	tissues	0.83875	0.7521361111111111	449
+D2	same_clone_frac	Toy FPP	600	tissues	0.84	0.7696083333333333	6290
+D2	same_clone_frac	Toy FPP	600	tissues	0.84125	0.7708888888888888	461
+D2	same_clone_frac	Toy FPP	600	tissues	0.8425	0.7721694444444445	461
+D2	same_clone_frac	Toy FPP	600	tissues	0.84375	0.7734305555555555	454
+D2	same_clone_frac	Toy FPP	600	tissues	0.845	0.7880805555555556	5274
+D2	same_clone_frac	Toy FPP	600	tissues	0.84625	0.7891777777777778	395
+D2	same_clone_frac	Toy FPP	600	tissues	0.8475	0.7902638888888889	391
+D2	same_clone_frac	Toy FPP	600	tissues	0.84875	0.7913194444444445	380
+D2	same_clone_frac	Toy FPP	600	tissues	0.85	0.8024472222222222	4006
+D2	same_clone_frac	Toy FPP	600	tissues	0.85125	0.8034611111111111	365
+D2	same_clone_frac	Toy FPP	600	tissues	0.8525	0.8044527777777778	357
+D2	same_clone_frac	Toy FPP	600	tissues	0.85375	0.8054722222222223	367
+D2	same_clone_frac	Toy FPP	600	tissues	0.855	0.8133416666666666	2833
+D2	same_clone_frac	Toy FPP	600	tissues	0.85625	0.8142888888888888	341
+D2	same_clone_frac	Toy FPP	600	tissues	0.8575	0.8153055555555555	366
+D2	same_clone_frac	Toy FPP	600	tissues	0.85875	0.8162805555555556	351
+D2	same_clone_frac	Toy FPP	600	tissues	0.86	0.82135	1825
+D2	same_clone_frac	Toy FPP	600	tissues	0.86125	0.8224138888888889	383
+D2	same_clone_frac	Toy FPP	600	tissues	0.8625	0.8233416666666666	334
+D2	same_clone_frac	Toy FPP	600	tissues	0.86375	0.8243444444444444	361
+D2	same_clone_frac	Toy FPP	600	tissues	0.865	0.8274444444444444	1116
+D2	same_clone_frac	Toy FPP	600	tissues	0.86625	0.8286277777777777	426
+D2	same_clone_frac	Toy FPP	600	tissues	0.8675	0.8299277777777778	468
+D2	same_clone_frac	Toy FPP	600	tissues	0.86875	0.8313444444444444	510
+D2	same_clone_frac	Toy FPP	600	tissues	0.87	0.8337166666666667	854
+D2	same_clone_frac	Toy FPP	600	tissues	0.87125	0.8354277777777778	616
+D2	same_clone_frac	Toy FPP	600	tissues	0.8725	0.8370694444444444	591
+D2	same_clone_frac	Toy FPP	600	tissues	0.87375	0.8390388888888889	709
+D2	same_clone_frac	Toy FPP	600	tissues	0.875	0.8413722222222222	840
+D2	same_clone_frac	Toy FPP	600	tissues	0.87625	0.8436166666666667	808
+D2	same_clone_frac	Toy FPP	600	tissues	0.8775	0.8460861111111111	889
+D2	same_clone_frac	Toy FPP	600	tissues	0.87875	0.8490444444444445	1065
+D2	same_clone_frac	Toy FPP	600	tissues	0.88	0.8523527777777777	1191
+D2	same_clone_frac	Toy FPP	600	tissues	0.88125	0.855825	1250
+D2	same_clone_frac	Toy FPP	600	tissues	0.8825	0.8593555555555555	1271
+D2	same_clone_frac	Toy FPP	600	tissues	0.88375	0.8635	1492
+D2	same_clone_frac	Toy FPP	600	tissues	0.885	0.8679194444444445	1591
+D2	same_clone_frac	Toy FPP	600	tissues	0.88625	0.8725555555555555	1669
+D2	same_clone_frac	Toy FPP	600	tissues	0.8875	0.8775722222222222	1806
+D2	same_clone_frac	Toy FPP	600	tissues	0.88875	0.8829055555555556	1920
+D2	same_clone_frac	Toy FPP	600	tissues	0.89	0.8886722222222222	2076
+D2	same_clone_frac	Toy FPP	600	tissues	0.89125	0.8948083333333333	2209
+D2	same_clone_frac	Toy FPP	600	tissues	0.8925	0.9009	2193
+D2	same_clone_frac	Toy FPP	600	tissues	0.89375	0.9071694444444445	2257
+D2	same_clone_frac	Toy FPP	600	tissues	0.895	0.9138361111111111	2400
+D2	same_clone_frac	Toy FPP	600	tissues	0.89625	0.9204333333333333	2375
+D2	same_clone_frac	Toy FPP	600	tissues	0.8975	0.9272916666666666	2469
+D2	same_clone_frac	Toy FPP	600	tissues	0.89875	0.9338694444444444	2368
+D2	same_clone_frac	Toy FPP	600	tissues	0.9	0.9404638888888889	2374
+D2	same_clone_frac	Toy FPP	600	tissues	0.90125	0.9467194444444444	2252
+D2	same_clone_frac	Toy FPP	600	tissues	0.9025	0.9531583333333333	2318
+D2	same_clone_frac	Toy FPP	600	tissues	0.90375	0.9590666666666666	2127
+D2	same_clone_frac	Toy FPP	600	tissues	0.905	0.9647444444444444	2044
+D2	same_clone_frac	Toy FPP	600	tissues	0.90625	0.9696666666666667	1772
+D2	same_clone_frac	Toy FPP	600	tissues	0.9075	0.9746194444444445	1783
+D2	same_clone_frac	Toy FPP	600	tissues	0.90875	0.978975	1568
+D2	same_clone_frac	Toy FPP	600	tissues	0.91	0.9826638888888889	1328
+D2	same_clone_frac	Toy FPP	600	tissues	0.91125	0.9861694444444444	1262
+D2	same_clone_frac	Toy FPP	600	tissues	0.9125	0.9891027777777778	1056
+D2	same_clone_frac	Toy FPP	600	tissues	0.91375	0.9914805555555556	856
+D2	same_clone_frac	Toy FPP	600	tissues	0.915	0.9934944444444445	725
+D2	same_clone_frac	Toy FPP	600	tissues	0.91625	0.9951777777777778	606
+D2	same_clone_frac	Toy FPP	600	tissues	0.9175	0.9964388888888889	454
+D2	same_clone_frac	Toy FPP	600	tissues	0.91875	0.9975416666666667	397
+D2	same_clone_frac	Toy FPP	600	tissues	0.92	0.998275	264
+D2	same_clone_frac	Toy FPP	600	tissues	0.92125	0.9987777777777778	181
+D2	same_clone_frac	Toy FPP	600	tissues	0.9225	0.9992138888888888	157
+D2	same_clone_frac	Toy FPP	600	tissues	0.92375	0.9995138888888889	108
+D2	same_clone_frac	Toy FPP	600	tissues	0.925	0.9997277777777778	77
+D2	same_clone_frac	Toy FPP	600	tissues	0.92625	0.9998361111111111	39
+D2	same_clone_frac	Toy FPP	600	tissues	0.9275	0.9999	23
+D2	same_clone_frac	Toy FPP	600	tissues	0.92875	0.99995	18
+D2	same_clone_frac	Toy FPP	600	tissues	0.93	0.9999861111111111	13
+D2	same_clone_frac	Toy FPP	600	tissues	0.93125	0.9999972222222222	4
+D2	same_clone_frac	Toy FPP	600	tissues	0.9325	1.0	1

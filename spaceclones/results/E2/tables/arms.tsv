@@ -1,0 +1,68 @@
+dataset	section_id	platform	arm	ratio	status	reason
+D2	M1-1	MERFISH/MERSCOPE	nuclear		skipped	no_nuclear_counts
+D2	M1-2	MERFISH/MERSCOPE	nuclear		skipped	no_nuclear_counts
+D2	M1-3	MERFISH/MERSCOPE	nuclear		skipped	no_nuclear_counts
+D2	M1-4	MERFISH/MERSCOPE	nuclear		skipped	no_nuclear_counts
+D2	M2-1	MERFISH/MERSCOPE	nuclear		skipped	no_nuclear_counts
+D2	M3-1	MERFISH/MERSCOPE	nuclear		skipped	no_nuclear_counts
+D2	M3-2	MERFISH/MERSCOPE	nuclear		skipped	no_nuclear_counts
+D2	M3-3	MERFISH/MERSCOPE	nuclear		skipped	no_nuclear_counts
+D2	M3-4	MERFISH/MERSCOPE	nuclear		skipped	no_nuclear_counts
+D4	B94_04	bead array	foreign		skipped	no_eligible_contrast
+D4	B94_20	bead array	foreign		skipped	no_eligible_contrast
+D4	B94_23	bead array	foreign		skipped	no_eligible_contrast
+D4	B95_24	bead array	foreign		skipped	no_eligible_contrast
+D4	B99_22	bead array	foreign		skipped	no_eligible_contrast
+D4	C12_01	bead array	foreign		skipped	no_eligible_contrast
+D4	C12_02	bead array	foreign		skipped	no_eligible_contrast
+D4	C12_03	bead array	foreign		skipped	no_eligible_contrast
+D4	C12_04	bead array	foreign		skipped	no_eligible_contrast
+D4	C12_05	bead array	foreign		skipped	no_eligible_contrast
+D4	C12_09	bead array	foreign		skipped	no_eligible_contrast
+D4	C12_10	bead array	foreign		skipped	no_eligible_contrast
+D4	C12_12	bead array	foreign		skipped	no_eligible_contrast
+D4	C27_11	bead array	foreign		skipped	no_eligible_contrast
+D4	C36_09	bead array	foreign		skipped	no_eligible_contrast
+D4	C36_10	bead array	foreign		skipped	no_eligible_contrast
+D4	C36_11	bead array	foreign		skipped	no_eligible_contrast
+D4	C44_06	bead array	foreign		skipped	no_eligible_contrast
+D4	C44_08	bead array	foreign		skipped	no_eligible_contrast
+D4	Curio_001	bead array	foreign		skipped	no_eligible_contrast
+D4	Curio_002	bead array	foreign		skipped	no_eligible_contrast
+D4	Curio_003	bead array	foreign		skipped	no_eligible_contrast
+D4	Curio_004	bead array	foreign		skipped	no_eligible_contrast
+D4	Curio_09	bead array	foreign		skipped	no_eligible_contrast
+D4	Curio_10	bead array	foreign		skipped	no_eligible_contrast
+D4	L1_Puck1	Slide-tags	nuclear		skipped	no_nuclear_counts
+D4	L2_Puck1	Slide-tags	nuclear		skipped	no_nuclear_counts
+D4	L3_Puck1	Slide-tags	nuclear		skipped	no_nuclear_counts
+D4	L3_Puck2	Slide-tags	nuclear		skipped	no_nuclear_counts
+D4	L4_Puck1	Slide-tags	nuclear		skipped	no_nuclear_counts
+D4	M09_01	bead array	foreign		skipped	no_eligible_contrast
+D4	M09_04	bead array	foreign		skipped	no_eligible_contrast
+D4	M09_07	bead array	foreign		skipped	no_eligible_contrast
+D4	M09_08	bead array	foreign		skipped	no_eligible_contrast
+D4	M09_11	bead array	foreign		skipped	no_eligible_contrast
+D4	M09_13	bead array	foreign		skipped	no_eligible_contrast
+D4	M09_14	bead array	foreign		skipped	no_eligible_contrast
+D4	M09_17	bead array	foreign		skipped	no_eligible_contrast
+D4	M09_18	bead array	foreign		skipped	no_eligible_contrast
+D4	M11_05	bead array	foreign		skipped	no_eligible_contrast
+D4	M11_06	bead array	foreign		skipped	no_eligible_contrast
+D4	M11_08	bead array	foreign		skipped	no_eligible_contrast
+D4	M11_14	bead array	foreign		skipped	no_eligible_contrast
+D4	M18_01	bead array	foreign		skipped	no_eligible_contrast
+D4	M18_02	bead array	foreign		skipped	no_eligible_contrast
+D4	M18_04	bead array	foreign		skipped	no_eligible_contrast
+D4	M18_06	bead array	foreign		skipped	no_eligible_contrast
+D4	M18_13	bead array	foreign		skipped	no_eligible_contrast
+D4	M18_17	bead array	foreign		skipped	no_eligible_contrast
+D5			foreign		skipped	no_celltypes
+S2	GSM7780155	Xenium	foreign		skipped	no_eligible_contrast
+S3			foreign		skipped	no_celltypes
+S4			foreign		skipped	no_celltypes
+D7			foreign		skipped	no_celltypes
+all			RCTD		skipped	R unavailable
+all			cellAdmix		skipped	R unavailable
+all			ProSeg		skipped	outside permitted install list
+all			Mitchel marker overlap		skipped	dataset-specific lists unavailable

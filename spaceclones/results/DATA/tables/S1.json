@@ -1,0 +1,16 @@
+{
+  "dataset": "S1",
+  "status": "admitted_with_flags",
+  "reason": "",
+  "flags": "celltype_transferred,first_eight_by_size_rule,small_sections",
+  "platform": "Xenium",
+  "source": "GSE311609; CELLxGENE bd552f76-1f1b-43a3-b9ee-0aace57e90d6",
+  "version": "See MANIFEST.tsv",
+  "licence": "GEO none stated; Dong et al. CELLxGENE reference CC BY 4.0",
+  "sections": 8,
+  "cells": 659910,
+  "eligible": 67986,
+  "eligible_population": "malignant",
+  "clones": "",
+  "checks": "Correlation to broad-type centroids from matched study snRNA-seq. Tissue-level reference. No per-donor matching."
+}

@@ -1,0 +1,5 @@
+source	lineage_pass	spatial_pass	both_pass
+Table S26	True	False	False
+Primary E5	True	False	False
+E5 lineage and source population	True	False	False
+Independent graph check	True	False	False

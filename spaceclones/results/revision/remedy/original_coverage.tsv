@@ -1,0 +1,7 @@
+null	quality	observed	scheduled	complete	incomplete	outside_3_7	outside_2_10	complete_outside_3_7	complete_outside_2_10	minimum_complete_rate	maximum_complete_rate
+N0	incomplete	27	30	17	13	21	15	13	9	0.04628322026064937	0.24159416666666667
+N1	incomplete	27	30	14	16	22	9	13	7	0.013330913902837646	0.038773281543506635
+N2	incomplete	27	30	1	29	18	8	1	1	0.018645834876337475	0.018645834876337475
+N3	incomplete	27	30	17	13	21	8	12	4	0.015629274121475162	0.048933391337973704
+N4	incomplete	15	30	0	30	13	12	0	0		
+N5	not_run	0	0	0	0	0	0	0	0		

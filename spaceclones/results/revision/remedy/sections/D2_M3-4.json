@@ -1,0 +1,119 @@
+{
+  "study": "transfer",
+  "dataset": "D2",
+  "section_id": "M3-4",
+  "eligible": 15818,
+  "seed": 2024041289,
+  "genes": [
+    "Havcr2",
+    "Ibsp",
+    "Slc8a1",
+    "Cpa3",
+    "Ankrd1",
+    "C1qa",
+    "Pdgfa",
+    "Slc2a1",
+    "Wnt7b",
+    "Cyp11a1",
+    "Gabrp",
+    "Arg1",
+    "Fgfr2",
+    "Stxbp6",
+    "Nek2",
+    "Kif2c",
+    "Dab2",
+    "Lef1",
+    "Zbtb7b",
+    "Cldn4",
+    "Inava",
+    "Krt19",
+    "Grm6",
+    "Tcf7",
+    "Mreg",
+    "C1qc",
+    "Cxcl14",
+    "Fcmr",
+    "Itgb4",
+    "Myc",
+    "Twist1",
+    "Snai1",
+    "Ccr4",
+    "Ankrd65",
+    "Nes",
+    "Eomes",
+    "Vegfa",
+    "Gata2",
+    "Enpp1",
+    "Ccr2",
+    "Zeb1",
+    "Sox9",
+    "Slc7a2",
+    "Serpinf1",
+    "Serpinb5",
+    "Hoxa10",
+    "Tmprss11e",
+    "Gpr141",
+    "Gpr39",
+    "Il5"
+  ],
+  "scores": [
+    {
+      "column": 0,
+      "score": "sum_b cell",
+      "markers": 12,
+      "detected_cells": 10501
+    },
+    {
+      "column": 1,
+      "score": "sum_cdc",
+      "markers": 10,
+      "detected_cells": 8992
+    },
+    {
+      "column": 2,
+      "score": "sum_endothelial",
+      "markers": 15,
+      "detected_cells": 10020
+    },
+    {
+      "column": 3,
+      "score": "sum_fibroblast",
+      "markers": 9,
+      "detected_cells": 7520
+    },
+    {
+      "column": 4,
+      "score": "sum_macrophage",
+      "markers": 3,
+      "detected_cells": 3623
+    },
+    {
+      "column": 5,
+      "score": "sum_neutrophil",
+      "markers": 3,
+      "detected_cells": 3169
+    },
+    {
+      "column": 6,
+      "score": "sum_nk",
+      "markers": 8,
+      "detected_cells": 6002
+    },
+    {
+      "column": 7,
+      "score": "sum_pdc",
+      "markers": 7,
+      "detected_cells": 7780
+    },
+    {
+      "column": 8,
+      "score": "sum_t cell",
+      "markers": 10,
+      "detected_cells": 9233
+    }
+  ],
+  "inputs": "adb0ef0f1f1eb98d1f50cc832feea4589792e8dd73102371b57a9673b856f3e7",
+  "h5ad": "b5d8b597089d5eeb5238c22f837aabe17c3b25788b95411bd3b236879765b3f5",
+  "counts": "707dec5792ccc49765c09169f629da966c3147503843cbe50e78a1fc8ff2c9dd",
+  "elapsed_seconds": 15.644400499761105
+}

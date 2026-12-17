@@ -1,0 +1,7 @@
+query_id	query	gate	time_utc	returned_links	qualifying_identifier	note
+q1	null model clone spatial transcriptomics lineage permutation	G2	2026-12-16T00:48:14Z	18		SpaceBar scrambles clone identities. No qualifying test confirmed.
+q2	spatial lineage tracing heritability spatial autocorrelation test	G2	2026-12-16T00:48:14Z	23	10.64898/2026.11.19.767955	SOUR preserves observed lineage and coordinates when simulating expression under the null.
+q3	clonal differential expression spatial transcriptomics segmentation error	G2	2026-12-16T00:48:14Z	21		Segmentation and clone-expression methods surfaced. No additional overlap confirmed.
+q1	null model clone spatial transcriptomics lineage permutation	G4	2026-12-16T02:20:05Z	18		Same links as at G2. No qualifying test confirmed.
+q2	spatial lineage tracing heritability spatial autocorrelation test	G4	2026-12-16T02:20:05Z	23	10.64898/2026.11.19.767955	SOUR again met the screening criteria. The Spatio-DARLIN abstract describes clone mapping.
+q3	clonal differential expression spatial transcriptomics segmentation error	G4	2026-12-16T02:20:05Z	21		MisTIC concerns transcript assignment. No additional overlap confirmed.

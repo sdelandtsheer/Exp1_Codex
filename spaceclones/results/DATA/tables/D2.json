@@ -1,0 +1,16 @@
+{
+  "dataset": "D2",
+  "status": "admitted",
+  "reason": "",
+  "flags": "",
+  "platform": "MERFISH/MERSCOPE",
+  "source": "10.6084/m9.figshare.28473866.v1; GSE290975",
+  "version": 1,
+  "licence": "none stated",
+  "sections": 9,
+  "cells": 514676,
+  "eligible": 218402,
+  "eligible_population": "Malignant",
+  "clones": 19,
+  "checks": "M1/M2 5/5 sections, 368722/368722 cells. M3 10061/10061 tree leaves. Counted seeded tumours within sections. Latest M3 file ID used; raw counts, spatial coordinates and subtype annotations from the tracing objects."
+}

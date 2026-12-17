@@ -1,0 +1,16 @@
+{
+  "dataset": "D5",
+  "status": "admitted_with_flags",
+  "reason": "",
+  "flags": "no_celltypes,no_clone_labels",
+  "platform": "bead array",
+  "source": "GSE309560; GSE309537",
+  "version": "",
+  "licence": "none stated",
+  "sections": 9,
+  "cells": 283559,
+  "eligible": 283559,
+  "eligible_population": "all positioned beads",
+  "clones": 0,
+  "checks": "RDS allele objects excluded. 0 unmatched or ambiguous CSV bead positions excluded. Xenograft scRNA matrix is pooled. No separate cell line samples listed."
+}

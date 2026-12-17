@@ -1,0 +1,24 @@
+{
+  "design_sha256": "3ff588c61729332db94a959bcb77d41520c742ec049c5933006c33a7ff9e7c92",
+  "master_seed": 20261215,
+  "draws": 199,
+  "alpha": 0.05,
+  "post_hoc": true,
+  "gate_change": false,
+  "step": "done",
+  "mask_checks": 5253,
+  "source_checks": 388,
+  "primary_strata": 14,
+  "mismatches": 0,
+  "inputs": {
+    "config.yaml": "9b2cbe1511fd4cbd318b51d23c9867c2c85668ef462c34ebb53b7e71cde6892f",
+    "results/admission.tsv": "e97b7c9e3be867d24993ac48cbbce0fe71dfcf0deb69295b0d757d59785bc6fa",
+    "results/E3/tables/masks.parquet": "fae2ccd72e4aa5b94ca2f0ce57ca16f94e22f3a2c9ff9686e662581676d31c56",
+    "results/E3/tables/clone_metrics.parquet": "e33cabaee052cfc85fe1218c20ef6596deeebeb6ddf65b2ebf95e275375c4448",
+    "results/revision/scores/libraries.tsv": "289f7bf3a364838b6142ab1ca43598d014ed9181533ef20293b57033afcf036e",
+    "results/revision/scores/exact_strata.tsv": "bb5cbe769b0fc47501f8394dd3ffa5ae576955aa55c26c8a5aea135535121a4e",
+    "results/revision/scores/source_rates.tsv": "301876114122414584e345cbb3e21409aebb1c21fbb1fd23b81706c053353c58",
+    "results/revision/scores/platform.tsv": "48a389778387adcb0046ef762b9c98cfd0e4acfce28efb33c46a959472921c88"
+  },
+  "constant_source_records": 0
+}

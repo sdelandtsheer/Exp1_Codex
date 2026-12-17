@@ -1,0 +1,4 @@
+section_id	platform	cells	genes	eligible	eligible_population
+GSM7780153	Xenium	167780	313	62755	malignant
+GSM7780154	Xenium	118752	313	34805	malignant
+GSM7780155	Xenium	142272	288	142272	all

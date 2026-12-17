@@ -1,0 +1,536 @@
+platform	null	size	generator	scenario	evaluable	attempted
+BMKMANU S3000	N0	25	fpp	base	600	600
+BMKMANU S3000	N0	25	fpp	corrupt	599	600
+BMKMANU S3000	N0	25	fpp	eligibility	0	600
+BMKMANU S3000	N0	25	fpp25	fpp25	600	600
+BMKMANU S3000	N0	25	scattered	base	600	600
+BMKMANU S3000	N0	25	transplant	base	600	600
+BMKMANU S3000	N0	100	fpp	base	600	600
+BMKMANU S3000	N0	100	fpp	corrupt	596	600
+BMKMANU S3000	N0	100	fpp	eligibility	0	600
+BMKMANU S3000	N0	100	fpp25	fpp25	600	600
+BMKMANU S3000	N0	100	scattered	base	600	600
+BMKMANU S3000	N0	100	transplant	base	600	600
+BMKMANU S3000	N0	400	fpp	base	600	600
+BMKMANU S3000	N0	400	fpp	corrupt	567	600
+BMKMANU S3000	N0	400	fpp	eligibility	0	600
+BMKMANU S3000	N0	400	fpp25	fpp25	600	600
+BMKMANU S3000	N0	400	scattered	base	600	600
+BMKMANU S3000	N0	400	transplant	base	600	600
+BMKMANU S3000	N1	25	fpp	base	600	600
+BMKMANU S3000	N1	25	fpp	corrupt	599	600
+BMKMANU S3000	N1	25	fpp	eligibility	0	600
+BMKMANU S3000	N1	25	fpp25	fpp25	600	600
+BMKMANU S3000	N1	25	scattered	base	600	600
+BMKMANU S3000	N1	25	transplant	base	600	600
+BMKMANU S3000	N1	100	fpp	base	600	600
+BMKMANU S3000	N1	100	fpp	corrupt	596	600
+BMKMANU S3000	N1	100	fpp	eligibility	0	600
+BMKMANU S3000	N1	100	fpp25	fpp25	600	600
+BMKMANU S3000	N1	100	scattered	base	600	600
+BMKMANU S3000	N1	100	transplant	base	600	600
+BMKMANU S3000	N1	400	fpp	base	600	600
+BMKMANU S3000	N1	400	fpp	corrupt	567	600
+BMKMANU S3000	N1	400	fpp	eligibility	0	600
+BMKMANU S3000	N1	400	fpp25	fpp25	600	600
+BMKMANU S3000	N1	400	scattered	base	600	600
+BMKMANU S3000	N1	400	transplant	base	600	600
+BMKMANU S3000	N2	25	fpp	base	600	600
+BMKMANU S3000	N2	25	fpp	corrupt	599	600
+BMKMANU S3000	N2	25	fpp	eligibility	0	600
+BMKMANU S3000	N2	25	fpp25	fpp25	600	600
+BMKMANU S3000	N2	25	scattered	base	54	600
+BMKMANU S3000	N2	25	transplant	base	600	600
+BMKMANU S3000	N2	100	fpp	base	598	600
+BMKMANU S3000	N2	100	fpp	corrupt	595	600
+BMKMANU S3000	N2	100	fpp	eligibility	0	600
+BMKMANU S3000	N2	100	fpp25	fpp25	600	600
+BMKMANU S3000	N2	100	scattered	base	2	600
+BMKMANU S3000	N2	100	transplant	base	600	600
+BMKMANU S3000	N2	400	fpp	base	248	600
+BMKMANU S3000	N2	400	fpp	corrupt	278	600
+BMKMANU S3000	N2	400	fpp	eligibility	0	600
+BMKMANU S3000	N2	400	fpp25	fpp25	397	600
+BMKMANU S3000	N2	400	scattered	base	0	600
+BMKMANU S3000	N2	400	transplant	base	600	600
+BMKMANU S3000	N3	25	fpp	base	600	600
+BMKMANU S3000	N3	25	fpp	corrupt	599	600
+BMKMANU S3000	N3	25	fpp	eligibility	0	600
+BMKMANU S3000	N3	25	fpp25	fpp25	600	600
+BMKMANU S3000	N3	25	scattered	base	600	600
+BMKMANU S3000	N3	25	transplant	base	600	600
+BMKMANU S3000	N3	100	fpp	base	600	600
+BMKMANU S3000	N3	100	fpp	corrupt	596	600
+BMKMANU S3000	N3	100	fpp	eligibility	0	600
+BMKMANU S3000	N3	100	fpp25	fpp25	600	600
+BMKMANU S3000	N3	100	scattered	base	600	600
+BMKMANU S3000	N3	100	transplant	base	600	600
+BMKMANU S3000	N3	400	fpp	base	600	600
+BMKMANU S3000	N3	400	fpp	corrupt	567	600
+BMKMANU S3000	N3	400	fpp	eligibility	0	600
+BMKMANU S3000	N3	400	fpp25	fpp25	600	600
+BMKMANU S3000	N3	400	scattered	base	600	600
+BMKMANU S3000	N3	400	transplant	base	600	600
+BMKMANU S3000	N4	25	fpp	base	0	600
+BMKMANU S3000	N4	25	fpp	corrupt	0	600
+BMKMANU S3000	N4	25	fpp	eligibility	0	600
+BMKMANU S3000	N4	25	fpp25	fpp25	0	600
+BMKMANU S3000	N4	25	scattered	base	0	600
+BMKMANU S3000	N4	25	transplant	base	0	600
+BMKMANU S3000	N4	100	fpp	base	0	600
+BMKMANU S3000	N4	100	fpp	corrupt	0	600
+BMKMANU S3000	N4	100	fpp	eligibility	0	600
+BMKMANU S3000	N4	100	fpp25	fpp25	0	600
+BMKMANU S3000	N4	100	scattered	base	0	600
+BMKMANU S3000	N4	100	transplant	base	0	600
+BMKMANU S3000	N4	400	fpp	base	0	600
+BMKMANU S3000	N4	400	fpp	corrupt	0	600
+BMKMANU S3000	N4	400	fpp	eligibility	0	600
+BMKMANU S3000	N4	400	fpp25	fpp25	0	600
+BMKMANU S3000	N4	400	scattered	base	0	600
+BMKMANU S3000	N4	400	transplant	base	0	600
+CosMx	N0	25	fpp	base	1200	1200
+CosMx	N0	25	fpp	corrupt	1194	1200
+CosMx	N0	25	fpp	eligibility	0	1200
+CosMx	N0	25	fpp25	fpp25	1200	1200
+CosMx	N0	25	scattered	base	1200	1200
+CosMx	N0	25	transplant	base	1200	1200
+CosMx	N0	100	fpp	base	1200	1200
+CosMx	N0	100	fpp	corrupt	1171	1200
+CosMx	N0	100	fpp	eligibility	0	1200
+CosMx	N0	100	fpp25	fpp25	1200	1200
+CosMx	N0	100	scattered	base	1200	1200
+CosMx	N0	100	transplant	base	1144	1144
+CosMx	N0	400	fpp	base	1200	1200
+CosMx	N0	400	fpp	corrupt	923	1200
+CosMx	N0	400	fpp	eligibility	0	1200
+CosMx	N0	400	fpp25	fpp25	1200	1200
+CosMx	N0	400	scattered	base	1200	1200
+CosMx	N0	400	transplant	base	800	800
+CosMx	N1	25	fpp	base	1200	1200
+CosMx	N1	25	fpp	corrupt	1194	1200
+CosMx	N1	25	fpp	eligibility	0	1200
+CosMx	N1	25	fpp25	fpp25	1200	1200
+CosMx	N1	25	scattered	base	1200	1200
+CosMx	N1	25	transplant	base	1200	1200
+CosMx	N1	100	fpp	base	1200	1200
+CosMx	N1	100	fpp	corrupt	1171	1200
+CosMx	N1	100	fpp	eligibility	0	1200
+CosMx	N1	100	fpp25	fpp25	1200	1200
+CosMx	N1	100	scattered	base	1200	1200
+CosMx	N1	100	transplant	base	1144	1144
+CosMx	N1	400	fpp	base	1200	1200
+CosMx	N1	400	fpp	corrupt	923	1200
+CosMx	N1	400	fpp	eligibility	0	1200
+CosMx	N1	400	fpp25	fpp25	1200	1200
+CosMx	N1	400	scattered	base	1200	1200
+CosMx	N1	400	transplant	base	800	800
+CosMx	N2	25	fpp	base	1200	1200
+CosMx	N2	25	fpp	corrupt	1194	1200
+CosMx	N2	25	fpp	eligibility	0	1200
+CosMx	N2	25	fpp25	fpp25	1200	1200
+CosMx	N2	25	scattered	base	0	1200
+CosMx	N2	25	transplant	base	1200	1200
+CosMx	N2	100	fpp	base	1163	1200
+CosMx	N2	100	fpp	corrupt	1136	1200
+CosMx	N2	100	fpp	eligibility	0	1200
+CosMx	N2	100	fpp25	fpp25	1194	1200
+CosMx	N2	100	scattered	base	0	1200
+CosMx	N2	100	transplant	base	854	1144
+CosMx	N2	400	fpp	base	717	1200
+CosMx	N2	400	fpp	corrupt	561	1200
+CosMx	N2	400	fpp	eligibility	0	1200
+CosMx	N2	400	fpp25	fpp25	852	1200
+CosMx	N2	400	scattered	base	0	1200
+CosMx	N2	400	transplant	base	794	800
+CosMx	N3	25	fpp	base	1200	1200
+CosMx	N3	25	fpp	corrupt	1194	1200
+CosMx	N3	25	fpp	eligibility	0	1200
+CosMx	N3	25	fpp25	fpp25	1200	1200
+CosMx	N3	25	scattered	base	1200	1200
+CosMx	N3	25	transplant	base	1200	1200
+CosMx	N3	100	fpp	base	1200	1200
+CosMx	N3	100	fpp	corrupt	1171	1200
+CosMx	N3	100	fpp	eligibility	0	1200
+CosMx	N3	100	fpp25	fpp25	1200	1200
+CosMx	N3	100	scattered	base	1200	1200
+CosMx	N3	100	transplant	base	1144	1144
+CosMx	N3	400	fpp	base	1200	1200
+CosMx	N3	400	fpp	corrupt	923	1200
+CosMx	N3	400	fpp	eligibility	0	1200
+CosMx	N3	400	fpp25	fpp25	1200	1200
+CosMx	N3	400	scattered	base	1200	1200
+CosMx	N3	400	transplant	base	800	800
+CosMx	N4	25	fpp	base	0	1200
+CosMx	N4	25	fpp	corrupt	0	1200
+CosMx	N4	25	fpp	eligibility	0	1200
+CosMx	N4	25	fpp25	fpp25	0	1200
+CosMx	N4	25	scattered	base	0	1200
+CosMx	N4	25	transplant	base	0	1200
+CosMx	N4	100	fpp	base	0	1200
+CosMx	N4	100	fpp	corrupt	0	1200
+CosMx	N4	100	fpp	eligibility	0	1200
+CosMx	N4	100	fpp25	fpp25	0	1200
+CosMx	N4	100	scattered	base	0	1200
+CosMx	N4	100	transplant	base	0	1144
+CosMx	N4	400	fpp	base	0	1200
+CosMx	N4	400	fpp	corrupt	0	1200
+CosMx	N4	400	fpp	eligibility	0	1200
+CosMx	N4	400	fpp25	fpp25	0	1200
+CosMx	N4	400	scattered	base	0	1200
+CosMx	N4	400	transplant	base	0	800
+MERFISH/MERSCOPE	N0	25	fpp	base	1200	1200
+MERFISH/MERSCOPE	N0	25	fpp	corrupt	1178	1200
+MERFISH/MERSCOPE	N0	25	fpp	eligibility	600	1200
+MERFISH/MERSCOPE	N0	25	fpp25	fpp25	1200	1200
+MERFISH/MERSCOPE	N0	25	scattered	base	1200	1200
+MERFISH/MERSCOPE	N0	25	transplant	base	1200	1200
+MERFISH/MERSCOPE	N0	100	fpp	base	1200	1200
+MERFISH/MERSCOPE	N0	100	fpp	corrupt	1125	1200
+MERFISH/MERSCOPE	N0	100	fpp	eligibility	600	1200
+MERFISH/MERSCOPE	N0	100	fpp25	fpp25	1200	1200
+MERFISH/MERSCOPE	N0	100	scattered	base	1200	1200
+MERFISH/MERSCOPE	N0	100	transplant	base	1200	1200
+MERFISH/MERSCOPE	N0	400	fpp	base	1200	1200
+MERFISH/MERSCOPE	N0	400	fpp	corrupt	665	1200
+MERFISH/MERSCOPE	N0	400	fpp	eligibility	600	1200
+MERFISH/MERSCOPE	N0	400	fpp25	fpp25	1200	1200
+MERFISH/MERSCOPE	N0	400	scattered	base	1200	1200
+MERFISH/MERSCOPE	N0	400	transplant	base	1199	1199
+MERFISH/MERSCOPE	N1	25	fpp	base	1200	1200
+MERFISH/MERSCOPE	N1	25	fpp	corrupt	1178	1200
+MERFISH/MERSCOPE	N1	25	fpp	eligibility	600	1200
+MERFISH/MERSCOPE	N1	25	fpp25	fpp25	1200	1200
+MERFISH/MERSCOPE	N1	25	scattered	base	1200	1200
+MERFISH/MERSCOPE	N1	25	transplant	base	1200	1200
+MERFISH/MERSCOPE	N1	100	fpp	base	1200	1200
+MERFISH/MERSCOPE	N1	100	fpp	corrupt	1125	1200
+MERFISH/MERSCOPE	N1	100	fpp	eligibility	600	1200
+MERFISH/MERSCOPE	N1	100	fpp25	fpp25	1200	1200
+MERFISH/MERSCOPE	N1	100	scattered	base	1200	1200
+MERFISH/MERSCOPE	N1	100	transplant	base	1200	1200
+MERFISH/MERSCOPE	N1	400	fpp	base	1200	1200
+MERFISH/MERSCOPE	N1	400	fpp	corrupt	665	1200
+MERFISH/MERSCOPE	N1	400	fpp	eligibility	600	1200
+MERFISH/MERSCOPE	N1	400	fpp25	fpp25	1200	1200
+MERFISH/MERSCOPE	N1	400	scattered	base	1200	1200
+MERFISH/MERSCOPE	N1	400	transplant	base	1199	1199
+MERFISH/MERSCOPE	N2	25	fpp	base	1200	1200
+MERFISH/MERSCOPE	N2	25	fpp	corrupt	1178	1200
+MERFISH/MERSCOPE	N2	25	fpp	eligibility	600	1200
+MERFISH/MERSCOPE	N2	25	fpp25	fpp25	1200	1200
+MERFISH/MERSCOPE	N2	25	scattered	base	0	1200
+MERFISH/MERSCOPE	N2	25	transplant	base	1200	1200
+MERFISH/MERSCOPE	N2	100	fpp	base	1187	1200
+MERFISH/MERSCOPE	N2	100	fpp	corrupt	1119	1200
+MERFISH/MERSCOPE	N2	100	fpp	eligibility	600	1200
+MERFISH/MERSCOPE	N2	100	fpp25	fpp25	1200	1200
+MERFISH/MERSCOPE	N2	100	scattered	base	0	1200
+MERFISH/MERSCOPE	N2	100	transplant	base	1072	1200
+MERFISH/MERSCOPE	N2	400	fpp	base	681	1200
+MERFISH/MERSCOPE	N2	400	fpp	corrupt	505	1200
+MERFISH/MERSCOPE	N2	400	fpp	eligibility	531	1200
+MERFISH/MERSCOPE	N2	400	fpp25	fpp25	979	1200
+MERFISH/MERSCOPE	N2	400	scattered	base	0	1200
+MERFISH/MERSCOPE	N2	400	transplant	base	859	1199
+MERFISH/MERSCOPE	N3	25	fpp	base	1200	1200
+MERFISH/MERSCOPE	N3	25	fpp	corrupt	1178	1200
+MERFISH/MERSCOPE	N3	25	fpp	eligibility	600	1200
+MERFISH/MERSCOPE	N3	25	fpp25	fpp25	1200	1200
+MERFISH/MERSCOPE	N3	25	scattered	base	1200	1200
+MERFISH/MERSCOPE	N3	25	transplant	base	1200	1200
+MERFISH/MERSCOPE	N3	100	fpp	base	1200	1200
+MERFISH/MERSCOPE	N3	100	fpp	corrupt	1125	1200
+MERFISH/MERSCOPE	N3	100	fpp	eligibility	600	1200
+MERFISH/MERSCOPE	N3	100	fpp25	fpp25	1200	1200
+MERFISH/MERSCOPE	N3	100	scattered	base	1200	1200
+MERFISH/MERSCOPE	N3	100	transplant	base	1200	1200
+MERFISH/MERSCOPE	N3	400	fpp	base	1200	1200
+MERFISH/MERSCOPE	N3	400	fpp	corrupt	665	1200
+MERFISH/MERSCOPE	N3	400	fpp	eligibility	600	1200
+MERFISH/MERSCOPE	N3	400	fpp25	fpp25	1200	1200
+MERFISH/MERSCOPE	N3	400	scattered	base	1200	1200
+MERFISH/MERSCOPE	N3	400	transplant	base	1199	1199
+MERFISH/MERSCOPE	N4	25	fpp	base	598	1200
+MERFISH/MERSCOPE	N4	25	fpp	corrupt	580	1200
+MERFISH/MERSCOPE	N4	25	fpp	eligibility	599	1200
+MERFISH/MERSCOPE	N4	25	fpp25	fpp25	595	1200
+MERFISH/MERSCOPE	N4	25	scattered	base	555	1200
+MERFISH/MERSCOPE	N4	25	transplant	base	572	1200
+MERFISH/MERSCOPE	N4	100	fpp	base	508	1200
+MERFISH/MERSCOPE	N4	100	fpp	corrupt	481	1200
+MERFISH/MERSCOPE	N4	100	fpp	eligibility	577	1200
+MERFISH/MERSCOPE	N4	100	fpp25	fpp25	528	1200
+MERFISH/MERSCOPE	N4	100	scattered	base	444	1200
+MERFISH/MERSCOPE	N4	100	transplant	base	417	1200
+MERFISH/MERSCOPE	N4	400	fpp	base	0	1200
+MERFISH/MERSCOPE	N4	400	fpp	corrupt	0	1200
+MERFISH/MERSCOPE	N4	400	fpp	eligibility	97	1200
+MERFISH/MERSCOPE	N4	400	fpp25	fpp25	1	1200
+MERFISH/MERSCOPE	N4	400	scattered	base	206	1200
+MERFISH/MERSCOPE	N4	400	transplant	base	437	1199
+Slide-tags	N0	25	fpp	base	600	600
+Slide-tags	N0	25	fpp	corrupt	559	600
+Slide-tags	N0	25	fpp	eligibility	600	600
+Slide-tags	N0	25	fpp25	fpp25	600	600
+Slide-tags	N0	25	scattered	base	600	600
+Slide-tags	N0	25	transplant	base	599	599
+Slide-tags	N0	100	fpp	base	600	600
+Slide-tags	N0	100	fpp	corrupt	449	600
+Slide-tags	N0	100	fpp	eligibility	600	600
+Slide-tags	N0	100	fpp25	fpp25	600	600
+Slide-tags	N0	100	scattered	base	600	600
+Slide-tags	N0	100	transplant	base	229	229
+Slide-tags	N0	400	fpp	base	600	600
+Slide-tags	N0	400	fpp	corrupt	57	600
+Slide-tags	N0	400	fpp	eligibility	600	600
+Slide-tags	N0	400	fpp25	fpp25	600	600
+Slide-tags	N0	400	scattered	base	600	600
+Slide-tags	N1	25	fpp	base	600	600
+Slide-tags	N1	25	fpp	corrupt	559	600
+Slide-tags	N1	25	fpp	eligibility	600	600
+Slide-tags	N1	25	fpp25	fpp25	600	600
+Slide-tags	N1	25	scattered	base	600	600
+Slide-tags	N1	25	transplant	base	599	599
+Slide-tags	N1	100	fpp	base	600	600
+Slide-tags	N1	100	fpp	corrupt	449	600
+Slide-tags	N1	100	fpp	eligibility	600	600
+Slide-tags	N1	100	fpp25	fpp25	600	600
+Slide-tags	N1	100	scattered	base	600	600
+Slide-tags	N1	100	transplant	base	229	229
+Slide-tags	N1	400	fpp	base	600	600
+Slide-tags	N1	400	fpp	corrupt	57	600
+Slide-tags	N1	400	fpp	eligibility	600	600
+Slide-tags	N1	400	fpp25	fpp25	600	600
+Slide-tags	N1	400	scattered	base	600	600
+Slide-tags	N2	25	fpp	base	576	600
+Slide-tags	N2	25	fpp	corrupt	546	600
+Slide-tags	N2	25	fpp	eligibility	572	600
+Slide-tags	N2	25	fpp25	fpp25	600	600
+Slide-tags	N2	25	scattered	base	0	600
+Slide-tags	N2	25	transplant	base	545	599
+Slide-tags	N2	100	fpp	base	1	600
+Slide-tags	N2	100	fpp	corrupt	3	600
+Slide-tags	N2	100	fpp	eligibility	0	600
+Slide-tags	N2	100	fpp25	fpp25	91	600
+Slide-tags	N2	100	scattered	base	0	600
+Slide-tags	N2	100	transplant	base	0	229
+Slide-tags	N2	400	fpp	base	0	600
+Slide-tags	N2	400	fpp	corrupt	0	600
+Slide-tags	N2	400	fpp	eligibility	0	600
+Slide-tags	N2	400	fpp25	fpp25	0	600
+Slide-tags	N2	400	scattered	base	0	600
+Slide-tags	N3	25	fpp	base	600	600
+Slide-tags	N3	25	fpp	corrupt	559	600
+Slide-tags	N3	25	fpp	eligibility	600	600
+Slide-tags	N3	25	fpp25	fpp25	600	600
+Slide-tags	N3	25	scattered	base	600	600
+Slide-tags	N3	25	transplant	base	599	599
+Slide-tags	N3	100	fpp	base	600	600
+Slide-tags	N3	100	fpp	corrupt	449	600
+Slide-tags	N3	100	fpp	eligibility	600	600
+Slide-tags	N3	100	fpp25	fpp25	600	600
+Slide-tags	N3	100	scattered	base	600	600
+Slide-tags	N3	100	transplant	base	229	229
+Slide-tags	N3	400	fpp	base	600	600
+Slide-tags	N3	400	fpp	corrupt	57	600
+Slide-tags	N3	400	fpp	eligibility	600	600
+Slide-tags	N3	400	fpp25	fpp25	600	600
+Slide-tags	N3	400	scattered	base	600	600
+Slide-tags	N4	25	fpp	base	598	600
+Slide-tags	N4	25	fpp	corrupt	559	600
+Slide-tags	N4	25	fpp	eligibility	598	600
+Slide-tags	N4	25	fpp25	fpp25	559	600
+Slide-tags	N4	25	scattered	base	343	600
+Slide-tags	N4	25	transplant	base	556	599
+Slide-tags	N4	100	fpp	base	244	600
+Slide-tags	N4	100	fpp	corrupt	231	600
+Slide-tags	N4	100	fpp	eligibility	235	600
+Slide-tags	N4	100	fpp25	fpp25	250	600
+Slide-tags	N4	100	scattered	base	109	600
+Slide-tags	N4	100	transplant	base	150	229
+Slide-tags	N4	400	fpp	base	0	600
+Slide-tags	N4	400	fpp	corrupt	0	600
+Slide-tags	N4	400	fpp	eligibility	0	600
+Slide-tags	N4	400	fpp25	fpp25	0	600
+Slide-tags	N4	400	scattered	base	0	600
+Xenium	N0	25	fpp	base	1800	1800
+Xenium	N0	25	fpp	corrupt	1715	1800
+Xenium	N0	25	fpp	eligibility	1000	1800
+Xenium	N0	25	fpp25	fpp25	1800	1800
+Xenium	N0	25	scattered	base	1800	1800
+Xenium	N0	25	transplant	base	1711	1711
+Xenium	N0	100	fpp	base	1600	1600
+Xenium	N0	100	fpp	corrupt	1337	1600
+Xenium	N0	100	fpp	eligibility	800	1600
+Xenium	N0	100	fpp25	fpp25	1600	1800
+Xenium	N0	100	scattered	base	1800	1800
+Xenium	N0	100	transplant	base	1400	1400
+Xenium	N0	400	fpp	base	1600	1600
+Xenium	N0	400	fpp	corrupt	857	1600
+Xenium	N0	400	fpp	eligibility	800	1600
+Xenium	N0	400	fpp25	fpp25	1600	1800
+Xenium	N0	400	scattered	base	1800	1800
+Xenium	N0	400	transplant	base	1224	1224
+Xenium	N1	25	fpp	base	1800	1800
+Xenium	N1	25	fpp	corrupt	1715	1800
+Xenium	N1	25	fpp	eligibility	1000	1800
+Xenium	N1	25	fpp25	fpp25	1800	1800
+Xenium	N1	25	scattered	base	1800	1800
+Xenium	N1	25	transplant	base	1711	1711
+Xenium	N1	100	fpp	base	1600	1600
+Xenium	N1	100	fpp	corrupt	1337	1600
+Xenium	N1	100	fpp	eligibility	800	1600
+Xenium	N1	100	fpp25	fpp25	1600	1800
+Xenium	N1	100	scattered	base	1600	1800
+Xenium	N1	100	transplant	base	1400	1400
+Xenium	N1	400	fpp	base	1600	1600
+Xenium	N1	400	fpp	corrupt	857	1600
+Xenium	N1	400	fpp	eligibility	800	1600
+Xenium	N1	400	fpp25	fpp25	1600	1800
+Xenium	N1	400	scattered	base	1600	1800
+Xenium	N1	400	transplant	base	1224	1224
+Xenium	N2	25	fpp	base	1600	1800
+Xenium	N2	25	fpp	corrupt	1550	1800
+Xenium	N2	25	fpp	eligibility	1000	1800
+Xenium	N2	25	fpp25	fpp25	1599	1800
+Xenium	N2	25	scattered	base	0	1800
+Xenium	N2	25	transplant	base	1560	1711
+Xenium	N2	100	fpp	base	1215	1600
+Xenium	N2	100	fpp	corrupt	1166	1600
+Xenium	N2	100	fpp	eligibility	732	1600
+Xenium	N2	100	fpp25	fpp25	1350	1800
+Xenium	N2	100	scattered	base	0	1800
+Xenium	N2	100	transplant	base	1153	1400
+Xenium	N2	400	fpp	base	848	1600
+Xenium	N2	400	fpp	corrupt	730	1600
+Xenium	N2	400	fpp	eligibility	152	1600
+Xenium	N2	400	fpp25	fpp25	916	1800
+Xenium	N2	400	scattered	base	0	1800
+Xenium	N2	400	transplant	base	848	1224
+Xenium	N3	25	fpp	base	1800	1800
+Xenium	N3	25	fpp	corrupt	1715	1800
+Xenium	N3	25	fpp	eligibility	1000	1800
+Xenium	N3	25	fpp25	fpp25	1800	1800
+Xenium	N3	25	scattered	base	1800	1800
+Xenium	N3	25	transplant	base	1711	1711
+Xenium	N3	100	fpp	base	1600	1600
+Xenium	N3	100	fpp	corrupt	1337	1600
+Xenium	N3	100	fpp	eligibility	800	1600
+Xenium	N3	100	fpp25	fpp25	1600	1800
+Xenium	N3	100	scattered	base	1800	1800
+Xenium	N3	100	transplant	base	1400	1400
+Xenium	N3	400	fpp	base	1600	1600
+Xenium	N3	400	fpp	corrupt	857	1600
+Xenium	N3	400	fpp	eligibility	800	1600
+Xenium	N3	400	fpp25	fpp25	1600	1800
+Xenium	N3	400	scattered	base	1800	1800
+Xenium	N3	400	transplant	base	1224	1224
+Xenium	N4	25	fpp	base	968	1800
+Xenium	N4	25	fpp	corrupt	896	1800
+Xenium	N4	25	fpp	eligibility	993	1800
+Xenium	N4	25	fpp25	fpp25	935	1800
+Xenium	N4	25	scattered	base	769	1800
+Xenium	N4	25	transplant	base	753	1711
+Xenium	N4	100	fpp	base	475	1600
+Xenium	N4	100	fpp	corrupt	409	1600
+Xenium	N4	100	fpp	eligibility	723	1600
+Xenium	N4	100	fpp25	fpp25	473	1800
+Xenium	N4	100	scattered	base	522	1800
+Xenium	N4	100	transplant	base	456	1400
+Xenium	N4	400	fpp	base	0	1600
+Xenium	N4	400	fpp	corrupt	0	1600
+Xenium	N4	400	fpp	eligibility	61	1600
+Xenium	N4	400	fpp25	fpp25	3	1800
+Xenium	N4	400	scattered	base	308	1800
+Xenium	N4	400	transplant	base	387	1224
+bead array	N0	25	fpp	base	1200	1200
+bead array	N0	25	fpp	corrupt	1012	1200
+bead array	N0	25	fpp	eligibility	0	1200
+bead array	N0	25	fpp25	fpp25	1200	1200
+bead array	N0	25	scattered	base	1200	1200
+bead array	N0	25	transplant	base	1200	1200
+bead array	N0	100	fpp	base	1000	1000
+bead array	N0	100	fpp	corrupt	782	1000
+bead array	N0	100	fpp	eligibility	0	1000
+bead array	N0	100	fpp25	fpp25	1000	1200
+bead array	N0	100	scattered	base	1200	1200
+bead array	N0	100	transplant	base	1004	1004
+bead array	N0	400	fpp	base	600	600
+bead array	N0	400	fpp	corrupt	589	600
+bead array	N0	400	fpp	eligibility	0	600
+bead array	N0	400	fpp25	fpp25	600	1200
+bead array	N0	400	scattered	base	1200	1200
+bead array	N0	400	transplant	base	601	601
+bead array	N1	25	fpp	base	1200	1200
+bead array	N1	25	fpp	corrupt	1012	1200
+bead array	N1	25	fpp	eligibility	0	1200
+bead array	N1	25	fpp25	fpp25	1200	1200
+bead array	N1	25	scattered	base	1200	1200
+bead array	N1	25	transplant	base	1200	1200
+bead array	N1	100	fpp	base	1000	1000
+bead array	N1	100	fpp	corrupt	782	1000
+bead array	N1	100	fpp	eligibility	0	1000
+bead array	N1	100	fpp25	fpp25	1000	1200
+bead array	N1	100	scattered	base	1000	1200
+bead array	N1	100	transplant	base	804	1004
+bead array	N1	400	fpp	base	600	600
+bead array	N1	400	fpp	corrupt	589	600
+bead array	N1	400	fpp	eligibility	0	600
+bead array	N1	400	fpp25	fpp25	600	1200
+bead array	N1	400	scattered	base	600	1200
+bead array	N1	400	transplant	base	600	601
+bead array	N2	25	fpp	base	1198	1200
+bead array	N2	25	fpp	corrupt	1010	1200
+bead array	N2	25	fpp	eligibility	0	1200
+bead array	N2	25	fpp25	fpp25	1200	1200
+bead array	N2	25	scattered	base	376	1200
+bead array	N2	25	transplant	base	1200	1200
+bead array	N2	100	fpp	base	649	1000
+bead array	N2	100	fpp	corrupt	646	1000
+bead array	N2	100	fpp	eligibility	0	1000
+bead array	N2	100	fpp25	fpp25	969	1200
+bead array	N2	100	scattered	base	123	1200
+bead array	N2	100	transplant	base	982	1004
+bead array	N2	400	fpp	base	561	600
+bead array	N2	400	fpp	corrupt	555	600
+bead array	N2	400	fpp	eligibility	0	600
+bead array	N2	400	fpp25	fpp25	598	1200
+bead array	N2	400	scattered	base	3	1200
+bead array	N2	400	transplant	base	600	601
+bead array	N3	25	fpp	base	1200	1200
+bead array	N3	25	fpp	corrupt	1012	1200
+bead array	N3	25	fpp	eligibility	0	1200
+bead array	N3	25	fpp25	fpp25	1200	1200
+bead array	N3	25	scattered	base	1200	1200
+bead array	N3	25	transplant	base	1200	1200
+bead array	N3	100	fpp	base	1000	1000
+bead array	N3	100	fpp	corrupt	782	1000
+bead array	N3	100	fpp	eligibility	0	1000
+bead array	N3	100	fpp25	fpp25	1000	1200
+bead array	N3	100	scattered	base	1200	1200
+bead array	N3	100	transplant	base	1004	1004
+bead array	N3	400	fpp	base	600	600
+bead array	N3	400	fpp	corrupt	589	600
+bead array	N3	400	fpp	eligibility	0	600
+bead array	N3	400	fpp25	fpp25	600	1200
+bead array	N3	400	scattered	base	1200	1200
+bead array	N3	400	transplant	base	601	601
+bead array	N4	25	fpp	base	0	1200
+bead array	N4	25	fpp	corrupt	0	1200
+bead array	N4	25	fpp	eligibility	0	1200
+bead array	N4	25	fpp25	fpp25	0	1200
+bead array	N4	25	scattered	base	0	1200
+bead array	N4	25	transplant	base	0	1200
+bead array	N4	100	fpp	base	0	1000
+bead array	N4	100	fpp	corrupt	0	1000
+bead array	N4	100	fpp	eligibility	0	1000
+bead array	N4	100	fpp25	fpp25	0	1200
+bead array	N4	100	scattered	base	0	1200
+bead array	N4	100	transplant	base	0	1004
+bead array	N4	400	fpp	base	0	600
+bead array	N4	400	fpp	corrupt	0	600
+bead array	N4	400	fpp	eligibility	0	600
+bead array	N4	400	fpp25	fpp25	0	1200
+bead array	N4	400	scattered	base	0	1200
+bead array	N4	400	transplant	base	0	601

@@ -1,0 +1,175 @@
+platform	generator	state	size	target	status	sections	attempts	evaluable	mean	lo	hi	unit
+BMKMANU S3000	fpp	released	25		no_adjacent_group	1	200	0				
+BMKMANU S3000	fpp	released	100		no_adjacent_group	1	200	0				
+BMKMANU S3000	fpp	released	400		no_adjacent_group	1	200	0				
+BMKMANU S3000	scattered	released	25		no_adjacent_group	1	200	0				
+BMKMANU S3000	scattered	released	100		no_adjacent_group	1	200	0				
+BMKMANU S3000	scattered	released	400		no_adjacent_group	1	200	0				
+BMKMANU S3000	transplant	released	25		no_adjacent_group	1	200	0				
+BMKMANU S3000	transplant	released	100		no_adjacent_group	1	200	0				
+BMKMANU S3000	transplant	released	400		no_adjacent_group	1	200	0				
+CosMx	fpp	released	25		no_adjacent_group	1	200	0				
+CosMx	fpp	released	100		no_adjacent_group	1	200	0				
+CosMx	fpp	released	400		no_adjacent_group	1	200	0				
+CosMx	scattered	released	25		no_adjacent_group	1	200	0				
+CosMx	scattered	released	100		no_adjacent_group	1	200	0				
+CosMx	scattered	released	400		no_adjacent_group	1	200	0				
+CosMx	transplant	released	25		no_adjacent_group	1	200	0				
+CosMx	transplant	released	100		no_adjacent_group	1	188	0				
+MERFISH/MERSCOPE	scattered	released	25	Endothelial	ok	1	2	2	0.0	0.0	0.0	clone
+MERFISH/MERSCOPE	scattered	released	25	Macrophage	ok	1	2	2	0.0	0.0	0.0	clone
+MERFISH/MERSCOPE	scattered	released	25	T cell	ok	1	1	1	0.0	0.0	0.0	clone
+Slide-tags	fpp	released	25		no_adjacent_group	1	173	0				
+Slide-tags	fpp	released	25	AT2	ok	1	27	27	26.814814814814813	23.22222222222222	30.85277777777777	clone
+Slide-tags	fpp	released	100		no_adjacent_group	1	90	0				
+Slide-tags	fpp	released	100	AT2	ok	1	82	82	51.573170731707314	48.06067073170732	55.0	clone
+Slide-tags	fpp	released	100	Alveolar Macrophage	ok	1	14	14	136.78571428571428	129.57142857142858	144.35892857142858	clone
+Slide-tags	fpp	released	100	Endothelial	ok	1	6	6	127.66666666666667	113.83333333333333	140.5	clone
+Slide-tags	fpp	released	100	Mac	ok	1	21	21	93.14285714285714	82.42619047619048	103.81071428571428	clone
+Slide-tags	fpp	released	100	Mesothelial	ok	1	2	2	110.0	91.0	129.0	clone
+Slide-tags	fpp	released	100	iCAF	ok	1	4	4	114.25	94.75	127.5	clone
+Slide-tags	fpp	released	100	myCAF	ok	1	14	14	126.78571428571429	119.56964285714285	134.0	clone
+Slide-tags	fpp	released	400	AT2	ok	1	163	163	71.1042944785276	67.38512269938651	74.74263803680982	clone
+Slide-tags	fpp	released	400	Alveolar Macrophage	ok	1	111	111	132.1891891891892	127.82860360360361	136.52342342342342	clone
+Slide-tags	fpp	released	400	Endothelial	ok	1	97	97	120.18556701030928	116.77216494845361	123.34020618556701	clone
+Slide-tags	fpp	released	400	Mac	ok	1	130	130	94.50769230769231	90.85365384615385	98.31576923076923	clone
+Slide-tags	fpp	released	400	Mesothelial	ok	1	9	9	137.11111111111111	134.10833333333335	140.22222222222223	clone
+Slide-tags	fpp	released	400	MonoMac	ok	1	62	62	89.0	84.79032258064517	93.40362903225807	clone
+Slide-tags	fpp	released	400	iCAF	ok	1	39	39	120.48717948717949	113.48589743589744	127.46217948717948	clone
+Slide-tags	fpp	released	400	myCAF	ok	1	172	172	154.3139534883721	150.1154069767442	158.23880813953488	clone
+Slide-tags	scattered	released	25		no_adjacent_group	1	9	0				
+Slide-tags	scattered	released	25	AT2	ok	1	191	191	38.4869109947644	36.40824607329843	40.42421465968586	clone
+Slide-tags	scattered	released	25	Alveolar Macrophage	ok	1	1	1	94.0	94.0	94.0	clone
+Slide-tags	scattered	released	25	Endothelial	ok	1	1	1	73.0	73.0	73.0	clone
+Slide-tags	scattered	released	25	Mac	ok	1	2	2	70.0	69.0	71.0	clone
+Slide-tags	scattered	released	25	Mesothelial	ok	1	4	4	71.0	58.75	87.25	clone
+Slide-tags	scattered	released	25	iCAF	ok	1	1	1	97.0	97.0	97.0	clone
+Slide-tags	scattered	released	25	myCAF	ok	1	2	2	125.5	111.0	140.0	clone
+Slide-tags	scattered	released	100	AT2	ok	1	200	200	77.295	75.42987500000001	79.28025	clone
+Slide-tags	scattered	released	100	Alveolar Macrophage	ok	1	115	115	135.2173913043478	130.74760869565216	139.8795652173913	clone
+Slide-tags	scattered	released	100	B cell	ok	1	1	1	62.0	62.0	62.0	clone
+Slide-tags	scattered	released	100	Endothelial	ok	1	86	86	134.13953488372093	128.63866279069768	139.95348837209303	clone
+Slide-tags	scattered	released	100	Mac	ok	1	137	137	107.69343065693431	102.72901459854015	112.8111313868613	clone
+Slide-tags	scattered	released	100	Mesothelial	ok	1	93	93	130.58064516129033	125.05322580645161	136.43091397849463	clone
+Slide-tags	scattered	released	100	MonoMac	ok	1	9	9	97.55555555555556	87.66666666666667	107.78055555555554	clone
+Slide-tags	scattered	released	100	iCAF	ok	1	52	52	129.26923076923077	122.84567307692308	135.96153846153845	clone
+Slide-tags	scattered	released	100	myCAF	ok	1	143	143	155.5874125874126	150.4825174825175	160.5805944055944	clone
+Slide-tags	scattered	released	400	AT2	ok	1	200	200	113.345	112.00987500000001	114.635875	clone
+Slide-tags	scattered	released	400	Alveolar Macrophage	ok	1	200	200	183.805	181.229875	186.330375	clone
+Slide-tags	scattered	released	400	B cell	ok	1	69	69	48.333333333333336	45.333333333333336	51.36268115942029	clone
+Slide-tags	scattered	released	400	Endothelial	ok	1	200	200	186.45	183.34975	189.79512499999998	clone
+Slide-tags	scattered	released	400	Mac	ok	1	200	200	159.56	155.98487500000002	163.035375	clone
+Slide-tags	scattered	released	400	Mesothelial	ok	1	199	199	176.84924623115577	172.73844221105526	180.98002512562812	clone
+Slide-tags	scattered	released	400	MonoMac	ok	1	173	173	115.30635838150289	112.2599710982659	118.47991329479768	clone
+Slide-tags	scattered	released	400	Pecam1+ Mac	ok	1	18	18	144.72222222222223	134.4416666666667	156.3347222222222	clone
+Slide-tags	scattered	released	400	Pericyte	ok	1	26	26	188.53846153846155	174.15192307692308	204.201923076923	clone
+Slide-tags	scattered	released	400	iCAF	ok	1	199	199	170.14070351758795	166.42663316582914	173.65351758793972	clone
+Slide-tags	scattered	released	400	myCAF	ok	1	200	200	213.295	210.07475	216.69025	clone
+Slide-tags	transplant	released	25		no_adjacent_group	1	165	0				
+Slide-tags	transplant	released	25	AT2	ok	1	35	35	32.628571428571426	28.771428571428572	36.57142857142857	clone
+Slide-tags	transplant	released	25	iCAF	ok	1	1	1	67.0	67.0	67.0	clone
+Slide-tags	transplant	released	100		no_adjacent_group	1	45	0				
+Slide-tags	transplant	released	100	AT2	ok	1	8	8	40.25	32.25	48.0	clone
+Slide-tags	transplant	released	100	Alveolar Macrophage	ok	1	4	4	108.5	90.5	125.0	clone
+Slide-tags	transplant	released	100	Mac	ok	1	4	4	84.75	64.75	97.75	clone
+Slide-tags	transplant	released	100	myCAF	ok	1	6	6	121.16666666666667	113.82916666666667	128.33333333333334	clone
+Xenium	fpp	nuclear	25		no_adjacent_group	1	102	0				
+Xenium	fpp	nuclear	25	endothelial	ok	1	10	10	4.3	3.3	5.4	clone
+Xenium	fpp	nuclear	25	epithelial	ok	1	67	67	3.7313432835820897	2.925373134328358	4.582089552238806	clone
+Xenium	fpp	nuclear	25	fibroblast	ok	1	36	36	5.138888888888889	4.110416666666667	6.333333333333333	clone
+Xenium	fpp	nuclear	25	immune	ok	1	1	1	9.0	9.0	9.0	clone
+Xenium	fpp	nuclear	100	endothelial	ok	1	116	116	13.96551724137931	12.905172413793103	15.051724137931034	clone
+Xenium	fpp	nuclear	100	epithelial	ok	1	190	190	8.721052631578948	8.047368421052632	9.389605263157895	clone
+Xenium	fpp	nuclear	100	fibroblast	ok	1	158	158	14.981012658227849	14.0251582278481	15.955854430379746	clone
+Xenium	fpp	nuclear	100	immune	ok	1	43	43	14.953488372093023	13.255813953488373	16.674418604651162	clone
+Xenium	fpp	nuclear	100	other	ok	1	2	2	18.5	11.0	26.0	clone
+Xenium	fpp	nuclear	400	endothelial	ok	1	190	190	17.589473684210525	16.489473684210527	18.64763157894737	clone
+Xenium	fpp	nuclear	400	epithelial	ok	1	200	200	9.245	8.629875	9.84	clone
+Xenium	fpp	nuclear	400	fibroblast	ok	1	200	200	17.19	16.464875	17.98	clone
+Xenium	fpp	nuclear	400	immune	ok	1	160	160	21.725	20.86234375	22.55	clone
+Xenium	fpp	nuclear	400	other	ok	1	15	15	14.266666666666667	11.866666666666667	16.733333333333334	clone
+Xenium	fpp	released	25		no_adjacent_group	1	102	0				
+Xenium	fpp	released	25	endothelial	ok	1	10	10	12.3	10.2	14.3	clone
+Xenium	fpp	released	25	epithelial	ok	1	67	67	7.6716417910447765	6.537313432835821	8.880597014925373	clone
+Xenium	fpp	released	25	fibroblast	ok	1	36	36	15.472222222222221	13.277083333333334	17.72222222222222	clone
+Xenium	fpp	released	25	immune	ok	1	1	1	19.0	19.0	19.0	clone
+Xenium	fpp	released	100	endothelial	ok	1	116	116	25.689655172413794	24.275646551724137	27.25862068965517	clone
+Xenium	fpp	released	100	epithelial	ok	1	190	190	13.705263157894738	12.757631578947368	14.736973684210525	clone
+Xenium	fpp	released	100	fibroblast	ok	1	158	158	33.08860759493671	31.816139240506327	34.43037974683544	clone
+Xenium	fpp	released	100	immune	ok	1	43	43	31.813953488372093	28.697674418604652	35.20988372093023	clone
+Xenium	fpp	released	100	other	ok	1	2	2	29.5	23.0	36.0	clone
+Xenium	fpp	released	400	endothelial	ok	1	190	190	33.60526315789474	32.005	35.17894736842105	clone
+Xenium	fpp	released	400	epithelial	ok	1	200	200	19.07	18.124875	19.975125000000002	clone
+Xenium	fpp	released	400	fibroblast	ok	1	200	200	41.185	39.81	42.465125	clone
+Xenium	fpp	released	400	immune	ok	1	160	160	38.25625	36.64375	39.91890625	clone
+Xenium	fpp	released	400	other	ok	1	15	15	23.133333333333333	19.933333333333334	26.133333333333333	clone
+Xenium	scattered	nuclear	25		no_adjacent_group	1	1	0				
+Xenium	scattered	nuclear	25	endothelial	ok	1	56	56	7.946428571428571	6.9816964285714285	8.964285714285714	clone
+Xenium	scattered	nuclear	25	epithelial	ok	1	195	195	5.112820512820512	4.6461538461538465	5.564102564102564	clone
+Xenium	scattered	nuclear	25	fibroblast	ok	1	110	110	7.972727272727273	7.2906818181818185	8.681818181818182	clone
+Xenium	scattered	nuclear	25	immune	ok	1	12	12	11.166666666666666	8.833333333333334	13.5	clone
+Xenium	scattered	nuclear	100	endothelial	ok	1	200	200	18.01	17.289875	18.76	clone
+Xenium	scattered	nuclear	100	epithelial	ok	1	200	200	13.495	12.88	14.130125	clone
+Xenium	scattered	nuclear	100	fibroblast	ok	1	200	200	18.64	17.86	19.425125	clone
+Xenium	scattered	nuclear	100	immune	ok	1	164	164	20.926829268292682	19.841463414634145	21.99390243902439	clone
+Xenium	scattered	nuclear	100	other	ok	1	7	7	13.857142857142858	11.142857142857142	16.571428571428573	clone
+Xenium	scattered	nuclear	400	endothelial	ok	1	200	200	21.69	21.08	22.3	clone
+Xenium	scattered	nuclear	400	epithelial	ok	1	200	200	20.69	20.14	21.305125	clone
+Xenium	scattered	nuclear	400	fibroblast	ok	1	200	200	21.75	21.18	22.335125	clone
+Xenium	scattered	nuclear	400	immune	ok	1	200	200	28.695	27.924875	29.460125	clone
+Xenium	scattered	nuclear	400	other	ok	1	137	137	16.364963503649633	15.642153284671533	17.072992700729927	clone
+Xenium	scattered	released	25		no_adjacent_group	1	1	0				
+Xenium	scattered	released	25	endothelial	ok	1	56	56	17.803571428571427	16.107142857142858	19.464285714285715	clone
+Xenium	scattered	released	25	epithelial	ok	1	195	195	10.02051282051282	9.23576923076923	10.82576923076923	clone
+Xenium	scattered	released	25	fibroblast	ok	1	110	110	22.645454545454545	21.19090909090909	24.063636363636363	clone
+Xenium	scattered	released	25	immune	ok	1	12	12	21.5	18.583333333333332	24.166666666666668	clone
+Xenium	scattered	released	100	endothelial	ok	1	200	200	32.79	31.889875	33.735	clone
+Xenium	scattered	released	100	epithelial	ok	1	200	200	23.1	22.255	23.920125000000002	clone
+Xenium	scattered	released	100	fibroblast	ok	1	200	200	40.375	39.354749999999996	41.430125	clone
+Xenium	scattered	released	100	immune	ok	1	164	164	39.073170731707314	37.701067073170734	40.48841463414634	clone
+Xenium	scattered	released	100	other	ok	1	7	7	24.0	20.0	28.0	clone
+Xenium	scattered	released	400	endothelial	ok	1	200	200	39.165	38.524875	39.735125	clone
+Xenium	scattered	released	400	epithelial	ok	1	200	200	34.845	34.22	35.455	clone
+Xenium	scattered	released	400	fibroblast	ok	1	200	200	46.695	45.965	47.405	clone
+Xenium	scattered	released	400	immune	ok	1	200	200	53.14	52.249875	54.105374999999995	clone
+Xenium	scattered	released	400	other	ok	1	137	137	25.83941605839416	24.846715328467152	26.839598540145985	clone
+Xenium	transplant	nuclear	25		no_adjacent_group	1	6	0				
+Xenium	transplant	nuclear	25	endothelial	ok	1	50	50	7.94	6.86	9.04	clone
+Xenium	transplant	nuclear	25	epithelial	ok	1	181	181	5.287292817679558	4.740331491712707	5.828867403314916	clone
+Xenium	transplant	nuclear	25	fibroblast	ok	1	99	99	7.97979797979798	7.252525252525253	8.70782828282828	clone
+Xenium	transplant	nuclear	25	immune	ok	1	13	13	9.153846153846153	6.153846153846154	12.538461538461538	clone
+Xenium	transplant	nuclear	25	other	ok	1	1	1	6.0	6.0	6.0	clone
+Xenium	transplant	nuclear	100	endothelial	ok	1	193	193	16.39378238341969	15.476683937823834	17.27979274611399	clone
+Xenium	transplant	nuclear	100	epithelial	ok	1	200	200	11.515	10.735	12.275125	clone
+Xenium	transplant	nuclear	100	fibroblast	ok	1	200	200	18.625	17.824875	19.485	clone
+Xenium	transplant	nuclear	100	immune	ok	1	142	142	19.309859154929576	18.169014084507044	20.387323943661972	clone
+Xenium	transplant	nuclear	100	other	ok	1	5	5	13.8	9.6	18.609999999999946	clone
+Xenium	transplant	nuclear	400	endothelial	ok	1	24	24	14.208333333333334	12.208333333333334	16.166666666666668	clone
+Xenium	transplant	nuclear	400	epithelial	ok	1	24	24	12.458333333333334	9.540625	15.50104166666666	clone
+Xenium	transplant	nuclear	400	fibroblast	ok	1	24	24	16.375	14.916666666666666	17.875	clone
+Xenium	transplant	nuclear	400	immune	ok	1	23	23	24.347826086956523	21.695652173913043	27.08695652173913	clone
+Xenium	transplant	nuclear	400	other	ok	1	5	5	19.0	13.0	25.0	clone
+Xenium	transplant	released	25		no_adjacent_group	1	6	0				
+Xenium	transplant	released	25	endothelial	ok	1	50	50	18.3	16.76	19.84	clone
+Xenium	transplant	released	25	epithelial	ok	1	181	181	9.11049723756906	8.337016574585636	9.911740331491712	clone
+Xenium	transplant	released	25	fibroblast	ok	1	99	99	20.282828282828284	18.918939393939397	21.646464646464647	clone
+Xenium	transplant	released	25	immune	ok	1	13	13	21.076923076923077	16.692307692307693	25.53846153846154	clone
+Xenium	transplant	released	25	other	ok	1	1	1	16.0	16.0	16.0	clone
+Xenium	transplant	released	100	endothelial	ok	1	193	193	29.746113989637305	28.559455958549222	30.94818652849741	clone
+Xenium	transplant	released	100	epithelial	ok	1	200	200	19.53	18.544875	20.5	clone
+Xenium	transplant	released	100	fibroblast	ok	1	200	200	39.29	38.259875	40.44025	clone
+Xenium	transplant	released	100	immune	ok	1	142	142	37.570422535211264	36.04207746478873	38.92975352112676	clone
+Xenium	transplant	released	100	other	ok	1	5	5	23.8	19.8	26.4	clone
+Xenium	transplant	released	400	endothelial	ok	1	24	24	28.708333333333332	25.875	31.416666666666668	clone
+Xenium	transplant	released	400	epithelial	ok	1	24	24	22.125	19.582291666666666	24.54270833333333	clone
+Xenium	transplant	released	400	fibroblast	ok	1	24	24	40.708333333333336	38.748958333333334	42.709374999999994	clone
+Xenium	transplant	released	400	immune	ok	1	23	23	44.869565217391305	41.78260869565217	48.17391304347826	clone
+Xenium	transplant	released	400	other	ok	1	5	5	30.2	27.0	32.8	clone
+bead array	fpp	released	25		no_adjacent_group	1	200	0				
+bead array	fpp	released	100		no_adjacent_group	1	200	0				
+bead array	scattered	released	25		no_adjacent_group	1	200	0				
+bead array	scattered	released	100		no_adjacent_group	1	200	0				
+bead array	scattered	released	400		no_adjacent_group	1	200	0				
+bead array	transplant	released	25		no_adjacent_group	1	200	0				
+bead array	transplant	released	100		no_adjacent_group	1	200	0				
+bead array	transplant	released	400		no_adjacent_group	1	1	0				

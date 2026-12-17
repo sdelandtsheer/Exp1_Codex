@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "Breadth": true,
+    "Instrument": true,
+    "Real shapes": true,
+    "Mechanism": true,
+    "Remedy": false,
+    "Positive control": false,
+    "Re-analysis": false,
+    "Reproducible": false,
+    "No open deviation": true
+  },
+  "score": 5,
+  "rating": "Draft needs additional analyses"
+}

@@ -1,0 +1,2 @@
+study	fidelity	confidence	lineage_cells	spatial_cells	n_families	matched_pairs	sections	draws	spatial_seed	threshold	target	source	source_p	protocol_null	study_null	orthogonal_validation
+D2	failed	released	5433	46862	1374	2638	3	1000	20261215	0.05	Cldn4 higher lineage I and lower spatial I than Fgf1 and Fgfbp1	https://github.com/jweissmanlab/PEtracer-2025/blob/3a8076a2ac4d6a99f305c4ae1caa984b77188549/tumor_tracing/plot.py	analytic normal-tail; protocol uses upper-tail empirical p, BH across genes	none	N4	not assessed

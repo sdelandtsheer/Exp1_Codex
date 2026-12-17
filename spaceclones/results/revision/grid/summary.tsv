@@ -1,0 +1,6 @@
+method	scheduled	baseline_complete	extra_incomplete	complete	some_available	on_all_available	below_broad	above_broad	within_broad	within_target	base_available	base_evaluable
+N0	30	17	0	17	27	27	0	9	8	4	54911	54911
+N1	30	17	3	14	27	24	7	0	7	1	54911	53510
+N2	30	17	16	1	27	1	1	0	0	0	54911	29467
+N3	30	17	0	17	27	27	4	0	13	5	54911	54911
+N4	30	17	17	0	27	0	0	0	0	0	54911	10375

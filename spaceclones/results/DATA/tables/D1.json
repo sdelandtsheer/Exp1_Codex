@@ -1,0 +1,16 @@
+{
+  "dataset": "D1",
+  "status": "rejected",
+  "reason": "missing_counts",
+  "flags": "",
+  "platform": "seqFISH",
+  "source": "https://github.com/grantkinsler/SpatialBarcodes; https://www.nature.com/articles/s41592-025-02968-w",
+  "version": "bde5a854a5115114999c464e9cbd61e4f32df6cc",
+  "licence": "none stated",
+  "sections": "",
+  "cells": "",
+  "eligible": "",
+  "eligible_population": "",
+  "clones": "",
+  "checks": "11 tumour CSVs (71968 bytes), clone/space scores, region summary and single-clone annotation. No tumour cell-by-gene matrix. In vitro data are a different experiment. Paper supplements list scores and panel information. Clone cutoff in source text = 25 cells."
+}

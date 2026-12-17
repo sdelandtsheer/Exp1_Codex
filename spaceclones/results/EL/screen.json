@@ -1,0 +1,191 @@
+{
+  "preempted": true,
+  "identifier": "10.64898/2026.11.19.767955",
+  "check": "Weine et al., SOUR (preprint)",
+  "record": "https://pubmed.ncbi.nlm.nih.gov/43100436/",
+  "screening_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13803403/",
+  "decision": "The spatial-only simulations retained observed coordinates and lineage labels while changing expression. This preserves clone structure under a null of no lineage effect. It meets both screening criteria even though the simulation is distinct from relocating a clone.",
+  "manuscript": "Independent benchmark. Cite only the abstract, with the preprint flagged for human verification.",
+  "source": "results/EL/bibliography.tsv",
+  "key": "Weine",
+  "refresh": {
+    "G2": {
+      "time_utc": "2026-12-16T00:48:14Z",
+      "search": "OpenAI web search, individual queries with no date or domain filter. Result URLs retained in returned order, including duplicates. Indexed text and records screened, not a systematic full-text review.",
+      "status": "done",
+      "confirmed_by": "q2",
+      "qualifying_identifiers": [
+        "10.64898/2026.11.19.767955"
+      ],
+      "additional_identifiers": [],
+      "queries": {
+        "q1": {
+          "query": "null model clone spatial transcriptomics lineage permutation",
+          "urls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11844362/",
+            "https://www.nature.com/articles/s41467-026-78962-3_reference.pdf#page=4",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548332/pdf/#page=11",
+            "https://www.nature.com/articles/s41592-025-02968-w",
+            "https://academic.oup.com/bib/article/27/5/bbag477/8787141",
+            "https://www.sciencedirect.com/science/article/pii/S1934590926002274",
+            "https://tcri.readthedocs.io/en/latest/api/null.html",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13603998/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548332/pdf/#page=13",
+            "https://tcri.readthedocs.io/en/stable/api/null.html",
+            "https://www.nature.com/articles/s41592-026-03366-6",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548332/",
+            "https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1011300",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12951914/pdf/#page=6",
+            "https://www.nature.com/articles/s41592-026-03366-6.pdf#page=16",
+            "https://www.nature.com/articles/s41467-025-56388-7",
+            "https://github.com/AmoriLi/Steller",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11844362/pdf/#page=1"
+          ]
+        },
+        "q2": {
+          "query": "spatial lineage tracing heritability spatial autocorrelation test",
+          "urls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13803403/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC1202147/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12338592/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245549/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC7198281/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12224426/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13734084/",
+            "https://pubmed.ncbi.nlm.nih.gov/41959167/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC10153210/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12338592/pdf/#page=16",
+            "https://academic.oup.com/genetics/article/215/1/193/5930485",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3036944/",
+            "https://www.nature.com/articles/6800295.pdf#page=1",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC10289471/pdf/#page=13",
+            "https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/1365-2656.13677",
+            "https://academic.oup.com/genetics/article-pdf/105/1/219/34446332/genetics0219.pdf#page=1",
+            "https://www.nature.com/articles/s41467-026-73776-9_reference.pdf#page=18",
+            "https://arxiv.org/abs/2602.02825",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211844/pdf/#page=1",
+            "https://en.wikipedia.org/wiki/Geary%27s_C",
+            "https://en.wikipedia.org/wiki/Spatial_Analysis_of_Principal_Components",
+            "https://en.wikipedia.org/wiki/Spatial_analysis",
+            "https://en.wikipedia.org/wiki/Lee%27s_L"
+          ]
+        },
+        "q3": {
+          "query": "clonal differential expression spatial transcriptomics segmentation error",
+          "urls": [
+            "https://www.nature.com/articles/s41588-025-02497-4",
+            "https://pubmed.ncbi.nlm.nih.gov/41559218/",
+            "https://nanostring-biostats.github.io/CosMx-Analysis-Scratch-Space/posts/segmentation-error/",
+            "https://academic.oup.com/bioinformatics/article/42/10/btag717/8860686",
+            "https://3dgeno.com/wp-content/uploads/2026/04/Segmentation_Error_in_Spatial_Transcriptomics.pdf#page=1",
+            "https://visualize.jove.com/41559218-impact-and-correction-of-segmentation-errors-in-spatial-transcriptomics",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826449/",
+            "https://www.nature.com/articles/s41592-026-03272-x",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13681668/",
+            "https://arxiv.org/abs/2606.09675",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826455/",
+            "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0311458",
+            "https://www.nature.com/articles/s41467-026-77500-5",
+            "https://tomesphere.com/paper/10.1101/2025.01.02.631135",
+            "https://www.nature.com/articles/s41467-026-77500-5_reference.pdf#page=5",
+            "https://www.nature.com/articles/s41467-026-77500-5_reference.pdf#page=13",
+            "https://www.nature.com/articles/s41467-026-77500-5_reference.pdf#page=6",
+            "https://www.nature.com/articles/s41467-026-77500-5_reference.pdf#page=2",
+            "https://www.nature.com/articles/s41467-026-71720-5.pdf#page=1",
+            "https://www.youtube.com/watch?v=h_ZaFiaChrM",
+            "https://www.youtube.com/watch?v=bN6EAEQiKcA"
+          ]
+        }
+      }
+    },
+    "G4": {
+      "time_utc": "2026-12-16T02:20:05Z",
+      "search": "OpenAI web search, individual queries with no date or domain filter. Result URLs retained in returned order, including duplicates. Indexed text and records screened, not a systematic full-text review.",
+      "status": "done",
+      "confirmed_by": "q2",
+      "qualifying_identifiers": [
+        "10.64898/2026.11.19.767955"
+      ],
+      "additional_identifiers": [],
+      "queries": {
+        "q1": {
+          "query": "null model clone spatial transcriptomics lineage permutation",
+          "urls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11844362/",
+            "https://www.nature.com/articles/s41467-026-78962-3_reference.pdf#page=4",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548332/pdf/#page=11",
+            "https://www.nature.com/articles/s41592-025-02968-w",
+            "https://academic.oup.com/bib/article/27/5/bbag477/8787141",
+            "https://www.sciencedirect.com/science/article/pii/S1934590926002274",
+            "https://tcri.readthedocs.io/en/latest/api/null.html",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13603998/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548332/pdf/#page=13",
+            "https://tcri.readthedocs.io/en/stable/api/null.html",
+            "https://www.nature.com/articles/s41592-026-03366-6",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548332/",
+            "https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1011300",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12951914/pdf/#page=6",
+            "https://www.nature.com/articles/s41592-026-03366-6.pdf#page=16",
+            "https://www.nature.com/articles/s41467-025-56388-7",
+            "https://github.com/AmoriLi/Steller",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11844362/pdf/#page=1"
+          ]
+        },
+        "q2": {
+          "query": "spatial lineage tracing heritability spatial autocorrelation test",
+          "urls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13803403/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC1202147/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12338592/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245549/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC7198281/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12224426/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13734084/",
+            "https://pubmed.ncbi.nlm.nih.gov/41959167/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC10153210/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12338592/pdf/#page=16",
+            "https://academic.oup.com/genetics/article/215/1/193/5930485",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3036944/",
+            "https://www.nature.com/articles/6800295.pdf#page=1",
+            "https://www.nature.com/articles/s41592-026-03151-5",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC10289471/pdf/#page=13",
+            "https://academic.oup.com/genetics/article-pdf/105/1/219/34446332/genetics0219.pdf#page=1",
+            "https://www.nature.com/articles/s41467-026-73776-9_reference.pdf#page=18",
+            "https://arxiv.org/abs/2602.02825",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211844/pdf/#page=1",
+            "https://en.wikipedia.org/wiki/Geary%27s_C",
+            "https://en.wikipedia.org/wiki/Spatial_Analysis_of_Principal_Components",
+            "https://en.wikipedia.org/wiki/Spatial_analysis",
+            "https://en.wikipedia.org/wiki/Lee%27s_L"
+          ]
+        },
+        "q3": {
+          "query": "clonal differential expression spatial transcriptomics segmentation error",
+          "urls": [
+            "https://www.nature.com/articles/s41588-025-02497-4",
+            "https://pubmed.ncbi.nlm.nih.gov/41559218/",
+            "https://nanostring-biostats.github.io/CosMx-Analysis-Scratch-Space/posts/segmentation-error/",
+            "https://academic.oup.com/bioinformatics/article/42/10/btag717/8860686",
+            "https://3dgeno.com/wp-content/uploads/2026/04/Segmentation_Error_in_Spatial_Transcriptomics.pdf#page=1",
+            "https://visualize.jove.com/41559218-impact-and-correction-of-segmentation-errors-in-spatial-transcriptomics",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826449/",
+            "https://www.nature.com/articles/s41592-026-03272-x",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13681668/",
+            "https://arxiv.org/abs/2606.09675",
+            "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0311458",
+            "https://www.nature.com/articles/s41467-026-77500-5",
+            "https://tomesphere.com/paper/10.1101/2025.01.02.631135",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12724677/",
+            "https://www.nature.com/articles/s41467-026-77500-5_reference.pdf#page=5",
+            "https://www.nature.com/articles/s41467-026-77500-5_reference.pdf#page=13",
+            "https://www.nature.com/articles/s41467-026-77500-5_reference.pdf#page=6",
+            "https://www.nature.com/articles/s41467-026-77500-5_reference.pdf#page=2",
+            "https://www.nature.com/articles/s41467-026-71720-5.pdf#page=1",
+            "https://www.youtube.com/watch?v=h_ZaFiaChrM",
+            "https://www.youtube.com/watch?v=bN6EAEQiKcA"
+          ]
+        }
+      }
+    }
+  }
+}

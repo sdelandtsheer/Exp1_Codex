@@ -1,0 +1,16 @@
+{
+  "dataset": "D4",
+  "status": "admitted_with_flags",
+  "reason": "",
+  "flags": "no_clone_labels,nominal_pixel_scale,unpaired_tumours",
+  "platform": "bead array,Slide-tags",
+  "source": "10.5281/zenodo.19771804",
+  "version": 19771805,
+  "licence": "cc-by-4.0",
+  "sections": 49,
+  "cells": 2312024,
+  "eligible": 1052200,
+  "eligible_population": "tumour-positive beads; annotated malignant states on Slide-tags",
+  "clones": 0,
+  "checks": "Slide-seq 44/44 and Slide-tags 5/5 arrays. Tumour IDs are local to pucks. Shared mouse does not establish a tumour match. No released subclone labels. No tumour with two lineageGrp values supported by 100 tumour-positive beads each. Slide-seq uses nominal pixel scales. Slide-tags x_um/y_um coordinates verified. Dropouts have no positions."
+}

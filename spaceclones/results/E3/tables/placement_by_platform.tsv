@@ -1,0 +1,55 @@
+platform	generator	size	planned	placed	scheduled	represented	fraction
+BMKMANU S3000	fpp	25	600	600	3	3	1.0
+BMKMANU S3000	fpp	100	600	600	3	3	1.0
+BMKMANU S3000	fpp	400	600	600	3	3	1.0
+BMKMANU S3000	scattered	25	600	600	3	3	1.0
+BMKMANU S3000	scattered	100	600	600	3	3	1.0
+BMKMANU S3000	scattered	400	600	600	3	3	1.0
+BMKMANU S3000	transplant	25	600	600	3	3	1.0
+BMKMANU S3000	transplant	100	600	600	3	3	1.0
+BMKMANU S3000	transplant	400	600	600	3	3	1.0
+CosMx	fpp	25	1200	1200	6	6	1.0
+CosMx	fpp	100	1200	1200	6	6	1.0
+CosMx	fpp	400	1200	1200	6	6	1.0
+CosMx	scattered	25	1200	1200	6	6	1.0
+CosMx	scattered	100	1200	1200	6	6	1.0
+CosMx	scattered	400	1200	1200	6	6	1.0
+CosMx	transplant	25	1200	1200	6	6	1.0
+CosMx	transplant	100	1200	1144	6	6	0.9533333333333334
+CosMx	transplant	400	1200	800	6	4	0.6666666666666666
+MERFISH/MERSCOPE	fpp	25	1200	1200	6	6	1.0
+MERFISH/MERSCOPE	fpp	100	1200	1200	6	6	1.0
+MERFISH/MERSCOPE	fpp	400	1200	1200	6	6	1.0
+MERFISH/MERSCOPE	scattered	25	1200	1200	6	6	1.0
+MERFISH/MERSCOPE	scattered	100	1200	1200	6	6	1.0
+MERFISH/MERSCOPE	scattered	400	1200	1200	6	6	1.0
+MERFISH/MERSCOPE	transplant	25	1200	1200	6	6	1.0
+MERFISH/MERSCOPE	transplant	100	1200	1200	6	6	1.0
+MERFISH/MERSCOPE	transplant	400	1200	1199	6	6	0.9991666666666666
+Slide-tags	fpp	25	600	600	3	3	1.0
+Slide-tags	fpp	100	600	600	3	3	1.0
+Slide-tags	fpp	400	600	600	3	3	1.0
+Slide-tags	scattered	25	600	600	3	3	1.0
+Slide-tags	scattered	100	600	600	3	3	1.0
+Slide-tags	scattered	400	600	600	3	3	1.0
+Slide-tags	transplant	25	600	599	3	3	0.9983333333333333
+Slide-tags	transplant	100	600	229	3	2	0.38166666666666665
+Slide-tags	transplant	400	600	0	3	0	0.0
+Xenium	fpp	25	1800	1800	9	9	1.0
+Xenium	fpp	100	1800	1600	9	8	0.8888888888888888
+Xenium	fpp	400	1800	1600	9	8	0.8888888888888888
+Xenium	scattered	25	1800	1800	9	9	1.0
+Xenium	scattered	100	1800	1800	9	9	1.0
+Xenium	scattered	400	1800	1800	9	9	1.0
+Xenium	transplant	25	1800	1711	9	9	0.9505555555555556
+Xenium	transplant	100	1800	1400	9	7	0.7777777777777778
+Xenium	transplant	400	1800	1224	9	7	0.68
+bead array	fpp	25	1200	1200	6	6	1.0
+bead array	fpp	100	1200	1000	6	5	0.8333333333333334
+bead array	fpp	400	1200	600	6	3	0.5
+bead array	scattered	25	1200	1200	6	6	1.0
+bead array	scattered	100	1200	1200	6	6	1.0
+bead array	scattered	400	1200	1200	6	6	1.0
+bead array	transplant	25	1200	1200	6	6	1.0
+bead array	transplant	100	1200	1004	6	6	0.8366666666666667
+bead array	transplant	400	1200	601	6	4	0.5008333333333334

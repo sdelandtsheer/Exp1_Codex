@@ -1,0 +1,14 @@
+platform	scenario	reason	clones
+BMKMANU S3000	corrupt	Too few distinct boundary swaps	38
+BMKMANU S3000	eligibility	No alternative cell type	1800
+CosMx	corrupt	Too few distinct boundary swaps	312
+CosMx	eligibility	No alternative cell type	3600
+MERFISH/MERSCOPE	corrupt	Too few distinct boundary swaps	632
+MERFISH/MERSCOPE	eligibility	No alternative cell type	1800
+Slide-tags	corrupt	Too few distinct boundary swaps	735
+Xenium	corrupt	Too few distinct boundary swaps	1091
+Xenium	eligibility	No alternative cell type	2400
+Xenium	fpp25	No connected component large enough	400
+bead array	corrupt	Too few distinct boundary swaps	417
+bead array	eligibility	No alternative cell type	2800
+bead array	fpp25	No connected component large enough	800

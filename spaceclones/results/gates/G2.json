@@ -1,0 +1,672 @@
+{
+  "question": "Do naive tests reject too often, and why?",
+  "sources": [
+    "E3/tables/fpr.parquet",
+    "E3/tables/clone_metrics.parquet",
+    "E3/tables/h3_contrasts.tsv"
+  ],
+  "thresholds": "Released, primary shape, size \u2265100. T2 then T1. \u226515% in two platforms or \u22647.5% throughout at least two. Two directional contrasts with intervals excluding zero.",
+  "inputs": {
+    "platforms": [
+      {
+        "platform": "MERFISH/MERSCOPE",
+        "state": "released",
+        "gene_class": "score",
+        "methods": [
+          "T1"
+        ],
+        "exact_strata": [
+          {
+            "dataset": "D2",
+            "section_id": "M1-1",
+            "test": "T1",
+            "size": 100
+          },
+          {
+            "dataset": "D2",
+            "section_id": "M1-1",
+            "test": "T1",
+            "size": 400
+          },
+          {
+            "dataset": "D2",
+            "section_id": "M1-2",
+            "test": "T1",
+            "size": 100
+          },
+          {
+            "dataset": "D2",
+            "section_id": "M1-2",
+            "test": "T1",
+            "size": 400
+          },
+          {
+            "dataset": "D2",
+            "section_id": "M1-3",
+            "test": "T1",
+            "size": 100
+          },
+          {
+            "dataset": "D2",
+            "section_id": "M1-3",
+            "test": "T1",
+            "size": 400
+          }
+        ],
+        "fpr_rows": [
+          514,
+          520
+        ],
+        "rate": 0.18435185185185185,
+        "lo": 0.1213888888888889,
+        "hi": 0.3016666666666667,
+        "sections": 3,
+        "tests": 10800,
+        "rejections": 1991,
+        "unit": "section",
+        "borderline": true,
+        "candidates": [
+          {
+            "gene_class": "foreign",
+            "methods": [
+              "T1"
+            ],
+            "exact_strata": [
+              {
+                "dataset": "D2",
+                "section_id": "M1-1",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "D2",
+                "section_id": "M1-1",
+                "test": "T1",
+                "size": 400
+              },
+              {
+                "dataset": "D2",
+                "section_id": "M1-2",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "D2",
+                "section_id": "M1-2",
+                "test": "T1",
+                "size": 400
+              },
+              {
+                "dataset": "D2",
+                "section_id": "M1-3",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "D2",
+                "section_id": "M1-3",
+                "test": "T1",
+                "size": 400
+              }
+            ],
+            "fpr_rows": [
+              442,
+              448
+            ],
+            "rate": 0.08733830845771144,
+            "lo": 0.07302238805970149,
+            "hi": 0.11567164179104478,
+            "sections": 3,
+            "tests": 80400,
+            "rejections": 7022,
+            "unit": "section",
+            "borderline": true
+          },
+          {
+            "gene_class": "score",
+            "methods": [
+              "T1"
+            ],
+            "exact_strata": [
+              {
+                "dataset": "D2",
+                "section_id": "M1-1",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "D2",
+                "section_id": "M1-1",
+                "test": "T1",
+                "size": 400
+              },
+              {
+                "dataset": "D2",
+                "section_id": "M1-2",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "D2",
+                "section_id": "M1-2",
+                "test": "T1",
+                "size": 400
+              },
+              {
+                "dataset": "D2",
+                "section_id": "M1-3",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "D2",
+                "section_id": "M1-3",
+                "test": "T1",
+                "size": 400
+              }
+            ],
+            "fpr_rows": [
+              514,
+              520
+            ],
+            "rate": 0.18435185185185185,
+            "lo": 0.1213888888888889,
+            "hi": 0.3016666666666667,
+            "sections": 3,
+            "tests": 10800,
+            "rejections": 1991,
+            "unit": "section",
+            "borderline": true
+          }
+        ]
+      },
+      {
+        "platform": "Slide-tags",
+        "state": "released",
+        "gene_class": "score",
+        "methods": [
+          "T1"
+        ],
+        "exact_strata": [
+          {
+            "dataset": "D4",
+            "section_id": "L1_Puck1",
+            "test": "T1",
+            "size": 100
+          },
+          {
+            "dataset": "D4",
+            "section_id": "L2_Puck1",
+            "test": "T1",
+            "size": 100
+          }
+        ],
+        "fpr_rows": [
+          1010
+        ],
+        "rate": 0.5200764818355641,
+        "lo": 0.4953438526562467,
+        "hi": 0.5444874274661509,
+        "sections": 2,
+        "tests": 1046,
+        "rejections": 544,
+        "unit": "clone",
+        "borderline": false,
+        "candidates": [
+          {
+            "gene_class": "foreign",
+            "methods": [
+              "T1"
+            ],
+            "exact_strata": [
+              {
+                "dataset": "D4",
+                "section_id": "L1_Puck1",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "D4",
+                "section_id": "L2_Puck1",
+                "test": "T1",
+                "size": 100
+              }
+            ],
+            "fpr_rows": [
+              946
+            ],
+            "rate": 0.009258808050289946,
+            "lo": 0.007861366312652659,
+            "hi": 0.010700810648435049,
+            "sections": 2,
+            "tests": 20521,
+            "rejections": 190,
+            "unit": "clone",
+            "borderline": false
+          },
+          {
+            "gene_class": "score",
+            "methods": [
+              "T1"
+            ],
+            "exact_strata": [
+              {
+                "dataset": "D4",
+                "section_id": "L1_Puck1",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "D4",
+                "section_id": "L2_Puck1",
+                "test": "T1",
+                "size": 100
+              }
+            ],
+            "fpr_rows": [
+              1010
+            ],
+            "rate": 0.5200764818355641,
+            "lo": 0.4953438526562467,
+            "hi": 0.5444874274661509,
+            "sections": 2,
+            "tests": 1046,
+            "rejections": 544,
+            "unit": "clone",
+            "borderline": false
+          }
+        ]
+      },
+      {
+        "platform": "Xenium",
+        "state": "nuclear",
+        "gene_class": "score",
+        "methods": [
+          "T1",
+          "T2"
+        ],
+        "exact_strata": [
+          {
+            "dataset": "S1",
+            "section_id": "GSM9509134",
+            "test": "T1",
+            "size": 100
+          },
+          {
+            "dataset": "S1",
+            "section_id": "GSM9509134",
+            "test": "T1",
+            "size": 400
+          },
+          {
+            "dataset": "S2",
+            "section_id": "GSM7780153",
+            "test": "T2",
+            "size": 100
+          },
+          {
+            "dataset": "S2",
+            "section_id": "GSM7780153",
+            "test": "T2",
+            "size": 400
+          },
+          {
+            "dataset": "S2",
+            "section_id": "GSM7780154",
+            "test": "T1",
+            "size": 100
+          },
+          {
+            "dataset": "S2",
+            "section_id": "GSM7780154",
+            "test": "T1",
+            "size": 400
+          }
+        ],
+        "fpr_rows": [
+          1500,
+          1512,
+          1680,
+          1692
+        ],
+        "rate": 0.22847222222222222,
+        "lo": 0.05089285714285714,
+        "hi": 0.301875,
+        "sections": 3,
+        "tests": 4320,
+        "rejections": 987,
+        "unit": "section",
+        "borderline": true,
+        "candidates": [
+          {
+            "gene_class": "foreign",
+            "methods": [
+              "T1",
+              "T2"
+            ],
+            "exact_strata": [
+              {
+                "dataset": "S1",
+                "section_id": "GSM9509134",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "S1",
+                "section_id": "GSM9509134",
+                "test": "T1",
+                "size": 400
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780153",
+                "test": "T2",
+                "size": 100
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780153",
+                "test": "T2",
+                "size": 400
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780154",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780154",
+                "test": "T1",
+                "size": 400
+              }
+            ],
+            "fpr_rows": [
+              1356,
+              1368,
+              1536,
+              1548
+            ],
+            "rate": 0.08485975958786492,
+            "lo": 0.0702639751552795,
+            "hi": 0.10088709677419355,
+            "sections": 3,
+            "tests": 27952,
+            "rejections": 2372,
+            "unit": "section",
+            "borderline": true
+          },
+          {
+            "gene_class": "score",
+            "methods": [
+              "T1",
+              "T2"
+            ],
+            "exact_strata": [
+              {
+                "dataset": "S1",
+                "section_id": "GSM9509134",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "S1",
+                "section_id": "GSM9509134",
+                "test": "T1",
+                "size": 400
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780153",
+                "test": "T2",
+                "size": 100
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780153",
+                "test": "T2",
+                "size": 400
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780154",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780154",
+                "test": "T1",
+                "size": 400
+              }
+            ],
+            "fpr_rows": [
+              1500,
+              1512,
+              1680,
+              1692
+            ],
+            "rate": 0.22847222222222222,
+            "lo": 0.05089285714285714,
+            "hi": 0.301875,
+            "sections": 3,
+            "tests": 4320,
+            "rejections": 987,
+            "unit": "section",
+            "borderline": true
+          }
+        ]
+      },
+      {
+        "platform": "Xenium",
+        "state": "released",
+        "gene_class": "score",
+        "methods": [
+          "T1",
+          "T2"
+        ],
+        "exact_strata": [
+          {
+            "dataset": "S1",
+            "section_id": "GSM9509134",
+            "test": "T1",
+            "size": 100
+          },
+          {
+            "dataset": "S1",
+            "section_id": "GSM9509134",
+            "test": "T1",
+            "size": 400
+          },
+          {
+            "dataset": "S2",
+            "section_id": "GSM7780153",
+            "test": "T2",
+            "size": 100
+          },
+          {
+            "dataset": "S2",
+            "section_id": "GSM7780153",
+            "test": "T2",
+            "size": 400
+          },
+          {
+            "dataset": "S2",
+            "section_id": "GSM7780154",
+            "test": "T1",
+            "size": 100
+          },
+          {
+            "dataset": "S2",
+            "section_id": "GSM7780154",
+            "test": "T1",
+            "size": 400
+          }
+        ],
+        "fpr_rows": [
+          1502,
+          1514,
+          1682,
+          1694
+        ],
+        "rate": 0.300462962962963,
+        "lo": 0.05357142857142857,
+        "hi": 0.39625,
+        "sections": 3,
+        "tests": 4320,
+        "rejections": 1298,
+        "unit": "section",
+        "borderline": true,
+        "candidates": [
+          {
+            "gene_class": "foreign",
+            "methods": [
+              "T1",
+              "T2"
+            ],
+            "exact_strata": [
+              {
+                "dataset": "S1",
+                "section_id": "GSM9509134",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "S1",
+                "section_id": "GSM9509134",
+                "test": "T1",
+                "size": 400
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780153",
+                "test": "T2",
+                "size": 100
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780153",
+                "test": "T2",
+                "size": 400
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780154",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780154",
+                "test": "T1",
+                "size": 400
+              }
+            ],
+            "fpr_rows": [
+              1358,
+              1370,
+              1538,
+              1550
+            ],
+            "rate": 0.14832570120206068,
+            "lo": 0.07298136645962733,
+            "hi": 0.1689516129032258,
+            "sections": 3,
+            "tests": 27952,
+            "rejections": 4146,
+            "unit": "section",
+            "borderline": true
+          },
+          {
+            "gene_class": "score",
+            "methods": [
+              "T1",
+              "T2"
+            ],
+            "exact_strata": [
+              {
+                "dataset": "S1",
+                "section_id": "GSM9509134",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "S1",
+                "section_id": "GSM9509134",
+                "test": "T1",
+                "size": 400
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780153",
+                "test": "T2",
+                "size": 100
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780153",
+                "test": "T2",
+                "size": 400
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780154",
+                "test": "T1",
+                "size": 100
+              },
+              {
+                "dataset": "S2",
+                "section_id": "GSM7780154",
+                "test": "T1",
+                "size": 400
+              }
+            ],
+            "fpr_rows": [
+              1502,
+              1514,
+              1682,
+              1694
+            ],
+            "rate": 0.300462962962963,
+            "lo": 0.05357142857142857,
+            "hi": 0.39625,
+            "sections": 3,
+            "tests": 4320,
+            "rejections": 1298,
+            "unit": "section",
+            "borderline": true
+          }
+        ]
+      }
+    ],
+    "mechanism": [
+      {
+        "contrast": "foreign minus intrinsic",
+        "n_sections": 8,
+        "difference": -0.13116868400149106,
+        "lo": -0.16128169368530465,
+        "hi": -0.08888623561925817,
+        "predicted": false,
+        "borderline": false
+      },
+      {
+        "contrast": "released minus nuclear",
+        "n_sections": 4,
+        "difference": 0.06615744277335453,
+        "lo": 0.02560453046362667,
+        "hi": 0.10033697587025316,
+        "predicted": true,
+        "borderline": false
+      }
+    ]
+  },
+  "verdicts": {
+    "H2": "supported",
+    "H3": "inconclusive"
+  },
+  "branch": "full",
+  "generator": "transplant",
+  "corrections_sufficient": false,
+  "borderline": true
+}

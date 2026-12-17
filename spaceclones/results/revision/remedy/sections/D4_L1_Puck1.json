@@ -1,0 +1,101 @@
+{
+  "study": "original",
+  "dataset": "D4",
+  "section_id": "L1_Puck1",
+  "eligible": 8781,
+  "seed": 1999505476,
+  "genes": [
+    "Gm4544",
+    "Gm15945",
+    "Carmil3",
+    "Vmn1r4",
+    "Nid2",
+    "9330162G02Rik",
+    "Sp3os",
+    "Gm12259",
+    "Abhd2",
+    "Tsen34",
+    "Clasp1",
+    "Tpr",
+    "Epgn",
+    "Phex",
+    "Ms4a1",
+    "Gm11827",
+    "Gm12963",
+    "Sp7",
+    "Gm28913",
+    "Agxt",
+    "Zbtb3",
+    "Park7",
+    "Galns",
+    "Gm43361",
+    "Akt3",
+    "Ggact",
+    "Ttyh2",
+    "Prpf19",
+    "Arih1",
+    "Tnnt2",
+    "C130046K22Rik",
+    "Asb17",
+    "Acyp1",
+    "Cryz",
+    "Nlrc3",
+    "Dbf4",
+    "Best1",
+    "9230114K14Rik",
+    "Nsd2",
+    "Tsta3",
+    "Scn1b",
+    "Det1",
+    "Gm47013",
+    "Gm12510",
+    "Itm2b",
+    "Mtus2",
+    "Rps6kb1",
+    "Gm48728",
+    "Terf2",
+    "Xpo5"
+  ],
+  "scores": [
+    {
+      "column": 0,
+      "score": "sum_alveolar macrophage",
+      "markers": 38,
+      "detected_cells": 923
+    },
+    {
+      "column": 1,
+      "score": "sum_at2",
+      "markers": 28,
+      "detected_cells": 79
+    },
+    {
+      "column": 2,
+      "score": "sum_b cell",
+      "markers": 61,
+      "detected_cells": 1018
+    },
+    {
+      "column": 3,
+      "score": "sum_icaf",
+      "markers": 81,
+      "detected_cells": 1767
+    },
+    {
+      "column": 4,
+      "score": "sum_mesothelial",
+      "markers": 40,
+      "detected_cells": 537
+    },
+    {
+      "column": 5,
+      "score": "sum_monomac",
+      "markers": 42,
+      "detected_cells": 1029
+    }
+  ],
+  "inputs": "adb0ef0f1f1eb98d1f50cc832feea4589792e8dd73102371b57a9673b856f3e7",
+  "h5ad": "79c5c5c9b08a62ac9100a35c836ef6b26602486e00591ad19e0014b6f4bd85cc",
+  "counts": "3f4cd8bee12e5ceb4b10e5c89e59784775fcacb40bc4ecbffac49b958b57c4f8",
+  "elapsed_seconds": 5.245602400042117
+}

@@ -1,0 +1,320 @@
+{
+  "protocol": "2.0",
+  "alpha": 0.05,
+  "draws": 199,
+  "boot": 2000,
+  "seed": 20261215,
+  "toy_seed": 20261216,
+  "n": 300,
+  "m": 200,
+  "width": 60,
+  "signal": 5,
+  "rho": 0.1,
+  "size": 100,
+  "sizes": [
+    25,
+    100,
+    400
+  ],
+  "effects": [
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "config": {
+    "deduplicate_identical_clades": true,
+    "budget_core_hours": 6000,
+    "budget_wall_hours": 240,
+    "finaliser_reserve": 0.08,
+    "max_disk_gb": 800,
+    "download_retries": 3,
+    "use_gpu": "auto",
+    "use_r": "auto",
+    "literature_check": "auto",
+    "alpha": 0.05,
+    "mc_draws": 199,
+    "null_clones_per_condition": 200,
+    "seed": 20261215,
+    "budget_shares": {
+      "E0": 0.01,
+      "DATA": 0.07,
+      "E1": 0.04,
+      "E2": 0.1,
+      "E3": 0.38,
+      "E4": 0.22,
+      "E5": 0.1,
+      "E6": 0.03,
+      "E7": 0.05
+    },
+    "bootstrap_draws": 2000,
+    "analysis": {
+      "expression": "raw_counts",
+      "eligibility": "as_admitted",
+      "min_nonzero_eligible": 20,
+      "graph": "delaunay",
+      "max_edge_median_nn": 3,
+      "knn": 6,
+      "dispersion_radius_median_nn": 10,
+      "local_control_radius_median_nn": 10,
+      "spatial_terms_order": 2,
+      "transplant_attempts": 200,
+      "foreign_ratio": 0.01,
+      "foreign_detection": 0.02,
+      "confidence": 0.95,
+      "spike_genes": 50,
+      "power_effects": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "t2_draws": 199,
+      "t3_shuffles": 12000,
+      "primary_toy": [
+        "regional",
+        5,
+        "10x",
+        0.1,
+        100
+      ],
+      "toy_geometry": "all",
+      "toy_bootstrap_unit": "tissue",
+      "model_based_covariate": "adjacent_heterotypic",
+      "local_matching": "standardized_covariates",
+      "strata": "section",
+      "geometry": {
+        "reference_radius_neighbor": 6,
+        "density_numerator": 5,
+        "isolates": "omit",
+        "missing_type_neighbors": "omit",
+        "join_count": "exact_fixed_size",
+        "confidence": "median"
+      },
+      "t3_groups": 5,
+      "t5_unit": "clone",
+      "primary_e4": "all_testable_genes",
+      "eligibility_sensitivity": "exclude_rarest_then_add_commonest",
+      "field_boundary": "bounding_box_reflection",
+      "matching_neighbors": 32,
+      "bootstrap": "percentile"
+    },
+    "admission": {
+      "transfer_log1p_shared_library": 10000,
+      "transfer_min_correlation": 0.2,
+      "broad_classes": [
+        "malignant",
+        "epithelial",
+        "fibroblast",
+        "endothelial",
+        "immune",
+        "other"
+      ],
+      "xenium_transcript_min_qv": 20,
+      "cosmx_exclude_negative_controls": true,
+      "cosmx_micron_per_pixel": 0.12028
+    },
+    "e2": {
+      "counts": "raw",
+      "regression": "ols_with_intercept",
+      "dose_response": "per_cell_foreign_fraction",
+      "bins": 10,
+      "mean_ratio_sensitivity": [
+        0.005,
+        0.05
+      ],
+      "detection": "fixed",
+      "local_bootstrap_unit": "eligible_cell",
+      "platform_bootstrap_unit": "section",
+      "interior_steps": 2,
+      "missing_types": "omit",
+      "foreign_source_assignment": "largest_reference_mean"
+    },
+    "e4": {
+      "method_priority": [
+        "N2",
+        "N4",
+        "N3",
+        "N1",
+        "N0"
+      ],
+      "ties": [
+        "N2",
+        "N3",
+        "N4",
+        "N1",
+        "N5"
+      ],
+      "ties_power_absolute": 0.02,
+      "spike_expectation": "self_and_graph_neighbours",
+      "spike_control_overlap": "include",
+      "selection_endpoint": "all_testable_genes",
+      "pooling": "platform_scenario",
+      "require_complete_coverage": true,
+      "misspecification": [
+        "fpp25",
+        "transplant",
+        "corrupt",
+        "eligibility"
+      ],
+      "corrupt_base": "fpp",
+      "corrupt_fraction": 0.1,
+      "eligibility_base": "fpp",
+      "eligibility_change": "drop_rarest_if_multiple_then_add_commonest_noneligible",
+      "paired_matching": "disjoint_greedy_sign_flips",
+      "n5": "stretch_not_scheduled"
+    },
+    "benchmark": {
+      "gene_filter": "at_least_20_detected_and_nonconstant",
+      "moran": "induced_eligible_graph_unstandardized",
+      "instrument": "per_section_pooled_genes_unadjusted_p",
+      "instrument_recheck": "identical_seed",
+      "t3_groups_for_single_clone": "clone_and_complement",
+      "t4_graph": "clone_clique",
+      "t5_background_pools": "up_to_5",
+      "t6": "quadratic_plus_adjacent_other_type",
+      "transplant_size": "nearest_available_at_or_above_then_random_subsample",
+      "transplant_retry_templates": 3,
+      "t2_reference_bank": "shared_within_section_size",
+      "e3_primary": "T2_then_T1_within_section",
+      "min_nonzero_eligible": 20,
+      "h3_contrasts": "matched_section_means",
+      "test_grid": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "generator_grid": [
+        "scattered",
+        "fpp",
+        "fpp25",
+        "fpp50",
+        "transplant"
+      ],
+      "power_spike": "neighbor_mean_including_self"
+    },
+    "cache_tag": ""
+  },
+  "lattice": {
+    "height": 60,
+    "stroma_fraction": 0.3,
+    "island_sigma": 2.5,
+    "regional_sigma": 8,
+    "regional_intercept": 0.2,
+    "regional_slope": 0.1,
+    "regional_clip": [
+      0.02,
+      0.38
+    ],
+    "stroma_mean": 20,
+    "epithelial_means": [
+      2,
+      0
+    ],
+    "gene_counts": [
+      1,
+      5,
+      20
+    ],
+    "transfers": [
+      0.0,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "min_component": 450,
+    "passage_mean": 1,
+    "neighbours": 4
+  },
+  "measurement": {
+    "min_eligible": 1000,
+    "min_clone": 10,
+    "clade_targets": [
+      25,
+      100,
+      400
+    ],
+    "d2_reference_types": 3,
+    "d2_reference_min": 200,
+    "lineage_days": 10,
+    "spatial_radius_um": 100,
+    "excluded_section": "M3-3",
+    "local_swap_probability": 0.5,
+    "lineage_draws": 1000,
+    "lineage_threshold": 0.05,
+    "fidelity_target": "Cldn4 higher lineage I and lower spatial I than Fgf1 and Fgfbp1"
+  },
+  "screen": {
+    "clones": 200,
+    "size": 100,
+    "rejection_band": [
+      0.03,
+      0.07
+    ],
+    "strict_alpha": 0.01,
+    "dispersed": [
+      0.25,
+      0.5
+    ],
+    "max_far_fraction": 0.1,
+    "far_distance_multiplier": 2,
+    "intrinsic_strata": 3,
+    "t3_ratio": 2,
+    "t3_alpha": 0.01,
+    "t5_max_pools": 5,
+    "t7_min_neighbours": 5,
+    "t7_library": 10000,
+    "section_bootstrap_min": 3,
+    "schedule": {
+      "level": "L2",
+      "sizes": [
+        25,
+        100,
+        400
+      ],
+      "generators": [
+        "scattered",
+        "fpp",
+        "transplant"
+      ],
+      "masks": 200,
+      "max_sections": 3,
+      "grouping": "dataset and platform"
+    }
+  },
+  "resolution": {
+    "extended_draws": 399,
+    "t2_floor": 0.01,
+    "t3_floor": 8.332638946754438e-05,
+    "t3_first_unreachable": 121
+  },
+  "rules": {
+    "min_members": 25,
+    "compact": 0.5,
+    "diffuse": 0.2,
+    "datasets": 2,
+    "min_size": 100,
+    "inflation": 0.15,
+    "acceptable": 0.075,
+    "platforms": 2,
+    "mechanism_support": 2,
+    "mechanism_zero": 0,
+    "calibration": [
+      0.03,
+      0.07
+    ],
+    "approximate": [
+      0.02,
+      0.1
+    ],
+    "power_size": 100,
+    "power_effect": 0.2,
+    "retention": 0.5,
+    "min_calls": 5,
+    "loss": 0.25,
+    "stable": 0.1
+  }
+}

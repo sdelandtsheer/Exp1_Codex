@@ -1,0 +1,16 @@
+{
+  "dataset": "D7",
+  "status": "admitted_with_flags",
+  "reason": "",
+  "flags": "no_celltypes,no_clone_labels",
+  "platform": "BMKMANU S3000",
+  "source": "GSE296896; GSE296897",
+  "version": "",
+  "licence": "none stated",
+  "sections": 12,
+  "cells": 1530764,
+  "eligible": 1530764,
+  "eligible_population": "all segmented cells",
+  "clones": 0,
+  "checks": "Cellpose masks, 11.9 um per 35 px (GSM8979564). Only allele counts and serialized QS objects available for labels. BMKMANU S3000 kept as a distinct platform."
+}

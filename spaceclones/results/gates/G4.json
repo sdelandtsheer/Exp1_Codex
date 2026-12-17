@@ -1,0 +1,20 @@
+{
+  "question": "Do calls change, and does the null retain real effects?",
+  "sources": [
+    "E5/tables/calls.parquet",
+    "E5/tables/fidelity.tsv",
+    "E6/tables/retention.tsv",
+    "E4/tables/power.parquet"
+  ],
+  "thresholds": "\u22655 original calls and successful fidelity. \u226525% lost in any study or <10% throughout. Power or retention below half flags conservatism.",
+  "inputs": {
+    "changes": [],
+    "power": {},
+    "retention": []
+  },
+  "verdicts": {
+    "H5": "not_evaluable"
+  },
+  "branch": "skip",
+  "borderline": false
+}

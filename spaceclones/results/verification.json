@@ -1,0 +1,26 @@
+{
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "50",
+    "time": "71.325",
+    "timestamp": "2026-12-16T03:37:53.122642+01:00"
+  },
+  "clean_rebuild": false,
+  "test_summary": "50 tests passed in the working checkout and in a clean Git export of commit 5205bb4 using the same pinned environment. The synthetic interaction test emitted three LIANA view warnings. GNU Make is unavailable. A clean reconstruction from raw inputs has not been verified.",
+  "clean_export": {
+    "commit": "5205bb4",
+    "pytest": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "50",
+      "time": "72.626",
+      "timestamp": "2026-12-16T03:42:59.152584+01:00"
+    },
+    "environment": "Same pinned project environment. Git archive without ignored caches or raw datasets."
+  }
+}

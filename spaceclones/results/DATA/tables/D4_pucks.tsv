@@ -1,0 +1,50 @@
+puck	mouse	platform	source_n	nonfinite_positions	tumour_labels	subclone_column	pixel_size_um
+B94_04	M-1	bead array	21055	0	3	False	0.65
+C36_09	SPC-11	bead array	10499	0	2	False	0.65
+Curio_09	M-15	bead array	25642	0	3	False	0.647
+M18_06	SPC-11	bead array	118608	0	3	False	0.65
+M11_05	SPC-10	bead array	28007	0	2	False	0.65
+B94_23	M-3	bead array	2979	0	5	False	0.65
+Curio_004	SPC-11	bead array	232025	0	6	False	0.647
+C12_01	M-6	bead array	13260	0	3	False	0.65
+M18_17	SPC-11	bead array	116992	0	4	False	0.65
+M18_01	SPC-11	bead array	50435	0	3	False	0.65
+M11_14	SPC-11	bead array	124396	0	3	False	0.65
+C12_10	M-12	bead array	9019	0	5	False	0.65
+Curio_003	SPC-11	bead array	264389	0	8	False	0.647
+M09_17	M-17	bead array	31066	0	3	False	0.65
+M09_01	SPC-7	bead array	42841	0	6	False	0.65
+M09_04	SPC-2	bead array	21065	0	10	False	0.65
+C12_03	M-8	bead array	21133	0	3	False	0.65
+M18_04	SPC-11	bead array	63254	0	2	False	0.65
+M09_08	SPC-11	bead array	33091	0	10	False	0.65
+C27_11	M-14	bead array	22731	0	4	False	0.65
+C12_12	M-13	bead array	10855	0	3	False	0.65
+Curio_001	SPC-11	bead array	124178	0	4	False	0.647
+C12_04	M-9	bead array	21702	0	2	False	0.65
+C36_11	NT-1	bead array	7831	0	2	False	0.65
+M18_02	SPC-11	bead array	48056	0	3	False	0.65
+C12_05	M-10	bead array	16004	0	4	False	0.65
+M09_14	SPC-11	bead array	15705	0	3	False	0.65
+C36_10	SPC-11	bead array	10509	0	2	False	0.65
+C44_08	SPC-11	bead array	17383	0	2	False	0.65
+Curio_10	M-16	bead array	10805	0	3	False	0.647
+M09_13	SPC-12	bead array	21269	0	10	False	0.65
+C12_09	M-11	bead array	19397	0	2	False	0.65
+M18_13	SPC-11	bead array	99763	0	4	False	0.65
+C12_02	M-7	bead array	20076	0	2	False	0.65
+B94_20	M-2	bead array	4308	0	3	False	0.65
+B99_22	M-5	bead array	14536	0	4	False	0.65
+M09_18	SPC-13	bead array	9539	0	4	False	0.65
+M11_06	SPC-11	bead array	125985	0	3	False	0.65
+Curio_002	SPC-11	bead array	219779	0	6	False	0.647
+M11_08	SPC-11	bead array	125014	0	4	False	0.65
+B95_24	M-4	bead array	8254	0	5	False	0.65
+M09_07	SPC-11	bead array	34006	0	2	False	0.65
+M09_11	SPC-11	bead array	20540	0	3	False	0.65
+C44_06	SPC-11	bead array	12542	0	4	False	0.65
+L2_Puck1	SPC-11	Slide-tags	10036	0	4	False	1.0
+L3_Puck2	SPC-11	Slide-tags	4220	0	4	False	1.0
+L1_Puck1	SPC-11	Slide-tags	12350	0	4	False	1.0
+L4_Puck1	SPC-11	Slide-tags	7642	0	4	False	1.0
+L3_Puck1	SPC-11	Slide-tags	7253	0	4	False	1.0

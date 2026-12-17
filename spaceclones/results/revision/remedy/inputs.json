@@ -1,0 +1,22 @@
+{
+  "seed": 20261215,
+  "draws": 199,
+  "bootstrap_draws": 2000,
+  "inputs": {
+    "config.yaml": "9b2cbe1511fd4cbd318b51d23c9867c2c85668ef462c34ebb53b7e71cde6892f",
+    "reports/revision/remedy_design.md": "6840e735aa968a9da77d2a2d7e7277dbfff488cc577161e4b68ab3dcc172fb70",
+    "results/gates/G2.json": "af207bfee16f91d2c4614c7867ea128502304429acb46e1cd20a96371bc418dd",
+    "results/E3/tables/masks.parquet": "fae2ccd72e4aa5b94ca2f0ce57ca16f94e22f3a2c9ff9686e662581676d31c56",
+    "results/E4/tables/sections.tsv": "21e6e7296a5f6dd113151523e2adc8841d38a179758e33660dbcbb68d9e48e81",
+    "results/E4/tables/clone_metrics.parquet": "e7d5058d53f30a582fdf846720c326f4507b74ef6df45fcacd5282225466623e",
+    "results/E4/tables/score_sensitivity_masks.parquet": "2c1bf5f2a5468bfd10709b524a1ca00fdefb4e009d9d3b2768e8874cc1ce40a8",
+    "src/spaceclones/benchmark.py": "50908a3169c1efc405f6a2635abf17ee683430e06bd0358259ad948da25732c4",
+    "src/spaceclones/nulls.py": "9bddfab1ae5c82bb1d7bb5f2255357d1ccc7323a03cc74649387103684b1cd18",
+    "src/spaceclones/clones.py": "3aab72167b3b6556980ea26d358b319aa1123ef002f6b99e8fb9d8d66b7984cb",
+    "src/spaceclones/spill.py": "c4cd11dd5007406113de1bd70456fcdaf36a76239512c45ebd57d667d775514e",
+    "src/spaceclones/placement.py": "3beecb05bf8d339953e18cbb98944dba80ff57a61027dfa8ab744c71fc28d10f",
+    "src/spaceclones/draw_sensitivity.py": "69bf53b793983707f7716192d6b5e3d0d941603cd3c23602453fb8ac2fabdc1d",
+    "simulation_source": "1fee6f9cf0eab637af93c9952793bd863854f4c1837a591168f18f52b5e03763"
+  },
+  "fingerprint": "adb0ef0f1f1eb98d1f50cc832feea4589792e8dd73102371b57a9673b856f3e7"
+}

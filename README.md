@@ -1,18 +1,20 @@
 # SPACECLONES — experiment 1
 
-This repository holds one self-contained research task for an autonomous coding agent: test whether clone geometry and transcript misassignment confound clone-level inference in spatial transcriptomics.
+SPACECLONES tests how spatial sampling and transcript assignment affect the interpretation of clone-level expression differences in spatial transcriptomics.
+
+**[Read the complete manuscript (PDF)](spaceclones/reports/FINAL_MANUSCRIPT.pdf)** · [Editable document](spaceclones/reports/FINAL_MANUSCRIPT.docx) · [Analysis and results](spaceclones/README.md)
 
 ## Files
 
 - `SPACECLONES_PROJECT.md`: the complete protocol (version 2.0, autonomous). It is the only source of instructions for the work.
-- `AGENTS.md` and `CLAUDE.md`: the same short note for the agent, pointing to the protocol.
+- `AGENTS.md` and `CODEX.md`: the same short note for the agent, pointing to the protocol.
 - `spaceclones_toy_reference.py` and `toy_reference_expected.json`: the toy simulation of the protocol's Appendix A and its expected output, as files, for experiment E0.
 
 ## Status
 
-Nothing has been run yet. The only result so far is the toy simulation described in section 3 of the protocol.
+The benchmark and follow-up analyses are complete. A [clean rebuild](spaceclones/reports/revision/rebuild.md) reproduced the original placements, comparison tables and decisions. The [submission assessment](spaceclones/reports/revision/READINESS.md) explains the three unresolved scientific criteria. The anonymous manuscript has not been submitted to a journal.
 
-When a run finishes, its outcome is in `spaceclones/reports/FINAL_REPORT.md`, the manuscript draft in `spaceclones/reports/MANUSCRIPT.md`, and the list of checks left for a person in `spaceclones/reports/HANDOVER.md`.
+See the [protocol report](spaceclones/reports/FINAL_REPORT.md), [simulated review](spaceclones/reports/revision/REVIEW.md), [revision response](spaceclones/reports/revision/RESPONSE.md) and [reproduction guide](spaceclones/reports/revision/REPRODUCE.md). Downloaded datasets are excluded from Git.
 
 ## Running the toy alone
 

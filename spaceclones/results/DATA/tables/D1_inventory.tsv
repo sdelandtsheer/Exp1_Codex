@@ -1,0 +1,12 @@
+path	rows	columns
+extractedData/in_vivo/Region_Data_with_Minimal_Values.csv	3	Region, Area (square mm), Min X (mm), Min Y (mm)
+extractedData/in_vivo/clone_scores_25cellspercluster.csv	119	gene, score, p_val
+extractedData/in_vivo/cluster 31 manual annotation - manual_annotation_radius_large.csv	182	object_id, FIRST_PASS_CONTAINS_BARCODES, First pass notes, SECOND_PASS_CONTAINS_NO_EXTRA_BARCODES, second pass notes, bc_cluster, bc_cluster_bc_names, called_barcodes, bc_016, bc_040, bc_052, bc_092, bc_093, cluster_bc_count, nonzero_cluster_bc_count
+extractedData/in_vivo/other_rois/clone_scores_roi_1_25cellspercluster.csv	115	gene, score, p_val
+extractedData/in_vivo/other_rois/clone_scores_roi_3_25cellspercluster.csv	119	gene, score, p_val
+extractedData/in_vivo/other_rois/clone_scores_run2_roi_2_25cellspercluster.csv	114	gene, score, p_val
+extractedData/in_vivo/other_rois/clone_scores_run2_roi_3_25cellspercluster.csv	114	gene, score, p_val
+extractedData/in_vivo/other_rois/space_scores_roi_1_25rings_barcoded.csv	115	gene, score, p_val
+extractedData/in_vivo/other_rois/space_scores_run2_roi_2_25rings_barcoded.csv	114	gene, score, p_val
+extractedData/in_vivo/other_rois/space_scores_run2_roi_3_25rings_barcoded.csv	114	gene, score, p_val
+extractedData/in_vivo/space_scores_25rings_barcoded.csv	119	gene, score, p_val

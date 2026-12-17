@@ -1,0 +1,51 @@
+platform	dataset	section_id	source	markers	retained	lost	matched	detected_cells
+MERFISH/MERSCOPE	D2	M1-1	b cell	12	12	0	True	5097
+MERFISH/MERSCOPE	D2	M1-1	cdc	10	10	0	True	5385
+MERFISH/MERSCOPE	D2	M1-1	endothelial	13	13	0	True	6584
+MERFISH/MERSCOPE	D2	M1-1	fibroblast	4	4	0	True	2953
+MERFISH/MERSCOPE	D2	M1-1	macrophage	2	2	0	True	885
+MERFISH/MERSCOPE	D2	M1-1	neutrophil	1	1	0	True	686
+MERFISH/MERSCOPE	D2	M1-1	nk	8	8	0	True	3851
+MERFISH/MERSCOPE	D2	M1-1	pdc	8	8	0	True	4854
+MERFISH/MERSCOPE	D2	M1-1	t cell	9	9	0	True	3609
+MERFISH/MERSCOPE	D2	M1-2	b cell	12	12	0	True	8629
+MERFISH/MERSCOPE	D2	M1-2	cdc	10	10	0	True	8538
+MERFISH/MERSCOPE	D2	M1-2	endothelial	13	13	0	True	12548
+MERFISH/MERSCOPE	D2	M1-2	fibroblast	4	4	0	True	4645
+MERFISH/MERSCOPE	D2	M1-2	macrophage	2	2	0	True	1291
+MERFISH/MERSCOPE	D2	M1-2	neutrophil	1	1	0	True	942
+MERFISH/MERSCOPE	D2	M1-2	nk	8	8	0	True	5405
+MERFISH/MERSCOPE	D2	M1-2	pdc	8	8	0	True	8921
+MERFISH/MERSCOPE	D2	M1-2	t cell	9	9	0	True	5399
+MERFISH/MERSCOPE	D2	M1-3	b cell	12	12	0	True	11140
+MERFISH/MERSCOPE	D2	M1-3	cdc	10	10	0	True	8933
+MERFISH/MERSCOPE	D2	M1-3	endothelial	13	13	0	True	12614
+MERFISH/MERSCOPE	D2	M1-3	fibroblast	4	4	0	True	6534
+MERFISH/MERSCOPE	D2	M1-3	macrophage	2	2	0	True	1918
+MERFISH/MERSCOPE	D2	M1-3	neutrophil	1	1	0	True	1357
+MERFISH/MERSCOPE	D2	M1-3	nk	8	8	0	True	7785
+MERFISH/MERSCOPE	D2	M1-3	pdc	8	8	0	True	9055
+MERFISH/MERSCOPE	D2	M1-3	t cell	9	9	0	True	6658
+Slide-tags	D4	L1_Puck1	alveolar macrophage	38	22	16	True	923
+Slide-tags	D4	L1_Puck1	at2	28	0	28	False	79
+Slide-tags	D4	L1_Puck1	b cell	61	28	33	True	1018
+Slide-tags	D4	L1_Puck1	icaf	81	41	40	True	1767
+Slide-tags	D4	L1_Puck1	mesothelial	40	10	30	True	537
+Slide-tags	D4	L1_Puck1	monomac	42	28	14	True	1029
+Slide-tags	D4	L2_Puck1	alveolar macrophage	92	32	60	True	1143
+Slide-tags	D4	L2_Puck1	at2	115	3	112	True	375
+Slide-tags	D4	L2_Puck1	b cell	66	12	54	True	627
+Slide-tags	D4	L2_Puck1	icaf	100	27	73	True	1205
+Xenium	S1	GSM9509134	endothelial	19	11	8	True	1275
+Xenium	S1	GSM9509134	epithelial	20	7	13	True	362
+Xenium	S1	GSM9509134	fibroblast	17	1	16	True	200
+Xenium	S1	GSM9509134	immune	45	2	43	True	565
+Xenium	S1	GSM9509134	other	17	2	15	True	652
+Xenium	S2	GSM7780153	endothelial	5	5	0	True	5106
+Xenium	S2	GSM7780153	epithelial	6	6	0	True	8360
+Xenium	S2	GSM7780153	immune	5	5	0	True	3770
+Xenium	S2	GSM7780153	other	10	10	0	True	11984
+Xenium	S2	GSM7780154	endothelial	13	13	0	True	7025
+Xenium	S2	GSM7780154	epithelial	6	6	0	True	5898
+Xenium	S2	GSM7780154	immune	5	5	0	True	2354
+Xenium	S2	GSM7780154	other	7	7	0	True	5694

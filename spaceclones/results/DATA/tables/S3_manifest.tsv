@@ -1,0 +1,11 @@
+name	url	version	size	sha256
+GSE308145_filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE308nnn/GSE308145/suppl/filelist.txt	GSE308145	2370	51be6adbd76a33fc8679eca5e2ff01a37925e61aa354806c35016abe19eef72e
+GSE308146_filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE308nnn/GSE308146/suppl/filelist.txt	GSE308146	919	610b08b9b499436222693651973e2e764be1080a7cd5b8f56e5defbb8c142f03
+GSE308147_filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE308nnn/GSE308147/suppl/filelist.txt	GSE308147	575	0a8e002731133590fb45b765dd5a967c43026dd57875f82ba7c2f88515414f9c
+GSE308148_filelist.txt	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE308nnn/GSE308148/suppl/filelist.txt	GSE308148	4068	23a1829cf9db3fb5c24f5d87827ad3bbb3510aa69a5f6994be650782703f9a1c
+zenodo_16848917.json	https://zenodo.org/api/records/16848917	16848917	5851	2ccd06464c48284bdb9d5e40dfb889485f032f08e27766d08323fefb5e813a98
+h5ad.zip.743276824-743407895.bin	https://zenodo.org/api/records/16848917/files/h5ad.zip/content	16848917 bytes=743276824-743407895	131072	ce43833ecc892090f7c8677c973615d673c2336a6635a16f593af6a297f3f89e
+h5ad.zip.84018685-97321943.bin	https://zenodo.org/api/records/16848917/files/h5ad.zip/content	16848917 bytes=84018685-97321943	13303259	d6e840ddb49ed93a9db52deabd20f1ac963d7dc9b0ea9d92b623dab1bce45f9c
+h5ad.zip.0-31999357.bin	https://zenodo.org/api/records/16848917/files/h5ad.zip/content	16848917 bytes=0-31999357	31999358	f509771aed85b34cd6c0199671aad07a16e170c142d5390de72295781c6b51b5
+h5ad.zip.208053626-239613906.bin	https://zenodo.org/api/records/16848917/files/h5ad.zip/content	16848917 bytes=208053626-239613906	31560281	d4993a6d3e06a74c3555ef33df886dcebc423f658155a9093028986dc976ad4e
+h5ad.zip	https://zenodo.org/api/records/16848917/files/h5ad.zip/content	16848917	743407896	28fca0d3b5e298ba6de4d0ed4b5f9513818df7a5d27b875cd94dcd28b0fd0a60
