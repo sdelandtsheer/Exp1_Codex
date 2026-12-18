@@ -1,0 +1,35 @@
+{
+  "seed": 20261218,
+  "historical_rng_seed": 5,
+  "synthetic_layouts_per_support": 5,
+  "shuffles": 5,
+  "kp_regions": 13,
+  "tgfbr2_regions": 4,
+  "genes": {
+    "all": 10310,
+    "without_WPRE": 10309,
+    "without_proxy": 2388
+  },
+  "panel": [
+    "Col1a1",
+    "Col1a2",
+    "Col3a1",
+    "Dcn",
+    "Lum"
+  ],
+  "mismatches": 0,
+  "inputs": {
+    "integration/regions/design.md": "21cc1406f4144ea6d81af7d615bc677306c3639916e48af9493b7a880f32703c",
+    "integration/archive/Exp1_Claude/spaceclones/results/E6/tables/lesions.tsv": "4201309286bc4b49782870238f58d0e4a1577b7505942aea553381660d768970",
+    "integration/archive/Exp1_Claude/spaceclones/results/E1/tables/shape_templates.parquet": "95a31a5229813af972b771ae37a42a2813810b45edc120a937f0c7ca3abc8bf9",
+    "integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv": "b77b5f5f73b3a21c192285a0c94a6cd5bae31851d6779c8bbc96f61e5873c8a4",
+    "integration/regions/tables/inputs.tsv": "d29402dff107fcf39ce3b7b03d87550e3029306a0dc8deb74371cc4f70feb7d0",
+    "integration/archive/Exp1_Claude/spaceclones/results/R1/tables/fig_relabel_data.tsv": "46958fa7ab06f48364ac6a016ba6c9530e9fb3498fe9764bec9934541abd87af",
+    "integration/archive/Exp1_Claude/spaceclones/results/R1/tables/real_comparison.parquet": "a79e00ba71abff5c6e8c1be42f56689068df7f163f52946456e84c05f3ef1edb",
+    "integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_checks.json": "00bbcc6d2e45d20efe3e58b0be4695d0254bb4dcb1c414c79317931047bb204e",
+    "integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_genes.parquet": "6739a777189432376196cdf7aed4aa00911870c2a9df9851aa56871f4e2788c5",
+    "integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_negative_control.tsv": "bb37c09f05948a426fd8cf4c47001982e470063c0c29040ad294d64bd5a2c087",
+    "integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_splits.tsv": "66599958fc589061b4e7477d895a79dfd7877ba3e9dcac411775b26d9fdf700d",
+    "integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json": "abdac166c3a0d43e71a6491612217119d52dbc6cd64b88052e5ef6929b926f82"
+  }
+}

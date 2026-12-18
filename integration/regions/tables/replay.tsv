@@ -1,0 +1,28 @@
+check	n	maximum_difference	tolerance	mismatches
+gene count	1	0.0	0.0	0
+spot membership	715	0.0	0.0	0
+BH section_rank	715	0.0	0.0	0
+rate section_rank	715	0.0	1e-12	0
+BH region_welch	715	0.0	0.0	0
+rate region_welch	715	0.0	1e-12	0
+BH pooled_rank	715	0.0	0.0	0
+rate pooled_rank	715	0.0	1e-12	0
+fpr_spot	10310	0.0	1e-12	0
+fpr_lesion	10310	0.0	1e-12	0
+var_ratio	10310	3.552713678800501e-15	1e-06	0
+negative control fpr_spot	5	1.3877787807814457e-17	1e-12	0
+negative control fpr_pooled	5	5.551115123125783e-17	1e-12	0
+negative control fpr_lesion	5	6.938893903907228e-18	1e-12	0
+negative control disc_spot_median	5	0.0	1e-12	0
+earlier pooled-control median	5	0.0	0.0	0
+earlier pooled-control rate	5	4.521105712029794e-11	1e-09	0
+annotation z	10310	7.105427357601002e-15	1e-10	0
+annotation p section_rank	10310	6.661338147750939e-16	1e-09	0
+annotation q section_rank	10310	8.881784197001252e-16	1e-09	0
+annotation BH section_rank	1	0.0	0.0	0
+annotation p region_welch	10310	6.661338147750939e-16	1e-09	0
+annotation q region_welch	10310	1.2212453270876722e-15	1e-09	0
+annotation BH region_welch	1	0.0	0.0	0
+annotation p unrestricted_exact	10310	0.0	1e-09	0
+annotation q unrestricted_exact	10310	2.220446049250313e-16	1e-09	0
+annotation BH unrestricted_exact	1	0.0	0.0	0
