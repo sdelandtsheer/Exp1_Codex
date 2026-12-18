@@ -1,10 +1,11 @@
 {
   "baseline": "cdb116cbf99adcda5d23a6b977e3643a1d8c6d66",
   "seed": 20261218,
-  "M0": "in progress",
-  "M1": "pilot pending",
-  "M2": "pending",
-  "M3": "17 new breast specimens acquired",
-  "M4": "region design frozen",
-  "M5": "pending"
+  "M0": "shared S2 confirmed, final claims audit in progress",
+  "M1": "complete",
+  "M2": "in progress",
+  "M3": "13 held out and 4 training, geometry complete",
+  "M4": "in progress",
+  "M5": "pending",
+  "literature": "initial review complete"
 }

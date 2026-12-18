@@ -1,0 +1,11 @@
+subset	sections	eligible	total	donors	unresolved	platforms	requests	placed
+all	31	1388308	2562621	28	2	6	49200.0	47534.0
+context	14	375830	1063401	11	2	6		
+test	13	875417	1297512	13	0	1		
+train	4	137061	201708	4	0	1		
+Beads	3	10992	39899	3	0	1		
+Bins	1	180902	180902	0	1	1		
+CosMx	1	9904	9904	0	1	1		
+MERFISH	1	19546	37900	1	0	1		
+Slide-tags	1	8781	12350	1	0	1		
+Xenium	24	1158183	2281666	23	0	1		

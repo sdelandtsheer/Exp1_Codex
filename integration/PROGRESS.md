@@ -5,3 +5,7 @@
 Verified both frozen trees at cdb116c. The entire protocol and both revised manuscripts, follow-ups, decisions and ledgers are the basis for the new analysis. A platform or section is not an independent donor. The two breast replicates share a biopsy, three Slide-tags pucks share a mouse, and two Perturb-map sections share a mouse. The historical shifts both act on one group. M0 audits these boundaries separately from numerical reproduction.
 
 The historical numerical comparison is available offline. The revised region analysis is specified in regions/design.md. New breast-panel transfer samples were selected by accession before examining any of their outcomes. All 34 public processed resources were acquired, avoiding technical repeats. See design/ for sources and hashes. The marker intersection and timing checks precede any new testing. No manuscript has been submitted.
+
+## Geometry and measurement
+
+Lock 443a5bd precedes expression testing. The batched inclusive-tail bug surfaced in diagnostic checks and was corrected before using the M1 results. All target masks reproduced identically and six unit tests passed. The primary panel contrast on held-out breast sections is in results/geometry.tsv. Additional specimens contribute as contextual strata. The two nearest studies and changes to framing are documented in literature/review.md. Method-specific relocation is checkpointed by section and scenario.

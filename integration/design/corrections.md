@@ -1,0 +1,3 @@
+# Implementation corrections
+
+The first M1 diagnostic table revealed excessive scattered rejections for low-count bead features. Inspection showed that the vectorized search used strict inequalities in both tails, contrary to the locked inclusive test. This affected M1 only. Before interpretation we replaced both indices, ran exhaustive tie checks and regenerated M1 after asserting byte-equivalent mask arrays. The invalid preliminary summaries are excluded. The separate M2 direct counting routine already used inclusive inequalities. There was no change to panels, groups, cutoffs or the donor split.
