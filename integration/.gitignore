@@ -1,0 +1,9 @@
+local/
+data/
+*.tmp
+*.part
+*.log
+*.nbc
+*.nbi
+*.pyc
+__pycache__/

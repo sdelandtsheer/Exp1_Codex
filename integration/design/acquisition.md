@@ -1,0 +1,3 @@
+# External series selection, 18 December 2026
+
+Before inspecting any new breast matrix, select GSM9509156–GSM9509172 from GSE311609. These are all consecutive first breast-panel runs per distinct B identifier. Exclude GSM9509173 and GSM9509174 (technical repeats of B1). The historical S1 acquisition used the first eight lung files. Do not select tissues for strength of effect. Resolve verified downloads by file size and SHA-256. GEO lists the files for public download. No redistribution of the raw or cell-level data. These are independent recipient specimens within an existing study. They offer no lineage truth. Source https://doi.org/10.1038/s41592-026-03089-8 and https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311609 .
