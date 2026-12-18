@@ -1,0 +1,22 @@
+{
+  "claims": 358,
+  "sources": 27,
+  "references": 44,
+  "scores": 37228,
+  "region_checks": 27,
+  "figure_tables": 12,
+  "figure_records": 6980,
+  "pages": 27,
+  "lines": 722,
+  "figures": 6,
+  "tables": 6,
+  "folded_characters": 56935,
+  "files": {
+    "Additional_file_1.zip": "afe256e44456e89aca4484a84155581b014356a261ac9b1d840eb97ab2f13679",
+    "bibliography.tsv": "4929c0dde78177eed43df3eb4e3e74109aeab81f139c9547c5cb9a77f75218c7",
+    "claims.tsv": "00e49b6ca4ffe51eef62056940a62502c9de665974b5b96f51c7e1a9c2eda302",
+    "SPACECLONES.docx": "f5bfb454cd3df4cbf2672893698ce9a2638e188a633e6f8f043802847e4d39e4",
+    "SPACECLONES.md": "60f278cb30304a000476baaacd29e5ce3ea353a44939ff81d384a89cc8f1741c",
+    "SPACECLONES.pdf": "8da9aae9b4d31a8d00c3e0743decf856b83e66a83e8060a6e36a6c8e143fd8bf"
+  }
+}

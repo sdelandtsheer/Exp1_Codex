@@ -13,3 +13,7 @@ Lock 443a5bd precedes expression testing. The batched inclusive-tail bug surface
 ## Calibration, power and biological checks
 
 All 17 new donors and both original breast sections completed the matched design. The correction tests support restricted donor-mean calibration for the two single-group methods. Field references were unavailable on several specimens. See design/corrections.md for the denominator correction and floating-point floor. Post-review controls address reference selection, effect direction and expression-based eligibility. Data re-use within HER2ST and Perturb-map cannot validate inheritance.
+
+## Review and manuscript
+
+All three internal reviews were repeated. The fit, eligibility, direction, training omission and resolution experiments address the major concerns. The Field interval exceeded the upper calibration limit. Neither the global remedy nor a validated reassessment of published calls is supported. All six figures and all 27 PDF pages were inspected. The 38 tests passed in a clean environment. A separate checkout reproduced the benchmark and the region assignments. The first regional replay missed the GEO series file list. Its staging is now manifest-based.

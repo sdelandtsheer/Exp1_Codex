@@ -1,11 +1,13 @@
 {
   "baseline": "cdb116cbf99adcda5d23a6b977e3643a1d8c6d66",
   "seed": 20261218,
-  "M0": "shared S2 confirmed, final claims audit in progress",
+  "M0": "complete with recorded historical limits",
   "M1": "complete",
   "M2": "complete",
-  "M3": "complete, revision probes in progress",
-  "M4": "region reconstruction complete",
-  "M5": "clean replay started",
-  "literature": "initial review complete"
+  "M3": "complete, including review sensitivity tests",
+  "M4": "complete with unresolved validation",
+  "M5": "clean benchmark and regional replay complete, clean release build pending",
+  "literature": "complete, screening and target guidelines in literature/",
+  "review": "two rounds, three perspectives",
+  "article": "27 pages, 358 numerical entries, 44 citations"
 }

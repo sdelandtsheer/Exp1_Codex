@@ -106,20 +106,27 @@ def benchmark(workers):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=["benchmark", "regions", "paper", "check", "all"])
+    parser.add_argument("stage", choices=["audit", "benchmark", "regions", "extensions", "paper", "check", "all"])
     parser.add_argument("--workers", type=int, choices=[1, 2, 3, 4], default=3)
     args = parser.parse_args()
     execute("integration/verify.py")
+    if args.stage in ["audit", "all"]:
+        execute("integration/audit/reconcile.py")
     if args.stage in ["benchmark", "all"]:
         benchmark(args.workers)
     if args.stage in ["regions", "all"]:
         execute("-m", "integration.regions.analysis")
         execute("-m", "integration.regions.figure")
+    if args.stage in ["extensions", "all"]:
+        execute("integration/fit.py")
+        execute("integration/map_data.py")
+        execute("-m", "integration.direction.audit")
+        execute("-m", "integration.eligibility.audit")
     if args.stage in ["paper", "all"]:
         execute("integration/figures.py")
         execute("integration/paper.py")
-    if args.stage in ["check", "all"]:
-        execute("-m", "pytest", "-q", "integration/tests")
+    if args.stage in ["check", "paper", "all"]:
+        execute("-m", "pytest", "-q", "-p", "no:cacheprovider", "integration/tests")
         execute("integration/check.py")
         execute("integration/verify.py")
 

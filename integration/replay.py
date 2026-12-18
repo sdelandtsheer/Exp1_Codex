@@ -2,7 +2,6 @@
 from pathlib import Path
 import subprocess
 import sys
-import hashlib
 import shutil
 import json
 import time
@@ -26,7 +25,16 @@ def stage():
     files=list((I/"local/geo").glob("GSM*"))
     files+=list((ROOT/S/"processed/D2").glob("*.h5ad"))
     files+=list((ROOT/S/"revision/control").glob("??*.tsv*"))
-    files+=list((ROOT/S/"raw/D6").glob("GSM*"))
+    d6=I/"regions/data/D6"
+    if not (d6/".verified").exists():
+        d6=ROOT/S/"raw/D6"
+    for row in (I/"regions/tables/inputs.tsv").read_text().splitlines()[1:]:
+        files.append(d6/row.split("\t")[0])
+    if (d6/".verified").exists():
+        files.append(d6/".verified")
+    for row in (I/"eligibility/inputs.tsv").read_text().splitlines()[1:]:
+        target=ROOT/S/"raw/S2"/row.split("\t")[0]
+        files.append(target if target.exists() else I/"eligibility/data"/target.name)
     cfg=json.loads((NEW/"integration/design/lock.json").read_text())
     for key,_,_,split in cfg["sections"]:
         if split=="context":
@@ -43,7 +51,7 @@ def run():
     version=stage()
     log=I/"local/replay.json"
     d={"source":version,"stages":{}}
-    for st in ["benchmark","regions"]:
+    for st in ["audit","benchmark","regions","extensions","paper"]:
         start=time.monotonic()
         subprocess.run([sys.executable,"integration/run.py",st],cwd=NEW,check=True)
         d["stages"][st]=round(time.monotonic()-start,2)
