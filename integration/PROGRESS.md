@@ -9,3 +9,7 @@ The historical numerical comparison is available offline. The revised region ana
 ## Geometry and measurement
 
 Lock 443a5bd precedes expression testing. The batched inclusive-tail bug surfaced in diagnostic checks and was corrected before using the M1 results. All target masks reproduced identically and six unit tests passed. The primary panel contrast on held-out breast sections is in results/geometry.tsv. Additional specimens contribute as contextual strata. The two nearest studies and changes to framing are documented in literature/review.md. Method-specific relocation is checkpointed by section and scenario.
+
+## Calibration, power and biological checks
+
+All 17 new donors and both original breast sections completed the matched design. The correction tests support restricted donor-mean calibration for the two single-group methods. Field references were unavailable on several specimens. See design/corrections.md for the denominator correction and floating-point floor. Post-review controls address reference selection, effect direction and expression-based eligibility. Data re-use within HER2ST and Perturb-map cannot validate inheritance.

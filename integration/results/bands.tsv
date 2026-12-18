@@ -1,0 +1,9 @@
+method	within_3_7	within_2_10	total	below_90	usable	unavailable
+Field	7	8	10	10	1342	3
+N0	0	0	13	0	2600	0
+N0z	0	0	13	0	2600	0
+Native	10	13	13	0	2600	0
+Oracle	7	11	13	0	2600	0
+Reflect	11	13	13	0	2600	0
+Regrow	8	12	13	0	2600	0
+Rigid	10	13	13	0	2600	0

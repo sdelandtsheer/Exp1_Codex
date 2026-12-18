@@ -1,0 +1,222 @@
+donor	split	method	n	rejected	nominal	matched	min_mass	cut	batch	attempted	accepted	rate
+B17	train	N0_high	200	117	0.555	0.05740740740740741	0.135	0.0002				0.585
+B17	train	Depth	200	113								0.565
+B17	train	DepthGate	200	99								0.495
+B17	train	Oracle	200	9					0.0	999.0	999.0	0.045
+B17	train	Oracle	200	8					1.0	999.0	999.0	0.04
+B17	train	Oracle	200	15					2.0	999.0	999.0	0.075
+B17	train	Oracle	200	5					3.0	999.0	999.0	0.025
+B17	train	Oracle	200	7					4.0	999.0	999.0	0.035
+B17	train	Regrow	200	10					0.0	999.0	999.0	0.05
+B17	train	Regrow	200	7					1.0	999.0	999.0	0.035
+B17	train	Regrow	200	10					2.0	999.0	999.0	0.05
+B17	train	Regrow	200	5					3.0	999.0	999.0	0.025
+B17	train	Regrow	200	5					4.0	999.0	999.0	0.025
+B16	train	N0_high	200	153	0.8	0.04819819819819819	0.555	0.0002				0.765
+B16	train	Depth	200	145								0.725
+B16	train	DepthGate	200	136								0.68
+B16	train	Oracle	200	16					0.0	999.0	999.0	0.08
+B16	train	Oracle	200	10					1.0	999.0	999.0	0.05
+B16	train	Oracle	200	10					2.0	999.0	999.0	0.05
+B16	train	Oracle	200	9					3.0	999.0	999.0	0.045
+B16	train	Oracle	200	5					4.0	999.0	999.0	0.025
+B16	train	Regrow	200	11					0.0	999.0	999.0	0.055
+B16	train	Regrow	200	9					1.0	999.0	999.0	0.045
+B16	train	Regrow	200	9					2.0	999.0	999.0	0.045
+B16	train	Regrow	200	8					3.0	999.0	999.0	0.04
+B16	train	Regrow	200	6					4.0	999.0	999.0	0.03
+B15	train	N0_high	200	24	0.15	0.08	0.005	0.0126				0.12
+B15	train	Depth	200	23								0.115
+B15	train	DepthGate	200	24								0.12
+B15	train	Oracle	200	6					0.0	999.0	999.0	0.03
+B15	train	Oracle	200	4					1.0	999.0	999.0	0.02
+B15	train	Oracle	200	5					2.0	999.0	999.0	0.025
+B15	train	Oracle	200	8					3.0	999.0	999.0	0.04
+B15	train	Oracle	200	6					4.0	999.0	999.0	0.03
+B15	train	Regrow	200	4					0.0	999.0	999.0	0.02
+B15	train	Regrow	200	4					1.0	999.0	999.0	0.02
+B15	train	Regrow	200	5					2.0	999.0	999.0	0.025
+B15	train	Regrow	200	10					3.0	999.0	999.0	0.05
+B15	train	Regrow	200	8					4.0	999.0	999.0	0.04
+B14	train	N0_high	200	97	0.48	0.04	0.15	0.0002				0.485
+B14	train	Depth	200	96								0.48
+B14	train	DepthGate	200	71								0.355
+B14	train	Oracle	200	2					0.0	999.0	999.0	0.01
+B14	train	Oracle	200	10					1.0	999.0	999.0	0.05
+B14	train	Oracle	200	12					2.0	999.0	999.0	0.06
+B14	train	Oracle	200	8					3.0	999.0	999.0	0.04
+B14	train	Oracle	200	6					4.0	999.0	999.0	0.03
+B14	train	Regrow	200	2					0.0	999.0	999.0	0.01
+B14	train	Regrow	200	10					1.0	999.0	999.0	0.05
+B14	train	Regrow	200	12					2.0	999.0	999.0	0.06
+B14	train	Regrow	200	7					3.0	999.0	999.0	0.035
+B14	train	Regrow	200	6					4.0	999.0	999.0	0.03
+B2	test	N0_high	200	46	0.22	0.05333333333333333	0.02	0.001				0.23
+B2	test	Depth	200	62								0.31
+B2	test	DepthGate	200	60								0.3
+B2	test	Oracle	200	8					0.0	999.0	999.0	0.04
+B2	test	Oracle	200	6					1.0	999.0	999.0	0.03
+B2	test	Oracle	200	12					2.0	999.0	999.0	0.06
+B2	test	Oracle	200	9					3.0	999.0	999.0	0.045
+B2	test	Oracle	200	7					4.0	999.0	999.0	0.035
+B2	test	Regrow	200	6					0.0	999.0	999.0	0.03
+B2	test	Regrow	200	8					1.0	999.0	999.0	0.04
+B2	test	Regrow	200	11					2.0	999.0	999.0	0.055
+B2	test	Regrow	200	9					3.0	999.0	999.0	0.045
+B2	test	Regrow	200	5					4.0	999.0	999.0	0.025
+B13	test	N0_high	200	62	0.37	0.07083333333333335	0.06	0.0002				0.31
+B13	test	Depth	200	45								0.225
+B13	test	DepthGate	200	48								0.24
+B13	test	Oracle	200	14					0.0	999.0	999.0	0.07
+B13	test	Oracle	200	10					1.0	999.0	999.0	0.05
+B13	test	Oracle	200	16					2.0	999.0	999.0	0.08
+B13	test	Oracle	200	9					3.0	999.0	999.0	0.045
+B13	test	Oracle	200	8					4.0	999.0	999.0	0.04
+B13	test	Regrow	200	12					0.0	999.0	999.0	0.06
+B13	test	Regrow	200	8					1.0	999.0	999.0	0.04
+B13	test	Regrow	200	12					2.0	999.0	999.0	0.06
+B13	test	Regrow	200	11					3.0	999.0	999.0	0.055
+B13	test	Regrow	200	12					4.0	999.0	999.0	0.06
+B12	test	N0_high	200	101	0.48	0.04142857142857143	0.175	0.0002				0.505
+B12	test	Depth	200	104								0.52
+B12	test	DepthGate	200	99								0.495
+B12	test	Oracle	200	9					0.0	999.0	999.0	0.045
+B12	test	Oracle	200	8					1.0	999.0	999.0	0.04
+B12	test	Oracle	200	10					2.0	999.0	999.0	0.05
+B12	test	Oracle	200	8					3.0	999.0	999.0	0.04
+B12	test	Oracle	200	5					4.0	999.0	999.0	0.025
+B12	test	Regrow	200	8					0.0	999.0	999.0	0.04
+B12	test	Regrow	200	8					1.0	999.0	999.0	0.04
+B12	test	Regrow	200	10					2.0	999.0	999.0	0.05
+B12	test	Regrow	200	8					3.0	999.0	999.0	0.04
+B12	test	Regrow	200	7					4.0	999.0	999.0	0.035
+B11	test	N0_high	200	114	0.5	0.05333333333333334	0.15	0.0002				0.57
+B11	test	Depth	200	70								0.35
+B11	test	DepthGate	200	69								0.345
+B11	test	Oracle	200	11					0.0	999.0	999.0	0.055
+B11	test	Oracle	200	7					1.0	999.0	999.0	0.035
+B11	test	Oracle	200	14					2.0	999.0	999.0	0.07
+B11	test	Oracle	200	12					3.0	999.0	999.0	0.06
+B11	test	Oracle	200	8					4.0	999.0	999.0	0.04
+B11	test	Regrow	200	11					0.0	999.0	999.0	0.055
+B11	test	Regrow	200	7					1.0	999.0	999.0	0.035
+B11	test	Regrow	200	10					2.0	999.0	999.0	0.05
+B11	test	Regrow	200	9					3.0	999.0	999.0	0.045
+B11	test	Regrow	200	11					4.0	999.0	999.0	0.055
+B10	test	N0_high	200	117	0.555	0.05888888888888889	0.225	0.0002				0.585
+B10	test	Depth	200	110								0.55
+B10	test	DepthGate	200	101								0.505
+B10	test	Oracle	200	13					0.0	999.0	999.0	0.065
+B10	test	Oracle	200	10					1.0	999.0	999.0	0.05
+B10	test	Oracle	200	6					2.0	999.0	999.0	0.03
+B10	test	Oracle	200	9					3.0	999.0	999.0	0.045
+B10	test	Oracle	200	10					4.0	999.0	999.0	0.05
+B10	test	Regrow	200	10					0.0	999.0	999.0	0.05
+B10	test	Regrow	200	12					1.0	999.0	999.0	0.06
+B10	test	Regrow	200	6					2.0	999.0	999.0	0.03
+B10	test	Regrow	200	10					3.0	999.0	999.0	0.05
+B10	test	Regrow	200	10					4.0	999.0	999.0	0.05
+B4	test	N0_high	200	116	0.55	0.04375	0.32	0.0002				0.58
+B4	test	Depth	200	113								0.565
+B4	test	DepthGate	200	103								0.515
+B4	test	Oracle	200	10					0.0	999.0	999.0	0.05
+B4	test	Oracle	200	11					1.0	999.0	999.0	0.055
+B4	test	Oracle	200	13					2.0	999.0	999.0	0.065
+B4	test	Oracle	200	9					3.0	999.0	999.0	0.045
+B4	test	Oracle	200	12					4.0	999.0	999.0	0.06
+B4	test	Regrow	200	8					0.0	999.0	999.0	0.04
+B4	test	Regrow	200	9					1.0	999.0	999.0	0.045
+B4	test	Regrow	200	13					2.0	999.0	999.0	0.065
+B4	test	Regrow	200	11					3.0	999.0	999.0	0.055
+B4	test	Regrow	200	12					4.0	999.0	999.0	0.06
+B9	test	N0_high	200	130	0.72	0.05378787878787879	0.33	0.0002				0.65
+B9	test	Depth	200	130								0.65
+B9	test	DepthGate	200	133								0.665
+B9	test	Oracle	200	9					0.0	999.0	999.0	0.045
+B9	test	Oracle	200	8					1.0	999.0	999.0	0.04
+B9	test	Oracle	200	12					2.0	999.0	999.0	0.06
+B9	test	Oracle	200	10					3.0	999.0	999.0	0.05
+B9	test	Oracle	200	7					4.0	999.0	999.0	0.035
+B9	test	Regrow	200	9					0.0	999.0	999.0	0.045
+B9	test	Regrow	200	9					1.0	999.0	999.0	0.045
+B9	test	Regrow	200	13					2.0	999.0	999.0	0.065
+B9	test	Regrow	200	8					3.0	999.0	999.0	0.04
+B9	test	Regrow	200	9					4.0	999.0	999.0	0.045
+B8	test	N0_high	200	66	0.29	0.07	0.02	0.001				0.33
+B8	test	Depth	200	55								0.275
+B8	test	DepthGate	200	46								0.23
+B8	test	Oracle	200	11					0.0	999.0	999.0	0.055
+B8	test	Oracle	200	12					1.0	999.0	999.0	0.06
+B8	test	Oracle	200	9					2.0	999.0	999.0	0.045
+B8	test	Oracle	200	5					3.0	999.0	999.0	0.025
+B8	test	Oracle	200	7					4.0	999.0	999.0	0.035
+B8	test	Regrow	200	8					0.0	999.0	999.0	0.04
+B8	test	Regrow	200	14					1.0	999.0	999.0	0.07
+B8	test	Regrow	200	5					2.0	999.0	999.0	0.025
+B8	test	Regrow	200	5					3.0	999.0	999.0	0.025
+B8	test	Regrow	200	7					4.0	999.0	999.0	0.035
+B7	test	N0_high	200	121	0.565	0.04333333333333334	0.15	0.0002				0.605
+B7	test	Depth	200	117								0.585
+B7	test	DepthGate	200	88								0.44
+B7	test	Oracle	200	3					0.0	999.0	999.0	0.015
+B7	test	Oracle	200	4					1.0	999.0	999.0	0.02
+B7	test	Oracle	200	8					2.0	999.0	999.0	0.04
+B7	test	Oracle	200	10					3.0	999.0	999.0	0.05
+B7	test	Oracle	200	8					4.0	999.0	999.0	0.04
+B7	test	Regrow	200	3					0.0	999.0	999.0	0.015
+B7	test	Regrow	200	4					1.0	999.0	999.0	0.02
+B7	test	Regrow	200	8					2.0	999.0	999.0	0.04
+B7	test	Regrow	200	8					3.0	999.0	999.0	0.04
+B7	test	Regrow	200	12					4.0	999.0	999.0	0.06
+B6	test	N0_high	200	75	0.325	0.09	0.05	0.0002				0.375
+B6	test	Depth	200	74								0.37
+B6	test	DepthGate	200	59								0.295
+B6	test	Oracle	200	4					0.0	999.0	999.0	0.02
+B6	test	Oracle	200	3					1.0	999.0	999.0	0.015
+B6	test	Oracle	200	5					2.0	999.0	999.0	0.025
+B6	test	Oracle	200	7					3.0	999.0	999.0	0.035
+B6	test	Oracle	200	10					4.0	999.0	999.0	0.05
+B6	test	Regrow	200	4					0.0	999.0	999.0	0.02
+B6	test	Regrow	200	15					1.0	999.0	999.0	0.075
+B6	test	Regrow	200	4					2.0	999.0	999.0	0.02
+B6	test	Regrow	200	6					3.0	999.0	999.0	0.03
+B6	test	Regrow	200	12					4.0	999.0	999.0	0.06
+B3	test	N0_high	200	53	0.235	0.06000000000000001	0.02	0.0014				0.265
+B3	test	Depth	200	46								0.23
+B3	test	DepthGate	200	47								0.235
+B3	test	Oracle	200	5					0.0	999.0	999.0	0.025
+B3	test	Oracle	200	15					1.0	999.0	999.0	0.075
+B3	test	Oracle	200	9					2.0	999.0	999.0	0.045
+B3	test	Oracle	200	9					3.0	999.0	999.0	0.045
+B3	test	Oracle	200	10					4.0	999.0	999.0	0.05
+B3	test	Regrow	200	9					0.0	999.0	999.0	0.045
+B3	test	Regrow	200	12					1.0	999.0	999.0	0.06
+B3	test	Regrow	200	10					2.0	999.0	999.0	0.05
+B3	test	Regrow	200	11					3.0	999.0	999.0	0.055
+B3	test	Regrow	200	10					4.0	999.0	999.0	0.05
+B5	test	N0_high	200	103	0.45	0.047560975609756105	0.205	0.0002				0.515
+B5	test	Depth	200	104								0.52
+B5	test	DepthGate	200	90								0.45
+B5	test	Oracle	200	8					0.0	999.0	999.0	0.04
+B5	test	Oracle	200	6					1.0	999.0	999.0	0.03
+B5	test	Oracle	200	6					2.0	999.0	999.0	0.03
+B5	test	Oracle	200	6					3.0	999.0	999.0	0.03
+B5	test	Oracle	200	7					4.0	999.0	999.0	0.035
+B5	test	Regrow	200	5					0.0	999.0	999.0	0.025
+B5	test	Regrow	200	6					1.0	999.0	999.0	0.03
+B5	test	Regrow	200	4					2.0	999.0	999.0	0.02
+B5	test	Regrow	200	11					3.0	999.0	999.0	0.055
+B5	test	Regrow	200	8					4.0	999.0	999.0	0.04
+B1	test	N0_high	200	134	0.665	0.04596774193548388	0.31	0.0002				0.67
+B1	test	Depth	200	133								0.665
+B1	test	DepthGate	200	125								0.625
+B1	test	Oracle	200	9					0.0	999.0	999.0	0.045
+B1	test	Oracle	200	15					1.0	999.0	999.0	0.075
+B1	test	Oracle	200	9					2.0	999.0	999.0	0.045
+B1	test	Oracle	200	13					3.0	999.0	999.0	0.065
+B1	test	Oracle	200	14					4.0	999.0	999.0	0.07
+B1	test	Regrow	200	10					0.0	999.0	999.0	0.05
+B1	test	Regrow	200	22					1.0	999.0	999.0	0.11
+B1	test	Regrow	200	4					2.0	999.0	999.0	0.02
+B1	test	Regrow	200	12					3.0	999.0	999.0	0.06
+B1	test	Regrow	200	13					4.0	999.0	999.0	0.065

@@ -3,9 +3,9 @@
   "seed": 20261218,
   "M0": "shared S2 confirmed, final claims audit in progress",
   "M1": "complete",
-  "M2": "in progress",
-  "M3": "13 held out and 4 training, geometry complete",
-  "M4": "in progress",
-  "M5": "pending",
+  "M2": "complete",
+  "M3": "complete, revision probes in progress",
+  "M4": "region reconstruction complete",
+  "M5": "clean replay started",
   "literature": "initial review complete"
 }
