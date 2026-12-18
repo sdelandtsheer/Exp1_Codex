@@ -1,0 +1,15 @@
+dataset	section	generator	size	platform	test	gene_class	n_eligible	n_clones	n_genes	n_tests	positives	fpr05
+D5	GSM9269161_BE_section2	transplant_D6	100	bead array	T2	foreign	15948	200	100	20000	981	0.04905
+D5	GSM9269161_BE_section2	transplant_D6	100	bead array	T2	foreign_score	15948	200	3	600	51	0.085
+D5	GSM9539170_Proximal_stomach	transplant_D6	100	bead array	T2	foreign	6059	200	100	20000	945	0.04725
+D5	GSM9539170_Proximal_stomach	transplant_D6	100	bead array	T2	foreign_score	6059	200	1	200	27	0.135
+D6	KP_1	transplant_D6	100	Visium	T2	foreign	540	200	10	2000	119	0.0595
+D6	KP_1	transplant_D6	100	Visium	T2	foreign_score	540	200	1	200	50	0.25
+D6	KP_2	transplant_D6	100	Visium	T2	foreign	639	200	17	3400	251	0.0738235294117647
+D6	KP_2	transplant_D6	100	Visium	T2	foreign_score	639	200	1	200	64	0.32
+D6	KP_3	transplant_D6	100	Visium	T2	foreign	713	200	7	1400	157	0.11214285714285714
+D6	KP_3	transplant_D6	100	Visium	T2	foreign_score	713	200	1	200	83	0.415
+S2	Xenium_breast_Rep1	transplant_D6	100	Xenium	T2	foreign	62755	200	19	3800	342	0.09
+S2	Xenium_breast_Rep1	transplant_D6	100	Xenium	T2	foreign_score	62755	200	2	400	84	0.21
+S2	Xenium_breast_Rep2	transplant_D6	100	Xenium	T2	foreign	34805	200	18	3600	308	0.08555555555555555
+S2	Xenium_breast_Rep2	transplant_D6	100	Xenium	T2	foreign_score	34805	200	2	400	106	0.265

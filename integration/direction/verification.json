@@ -1,0 +1,32 @@
+{
+  "m1_paired": {
+    "test": {
+      "donors": 13,
+      "mean": 0.4380769230769231,
+      "low": 0.35499807692307683,
+      "high": 0.5202307692307693,
+      "positive": 13
+    },
+    "train": {
+      "donors": 4,
+      "mean": 0.443,
+      "low": 0.18725,
+      "high": 0.66225,
+      "positive": 4
+    }
+  },
+  "m1_verified": 34000,
+  "m1_batches": 170,
+  "m2_replayed_masks": 3400,
+  "m2_replayed_panel_probabilities": 34000,
+  "m2_all_scored_rows": 37228,
+  "m2_checked_probabilities": 819016,
+  "m2_table_checks": [
+    "nominal",
+    "gains",
+    "losses",
+    "5% boundary",
+    "5% ROC"
+  ],
+  "decision": "Descriptive audit. Locked tests and criteria retained."
+}

@@ -1,0 +1,5 @@
+dataset	sample_id	section_id	label	clone_id	n_cells	requested
+D2	M2	M2-1	clone_id	M2_3	28	25
+D2	M2	M2-1	clade_25	M2_5_node8	28	25
+D2	M3	M3-2	clade_400	M3_1_node11	100	100
+D2	M2	M2-1	clone_id	M2_4	454	400

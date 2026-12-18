@@ -1,0 +1,603 @@
+study	key	kind	used_in_paper	check	sources
+Codex	4	body	True	text and sources	spaceclones/results/design.json
+Codex	6	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/E3/tables/placement_coverage.tsv|spaceclones/results/revision/remedy/cohorts.tsv|spaceclones/results/gates/G2.json|spaceclones/results/E3/tables/matched_geometries.tsv|spaceclones/results/gates/G3.json|spaceclones/results/revision/grid/summary.tsv|spaceclones/results/revision/selection/platform.tsv|spaceclones/results/revision/known_law/platform.tsv
+Codex	8	body	True	text and sources	spaceclones/results/gates/G2.json|spaceclones/results/gates/G3.json
+Codex	9	note	True	text and sources	spaceclones/results/design.json
+Codex	11	body	True	text and sources	spaceclones/results/EL/bibliography.tsv|spaceclones/results/design.json
+Codex	12	body	True	text and sources	spaceclones/results/EL/bibliography.tsv
+Codex	13	body	True	text and sources	spaceclones/results/EL/bibliography.tsv|spaceclones/results/design.json
+Codex	16	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/gates/G2.json
+Codex	17	body	True	text and sources	spaceclones/results/design.json
+Codex	19	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/admission.tsv
+Codex	20	body	True	text and sources	spaceclones/results/admission.tsv|spaceclones/results/revision/references/datasets.tsv
+Codex	21	body	True	text and sources	spaceclones/results/design.json
+Codex	22	body	True	text and sources	spaceclones/results/design.json
+Codex	23	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/gates/G1.json
+Codex	25	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/admission.tsv
+Codex	26	body	True	text and sources	spaceclones/results/design.json
+Codex	27	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/E2/tables/spillover.tsv
+Codex	29	body	True	text and sources	spaceclones/results/design.json
+Codex	30	body	True	text and sources	spaceclones/results/design.json
+Codex	32	body	True	text and sources	spaceclones/results/E3/tables/scale.json|spaceclones/results/design.json
+Codex	33	body	True	text and sources	spaceclones/results/design.json
+Codex	35	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/E3/tables/instrument_check.tsv
+Codex	36	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/EL/protocol_references.tsv
+Codex	37	body	True	text and sources	spaceclones/results/design.json
+Codex	39	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/E4/tables/selection.json
+Codex	40	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/E4/tables/selection.json
+Codex	41	body	True	text and sources	spaceclones/results/design.json
+Codex	42	body	True	text and sources	spaceclones/results/E4/tables/draw_sensitivity.tsv|spaceclones/results/design.json
+Codex	43	body	True	text and sources	spaceclones/results/E4/tables/score_sensitivity.tsv|spaceclones/results/E4/tables/score_sensitivity_panels.tsv
+Codex	45	body	True	text and sources	spaceclones/results/E5/tables/fidelity.tsv|spaceclones/results/design.json|spaceclones/results/revision/references/datasets.tsv|spaceclones/results/E5/tables/source_audit.tsv
+Codex	46	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/E5/tables/fidelity.tsv
+Codex	48	body	True	text and sources	spaceclones/results/design.json
+Codex	49	body	True	text and sources	spaceclones/results/design.json
+Codex	50	body	True	text and sources	spaceclones/results/design.json
+Codex	52	body	True	text and sources	spaceclones/results/revision/scores/verification.tsv|spaceclones/results/revision/scores/omissions.tsv
+Codex	53	body	True	text and sources	spaceclones/results/revision/scores/libraries.tsv|spaceclones/results/revision/scores/depth.tsv|spaceclones/results/revision/scores/sources.tsv
+Codex	54	body	True	text and sources	spaceclones/results/revision/shapes/templates.tsv|spaceclones/results/design.json
+Codex	55	body	True	text and sources	spaceclones/results/revision/selection/platform.tsv
+Codex	56	body	True	text and sources	spaceclones/results/revision/grid/summary.tsv|spaceclones/results/revision/remedy/paired_rates.tsv|spaceclones/results/design.json
+Codex	57	body	True	text and sources	spaceclones/results/revision/known_law/manifest.json|spaceclones/results/revision/known_law/coverage.tsv
+Codex	58	body	True	text and sources	spaceclones/results/revision/control/summary.json|spaceclones/results/revision/references/datasets.tsv
+Codex	61	body	True	text and sources	spaceclones/results/E0/tables/summary.tsv
+Codex	62	body	True	text and sources	spaceclones/results/E0/tables/summary.tsv
+Codex	63	figure	True	text and sources and figure	spaceclones/results/design.json|spaceclones/results/E0/tables/summary.tsv|spaceclones/results/E0/tables/map.tsv
+Codex	65	body	True	text and sources	spaceclones/results/admission.tsv
+Codex	66	body	True	text and sources	spaceclones/results/gates/G1.json
+Codex	67	body	True	text and sources	spaceclones/results/E1/tables/geometry_strata.tsv
+Codex	68	figure	True	text and sources and figure	spaceclones/results/E1/tables/geometry_strata.tsv|spaceclones/results/E1/tables/geometry_by_size.tsv
+Codex	70	body	True	text and sources	spaceclones/results/E3/tables/instrument_check.tsv|spaceclones/results/revision/scores/instrument.tsv
+Codex	71	body	True	text and sources	spaceclones/results/E3/tables/placement_coverage.tsv|spaceclones/results/design.json
+Codex	72	body	True	text and sources	spaceclones/results/admission.tsv|spaceclones/results/revision/references/datasets.tsv
+Codex	73	body	True	text and sources	spaceclones/results/E3/tables/placement_coverage.tsv
+Codex	74	body	True	text and sources	spaceclones/results/gates/G2.json|spaceclones/results/E1/tables/clone_geometry.parquet
+Codex	75	body	True	text and sources	spaceclones/results/revision/shapes/templates.tsv
+Codex	77	body	True	text and sources	spaceclones/results/gates/G2.json|spaceclones/results/revision/scores/gate_audit.tsv|spaceclones/results/design.json
+Codex	78	table	True	text and sources and rows	spaceclones/results/gates/G2.json|spaceclones/results/revision/scores/gate_audit.tsv|spaceclones/results/design.json
+Codex	79	note	True	text and sources	spaceclones/results/gates/G2.json|spaceclones/results/design.json
+Codex	80	body	True	text and sources	spaceclones/results/revision/scores/overlap.tsv|spaceclones/results/revision/scores/platform.tsv|spaceclones/results/revision/scores/gate_audit.tsv
+Codex	82	body	True	text and sources	spaceclones/results/revision/scores/section.tsv|spaceclones/results/revision/scores/omissions.tsv
+Codex	83	figure	True	text and sources and figure	spaceclones/results/revision/scores/strata.tsv|spaceclones/results/design.json
+Codex	84	table	True	text and sources and rows	spaceclones/results/revision/scores/platform.tsv
+Codex	85	note	True	text and sources	spaceclones/results/revision/scores/libraries.tsv
+Codex	86	body	True	text and sources	spaceclones/results/revision/scores/platform.tsv|spaceclones/results/design.json
+Codex	88	body	True	text and sources	spaceclones/results/revision/selection/platform.tsv
+Codex	89	table	True	text and sources and rows	spaceclones/results/revision/selection/platform.tsv
+Codex	90	note	True	text and sources	spaceclones/results/revision/selection/strata.tsv
+Codex	91	body	True	text and sources	spaceclones/results/revision/selection/platform.tsv|spaceclones/results/revision/selection/strata.tsv
+Codex	93	body	True	text and sources	spaceclones/results/revision/shapes/run.json|spaceclones/results/revision/shapes/by_size.tsv|spaceclones/results/revision/shapes/by_template.tsv|spaceclones/results/design.json
+Codex	94	table	True	text and sources and rows	spaceclones/results/revision/shapes/by_size.tsv|spaceclones/results/revision/shapes/omissions.tsv
+Codex	95	note	True	text and sources	spaceclones/results/revision/shapes/by_size.tsv|spaceclones/results/revision/shapes/omissions.tsv
+Codex	96	body	True	text and sources	spaceclones/results/revision/shapes/by_size.tsv|spaceclones/results/revision/shapes/by_section.tsv|spaceclones/results/revision/shapes/omissions.tsv
+Codex	98	body	True	text and sources	spaceclones/results/E2/tables/spillover.tsv
+Codex	99	body	True	text and sources	spaceclones/results/E2/tables/nuclear_pairs.tsv
+Codex	100	body	True	text and sources	spaceclones/results/E3/tables/h3_contrasts.tsv|spaceclones/results/gates/G2.json|spaceclones/results/E3/tables/clone_metrics.parquet
+Codex	101	body	True	text and sources	spaceclones/results/admission.tsv
+Codex	102	body	True	text and sources	spaceclones/results/revision/scores/depth.tsv
+Codex	104	body	True	text and sources	spaceclones/results/E3/tables/discoveries.tsv
+Codex	105	body	True	text and sources	spaceclones/results/E3/tables/discoveries.tsv
+Codex	106	body	True	text and sources	spaceclones/results/E3/tables/interactions.parquet
+Codex	108	body	True	text and sources	spaceclones/results/revision/grid/summary.tsv|spaceclones/results/revision/grid/failures.tsv|spaceclones/results/gates/G3.json
+Codex	109	table	True	text and sources and rows	spaceclones/results/revision/grid/summary.tsv|spaceclones/results/revision/remedy/original_power.tsv
+Codex	110	note	True	text and sources	spaceclones/results/revision/grid/summary.tsv|spaceclones/results/design.json
+Codex	111	body	True	text and sources	spaceclones/results/revision/grid/summary.tsv|spaceclones/results/revision/remedy/original_power.tsv|spaceclones/results/design.json
+Codex	112	body	True	text and sources	spaceclones/results/E4/tables/score_rates.tsv
+Codex	113	body	True	text and sources	spaceclones/results/E4/tables/draw_sensitivity.tsv|spaceclones/results/design.json|spaceclones/results/E4/tables/score_sensitivity.tsv
+Codex	115	body	True	text and sources	spaceclones/results/revision/remedy/paired_rates.tsv|spaceclones/results/E1/tables/geometry_strata.tsv
+Codex	116	body	True	text and sources	spaceclones/results/revision/remedy/cohorts.tsv|spaceclones/results/revision/remedy/paired_20.tsv|spaceclones/results/design.json
+Codex	117	figure	True	text and sources and figure	spaceclones/results/revision/remedy/paired_d2.tsv|spaceclones/results/design.json
+Codex	119	body	True	text and sources	spaceclones/results/revision/known_law/platform.tsv|spaceclones/results/revision/known_law/section.tsv|spaceclones/results/revision/known_law/coverage.tsv|spaceclones/results/revision/known_law/manifest.json
+Codex	120	table	True	text and sources and rows	spaceclones/results/revision/known_law/platform.tsv
+Codex	121	note	True	text and sources	spaceclones/results/revision/known_law/platform.tsv
+Codex	122	body	True	text and sources	spaceclones/results/revision/known_law/platform.tsv|spaceclones/results/gates/G3.json
+Codex	124	body	True	text and sources	spaceclones/results/revision/control/protocol_audit.json|spaceclones/results/E6/tables/retention.tsv
+Codex	125	body	True	text and sources	spaceclones/results/revision/control/summary.json
+Codex	126	figure	True	text and sources and figure	spaceclones/results/revision/control/patient_contrasts.tsv|spaceclones/results/revision/control/summary.json
+Codex	128	body	True	text and sources	spaceclones/results/revision/fidelity/targets.tsv|spaceclones/results/E5/tables/fidelity.tsv
+Codex	129	body	True	text and sources	spaceclones/results/revision/fidelity/targets.tsv|spaceclones/results/revision/fidelity/agreements.tsv|spaceclones/results/E5/tables/fidelity.tsv
+Codex	130	figure	True	text and sources and figure	spaceclones/results/revision/fidelity/targets.tsv|spaceclones/results/revision/fidelity/agreement_curve.tsv
+Codex	131	body	True	text and sources	spaceclones/results/E5/tables/calls.parquet|spaceclones/results/E5/tables/fidelity.tsv
+Codex	132	body	True	text and sources	spaceclones/results/E5/tables/source_audit.tsv|spaceclones/results/gates/G3.json|spaceclones/results/gates/G4.json
+Codex	134	body	True	text and sources	spaceclones/results/revision/selection/platform.tsv|spaceclones/results/revision/scores/platform.tsv
+Codex	135	body	True	text and sources	spaceclones/results/revision/scores/platform.tsv|spaceclones/results/revision/scores/sources.tsv
+Codex	136	body	True	text and sources	spaceclones/results/revision/scores/depth.tsv|spaceclones/results/EL/protocol_references.tsv|spaceclones/results/gates/G2.json
+Codex	137	body	True	text and sources	spaceclones/results/EL/bibliography.tsv|spaceclones/results/design.json
+Codex	139	body	True	text and sources	spaceclones/results/E1/tables/geometry_strata.tsv|spaceclones/results/revision/shapes/templates.tsv|spaceclones/results/revision/scores/overlap.tsv
+Codex	140	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/E3/tables/instrument_check.tsv
+Codex	141	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/revision/control/summary.json|spaceclones/results/revision/remedy/paired_20.tsv
+Codex	142	body	True	text and sources	spaceclones/results/admission.tsv|spaceclones/results/EL/bibliography.tsv|spaceclones/results/EL/protocol_references.tsv|spaceclones/results/E3/tables/scale.json
+Codex	144	body	True	text and sources	spaceclones/results/gates/G2.json|spaceclones/results/revision/selection/platform.tsv|spaceclones/results/revision/grid/summary.tsv
+Codex	146	note	True	text and sources	spaceclones/results/design.json|spaceclones/results/EL/protocol_references.tsv
+Codex	149	body	True	text and sources	spaceclones/results/admission.tsv|spaceclones/results/revision/control/sources.tsv
+Codex	151	body	True	text and sources	spaceclones/results/revision/control/summary.json|spaceclones/results/admission.tsv
+Codex	153	body	True	text and sources	spaceclones/results/revision/references/datasets.tsv|spaceclones/results/admission.tsv
+Codex	154	body	True	text and sources	spaceclones/results/versions.txt|spaceclones/results/design.json
+Codex	155	body	True	text and sources	spaceclones/results/versions.txt
+Codex	156	body	True	text and sources	spaceclones/results/revision/rebuild/verification.json|spaceclones/results/revision/rebuild/comparison.tsv|spaceclones/results/revision/rebuild/ancillary.json
+Codex	158	body	True	text and sources	spaceclones/results/design.json
+Codex	160	body	True	text and sources	spaceclones/results/design.json
+Codex	162	body	True	text and sources	spaceclones/results/design.json
+Codex	164	body	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	166	body	True	text and sources	spaceclones/results/design.json|spaceclones/results/revision/scores/verification.tsv|spaceclones/results/revision/fidelity/agreements.tsv
+Codex	168	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	169	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	170	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	171	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	172	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	173	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	174	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	175	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	176	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	177	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	178	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	179	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	180	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	181	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	182	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	183	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	184	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	185	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	186	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	187	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	188	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	189	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	190	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	191	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	192	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	193	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	194	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	195	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	196	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	197	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	198	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	199	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	200	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	201	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	202	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	203	ref	True	text and sources	spaceclones/results/revision/references/articles.tsv
+Codex	204	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Codex	205	ref	True	text and sources	spaceclones/results/revision/references/datasets.tsv
+Claude	C001	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C002	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C003	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C004	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C005	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C006	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/scale.json
+Claude	C007	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/instrument_check.tsv
+Claude	C008	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/instrument_check.tsv
+Claude	C009	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/instrument_check.tsv
+Claude	C010	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/instrument_check.tsv
+Claude	C011	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/gates/G2.json
+Claude	C012	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/gates/G2.json
+Claude	C013	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/gates/G2.json
+Claude	C014	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C015	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C016	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C017	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C018	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C019	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C020	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/port.json
+Claude	C021	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/port.json
+Claude	C022	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/port.json
+Claude	C023	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/port.json
+Claude	C024	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/port.json
+Claude	C025	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/port.json
+Claude	C026	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/port.json
+Claude	C027	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/port.json
+Claude	C028	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/port.json
+Claude	C029	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/port.json
+Claude	C030	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/e0_summary.json
+Claude	C031	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/src/spaceclones/sim.py
+Claude	C032	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C033	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C034	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C035	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E0/tables/e0_summary.json
+Claude	C036	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E2/tables/spillover.tsv
+Claude	C037	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E2/tables/spillover.tsv
+Claude	C038	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E2/tables/spillover.tsv
+Claude	C039	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E1/tables/h1_summary.tsv
+Claude	C040	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E1/tables/h1_summary.tsv
+Claude	C041	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E1/tables/h1_summary.tsv
+Claude	C042	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E1/tables/h1_summary.tsv
+Claude	C043	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E1/tables/h1_summary.tsv
+Claude	C044	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E1/tables/h1_summary.tsv
+Claude	C045	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E2/tables/spillover.tsv
+Claude	C046	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E2/tables/spillover.tsv
+Claude	C047	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E2/tables/spillover.tsv
+Claude	C048	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C049	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C050	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C051	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C052	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C053	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/scale.json
+Claude	C054	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/instrument_check.tsv
+Claude	C055	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/instrument_check.tsv
+Claude	C056	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/instrument_check.tsv
+Claude	C057	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/instrument_check.tsv
+Claude	C058	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/gates/G2.json
+Claude	C059	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/gates/G2.json
+Claude	C060	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/gates/G2.json
+Claude	C061	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C062	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C063	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C064	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C065	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C066	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C067	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C068	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C069	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C070	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C071	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C072	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C073	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C074	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C075	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C076	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C077	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C078	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C079	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C080	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C081	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C082	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C083	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C084	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C085	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C086	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C087	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C088	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C089	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C090	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C091	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/direction.tsv
+Claude	C092	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/direction.tsv
+Claude	C093	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/direction.tsv
+Claude	C094	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/direction.tsv
+Claude	C095	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C096	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/clone_score_null.tsv
+Claude	C097	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/clone_score_null.tsv
+Claude	C098	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/clone_score_null.tsv
+Claude	C099	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/clone_score_null.tsv
+Claude	C100	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/clone_score_null.tsv
+Claude	C101	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C102	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C103	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C104	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C105	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C106	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C107	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/depth_contrasts.tsv
+Claude	C108	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/depth_contrasts.tsv
+Claude	C109	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C110	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/fpr.parquet
+Claude	C111	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/scale.json
+Claude	C112	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C113	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C114	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C115	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C116	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C117	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C118	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C119	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C120	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C121	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C122	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C123	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C124	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation_fit.json
+Claude	C125	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation.parquet
+Claude	C126	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation.parquet
+Claude	C127	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation.parquet
+Claude	C128	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/variance_inflation.parquet
+Claude	C129	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/gates/G2.json
+Claude	C130	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/gates/G2.json
+Claude	C131	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/depth_contrasts.tsv
+Claude	C132	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E3/tables/depth_contrasts.tsv
+Claude	C133	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C134	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C135	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/config.yaml
+Claude	C136	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C137	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C138	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C139	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C140	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C141	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C142	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C143	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C144	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C145	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C146	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C147	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C148	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C149	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C150	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C151	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C152	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C153	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C154	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C155	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C156	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/calibration.parquet
+Claude	C157	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C158	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C159	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C160	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C161	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C162	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C163	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C164	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C165	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/transplant_fidelity.tsv
+Claude	C166	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/transplant_fidelity.tsv
+Claude	C167	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/transplant_fidelity.tsv
+Claude	C168	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/transplant_fidelity.tsv
+Claude	C169	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/transplant_fidelity.tsv
+Claude	C170	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/transplant_fidelity.tsv
+Claude	C171	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/transplant_fidelity.tsv
+Claude	C172	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/transplant_fidelity.tsv
+Claude	C173	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C174	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C175	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C176	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C177	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/selection.json
+Claude	C178	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/gates/G4.json
+Claude	C179	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/power.parquet
+Claude	C180	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/power.parquet
+Claude	C181	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/power.parquet
+Claude	C182	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/power.parquet
+Claude	C183	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/power.parquet
+Claude	C184	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E4/tables/power.parquet
+Claude	C185	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C186	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C187	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C188	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C189	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C190	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C191	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C192	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C193	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C194	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/retention.tsv
+Claude	C195	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/lesions.tsv
+Claude	C196	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/lesions.tsv
+Claude	C197	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/lesions.tsv
+Claude	C198	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/lesions.tsv
+Claude	C199	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/lesions.tsv
+Claude	C200	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/lesions.tsv
+Claude	C201	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E6/tables/lesions.tsv
+Claude	C202	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E5/tables/spacebar_published_tables.json
+Claude	C203	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E5/tables/spacebar_published_tables.json
+Claude	C204	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E5/tables/spacebar_published_tables.json
+Claude	C205	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E5/tables/spacebar_published_tables.json
+Claude	C206	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E5/tables/spacebar_published_tables.json
+Claude	C207	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E5/tables/spacebar_published_tables.json
+Claude	C208	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E5/tables/spacebar_published_tables.json
+Claude	C209	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/E5/tables/spacebar_published_tables.json
+Claude	C210	claims	True	template key, value and source	integration/archive/Exp1_Claude/SPACECLONES_PROJECT.md
+Claude	C211	claims	True	template key, value and source	integration/archive/Exp1_Claude/SPACECLONES_PROJECT.md
+Claude	C212	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/E5/tables/spacebar_published_tables.json
+Claude	C213	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/config.yaml
+Claude	C214	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/config.yaml
+Claude	C215	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/config.yaml
+Claude	C216	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/config.yaml
+Claude	C217	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/config.yaml
+Claude	C218	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/config.yaml
+Claude	C219	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/config.yaml
+Claude	C220	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/config.yaml
+Claude	C221	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/state.json
+Claude	C222	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/environment.json
+Claude	C223	claims	False	source only	integration/archive/Exp1_Claude/spaceclones/results/environment.json
+Claude	C224	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/admission.tsv
+Claude	C225	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/admission.tsv
+Claude	C226	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/admission.tsv
+Claude	C227	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/admission.tsv
+Claude	C228	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/admission.tsv
+Claude	C229	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/admission.tsv
+Claude	C230	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/admission.tsv
+Claude	C231	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/admission.tsv
+Claude	C232	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/admission.tsv
+Claude	C233	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/admission.tsv
+Claude	C234	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/admission.tsv
+Claude	C235	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/workflows/fetch.py
+Claude	C236	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/manifests/S1_MANIFEST.tsv
+Claude	C237	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/manifests/D5_MANIFEST.tsv
+Claude	C238	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/manifests/S2_MANIFEST.tsv
+Claude	C239	claims	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/manifests/D6_MANIFEST.tsv
+Claude	r:r1_genes	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_lesions	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_ko	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_splits	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_spots	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_spots_real	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_disc_spot_min	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_disc_spot_max	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_disc_lesion_max	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_real_spot	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_real_lesion	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_perm_n	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_perm_p05	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_disc_spot_median	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_disc_spot_median_pct	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_fpr_spot	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_fpr_spot_range	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_fpr_lesion	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_fpr_pooled	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_disc_pooled_median	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_shuf_spot	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_shuf_pooled	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_shuf_lesion	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_n_shuffles	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_splits_with_discovery_spot	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_fpr_lesion_median	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_splits.tsv
+Claude	r:r1_fpr_lesion_max	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_splits.tsv
+Claude	r:r1_disc_lesion_any	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_real_spot_share	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_splits_without_discovery_spot	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_splits.tsv
+Claude	r:r1_real_perm	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_real_lesion_n	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_splits.tsv
+Claude	r:r1_real_lesion_share	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_splits.tsv
+Claude	r:r1_perm_minp	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_perm_p05_pct	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_var_ratio_median	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_var_ratio_above2	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_lesions_per_section	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_col1a1_welch	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_col1a1_perm	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_col1a2_welch	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_col1a2_perm	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_col3a1_welch	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_col3a1_perm	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r1_col_spot_log	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	r:r2_g_all_n0_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n0_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n0_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n0_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n0z_fpr	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n0z_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n0z_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n0z_mci	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n1_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n1_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n1_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n1_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n3_fpr	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n3_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n3_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n3_mci	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n0_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n0_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n0_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n0_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n0z_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n0z_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n0z_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n0z_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n1_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n1_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n1_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n1_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n3_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n3_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n3_m	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_xen_n3_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n0_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n0_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n0_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n0_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n0z_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n0z_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n0z_m	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n0z_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n1_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n1_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n1_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n1_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n3_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n3_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n3_m	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_bead_n3_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n0_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n0_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n0_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n0_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n0z_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n0z_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n0z_m	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n0z_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n1_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n1_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n1_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n1_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n3_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n3_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n3_m	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_vis_n3_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n0_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n0_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n0_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n0_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n0z_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n0z_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n0z_m	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n0z_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n1_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n1_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n1_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n1_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n3_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n3_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n3_m	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_all_n3_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n0_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n0_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n0_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n0_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n0z_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n0z_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n0z_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n0z_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n1_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n1_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n1_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n1_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n3_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n3_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n3_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_xen_n3_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n0_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n0_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n0_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n0_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n0z_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n0z_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n0z_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n0z_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n1_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n1_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n1_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n1_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n3_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n3_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n3_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_bead_n3_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n0_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n0_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n0_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n0_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n0z_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n0z_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n0z_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n0z_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n1_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n1_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n1_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n1_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n3_fpr	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n3_pow	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n3_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_l_vis_n3_mci	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_clones	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n0z_e40_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r2_g_all_n3_e40_m	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	r:r3_draws	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_group_cell_fpr_xen100	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_group_clone_fpr_xen100	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_group_cell_fpr_xen400	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_group_clone_fpr_xen400	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_group_cell_fpr_bead100	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_group_clone_fpr_bead100	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_group_cell_fpr_vis25	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_group_clone_fpr_vis25	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_group_clone_fpr_all	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_one_clone_fpr_all	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_pow_xen100_40_k3	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_pow_xen100_40_k5	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_pow_xen100_40_k10	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_pow_xen100_40_k20	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_pow_xen100_20_k20	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_pow_xen400_40_k20	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_pow_xen25_40_k20	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_pow_xen400_40_k5	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_pow_xen400_20_k5	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_pow_bead100_40_k20	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_pow_vis25_40_k5	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_cellpow_xen100_40_k20	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_one_cell_fpr_xen100	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_one_cell_fpr_xen100_k20	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_one_pow_xen100_40	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_one_pow_xen100_40_k20	claims_revision	True	template key, value and source	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv
+Claude	r:r3_one_pow_xen400_40_k20	claims_revision	False	source only	integration/archive/Exp1_Claude/spaceclones/results/R3/tables/design_power.tsv

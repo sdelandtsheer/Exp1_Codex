@@ -1,0 +1,16 @@
+dataset	section_id	claude_section	codex_e3	codex_eligible	claude_eligible	barcodes	native_coordinates	scaled_coordinates	counts	eligibility
+S2	GSM7780153	Xenium_breast_Rep1	True	62755	62755	True	True	True	True	True
+S2	GSM7780154	Xenium_breast_Rep2	True	34805	34805	True	True	True	True	True
+S1	GSM9509134	GSM9509134_NSCLC_5k_L1_L1	True	20993	67763	True	True	True	True	False
+S1	GSM9509135	GSM9509135_NSCLC_5k_L3_L3	True	4955	219387	True	True	True	True	False
+S1	GSM9509136	GSM9509136_NSCLC_5k_L5_L5	True	4334	64937	True	True	True	True	False
+S1	GSM9509137	GSM9509137_NSCLC_5k_L6_L6	False	8893	64872	True	True	True	True	False
+D5	GSM9269159	GSM9269159_Mouse_xenograft_spatial	True	41757	10284	True	False	True	True	False
+D5	GSM9269160	GSM9269160_BE_section1	True	32875	32875	True	False	True	True	True
+D5	GSM9269161	GSM9269161_BE_section2	True	29799	15948	True	False	True	True	False
+D5	GSM9269164	GSM9269164_CRC_spatial	False	42044	20164	True	False	True	True	False
+D5	GSM9539170	GSM9539170_Proximal_stomach	False	12847	6059	True	False	True	True	False
+D6	GSM5808054	KP_1	False	540	540	True	separate D6 audit	separate D6 audit	separate D6 audit	True
+D6	GSM5808055	KP_2	False	639	639	True	separate D6 audit	separate D6 audit	separate D6 audit	True
+D6	GSM5808056	KP_3	False	713	713	True	separate D6 audit	separate D6 audit	separate D6 audit	True
+D6	GSM5808057	KP_4	False	724	724	True	separate D6 audit	separate D6 audit	separate D6 audit	True

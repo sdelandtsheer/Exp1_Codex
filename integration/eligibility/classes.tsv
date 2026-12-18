@@ -1,0 +1,22 @@
+cluster	broad
+DCIS_1	malignant
+DCIS_2	malignant
+Invasive_Tumor	malignant
+Prolif_Invasive_Tumor	malignant
+Macrophages_1	immune
+Macrophages_2	immune
+CD4+_T_Cells	immune
+CD8+_T_Cells	immune
+Mast_Cells	immune
+B_Cells	immune
+LAMP3+_DCs	immune
+IRF7+_DCs	immune
+Myoepi_ACTA2+	epithelial
+Myoepi_KRT15+	epithelial
+Endothelial	endothelial
+Perivascular-Like	other
+Stromal	other
+T_Cell_&_Tumor_Hybrid	unassigned
+Stromal_&_T_Cell_Hybrid	unassigned
+Unlabeled	unassigned
+(no annotation)	unassigned

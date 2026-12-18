@@ -1,0 +1,12 @@
+method	scope	evaluated_rows	probabilities	zeros	floored	minimum_positive	floor_columns	min_primary_log10_p	changed_nominal_calls
+Field	all	1711	37642	0	0	0.01			
+Local	all	229	5038	0	0	0.01			
+Loose	all	240	5280	0	0	0.01			
+N0	all	4984	109648	0	0	0.01			
+N0z	all	4984	109648	0	1	4.9406564584125e-324	panel_40	-318.72486255514	0
+Native	all	4962	109164	0	0	0.01			
+Oracle	all	4984	109648	0	0	0.01			
+Reflect	all	4984	109648	0	0	0.01			
+Regrow	all	4984	109648	0	0	0.01			
+Rigid	all	4928	108416	0	0	0.01			
+Rotate	all	238	5236	0	0	0.01			

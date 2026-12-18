@@ -1,0 +1,25 @@
+study	dataset	status	sections	cells	eligible	clones	flags	reason	licence	version	note	reuse
+Codex	D1	rejected						missing_counts	none stated	bde5a854a5115114999c464e9cbd61e4f32df6cc		local only, no raw redistribution
+Codex	D2	admitted	9	514676	218402	19			none stated	1		local only, no raw redistribution
+Codex	S1	admitted_with_flags	8	659910	67986		celltype_transferred,first_eight_by_size_rule,small_sections		GEO none stated; Dong et al. CELLxGENE reference CC BY 4.0	See MANIFEST.tsv		local only, no raw redistribution
+Codex	S5	rejected						access	none stated			local only, no raw redistribution
+Codex	D4	admitted_with_flags	49	2312024	1052200	0	no_clone_labels,nominal_pixel_scale,unpaired_tumours		cc-by-4.0	19771805		local only, no raw redistribution
+Codex	D3	rejected						missing_counts	none stated			local only, no raw redistribution
+Codex	D5	admitted_with_flags	9	283559	283559	0	no_celltypes,no_clone_labels		none stated			local only, no raw redistribution
+Codex	S2	admitted_with_flags	3	428804	239832		reference_in_situ,some_sections_untyped		none stated	See MANIFEST.tsv		local only, no raw redistribution
+Codex	S3	admitted_with_flags	18	4386999	4386999		no_celltypes		cc-by-4.0	See MANIFEST.tsv		local only, no raw redistribution
+Codex	D6	rejected	4	6363	2616	20		too_small	none stated			local only, no raw redistribution
+Codex	S4	admitted_with_flags	8	1556336	1556336		first_eight_by_size_rule,no_celltypes		none stated	See MANIFEST.tsv		local only, no raw redistribution
+Codex	D7	admitted_with_flags	12	1530764	1530764	0	no_celltypes,no_clone_labels		none stated			local only, no raw redistribution
+Claude	D1	admitted_with_flags	3.0	45951.0	all cells	8270.0	geometry_only;in_vitro;no_expression;count_mismatch	the public repository holds per-cell coordinates and clone assignments for the in-vitro experiment only; the in-vivo sections are present as per-gene score tables, raw data being available on request	none stated			local only, no raw redistribution
+Claude	D2	rejected						unreachable: processed MERFISH and lineage data are on figshare.com, which this environment's network policy does not allow				local only, no raw redistribution
+Claude	S1	admitted_with_flags	4.0	416959.0	all cells	0.0	no_celltypes;subset_of_sections	first four of 41 samples in sorted order (budget); no cell-type annotation in the deposit and no reference fetched	none stated (GEO)			local only, no raw redistribution
+Claude	S5	rejected						unreachable: processed files are on pklab.org and original sources on hosts that this environment's network policy does not allow				local only, no raw redistribution
+Claude	D4	rejected						unreachable: the archive is on zenodo.org, which this environment's network policy does not allow				local only, no raw redistribution
+Claude	D3	rejected	0.0					missing_coordinates			GEO holds one puck's expression matrix whose barcode table has 1 column(s) and no bead positions, and allele tables without expression for the six tumours	local only, no raw redistribution
+Claude	D5	admitted_with_flags	5.0	159322.0	most frequent depositor cluster, or all beads	0.0	celltype_is_depositor_cluster;no_celltypes;no_clone_labels	clone calls exist only as .rds files (a format that can run code): not loaded, so the dataset serves as a bead-array substrate; first five .h5ad sections in sorted order	none stated (GEO)			local only, no raw redistribution
+Claude	S2	admitted	2.0	286532.0	malignant: Invasive_Tumor+Prolif_Invasive_Tumor+DCIS_1+DCIS_2	0.0			none stated (GEO)			local only, no raw redistribution
+Claude	S3	rejected						budget: not attempted (tissue-microarray cores; the DATA share was spent on the datasets earlier in the order that could be reached)				local only, no raw redistribution
+Claude	D6	admitted	4.0	6363.0	tumour spots (depositor k-means annotation)	20.0	clone_labels_are_lesions		none stated (GEO)			local only, no raw redistribution
+Claude	S4	rejected						budget: not attempted				local only, no raw redistribution
+Claude	D7	rejected						unreachable: data location UNVERIFIED and the article page is on a host that this environment's network policy does not allow				local only, no raw redistribution
