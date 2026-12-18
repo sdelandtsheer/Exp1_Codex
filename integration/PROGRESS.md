@@ -17,3 +17,7 @@ All 17 new donors and both original breast sections completed the matched design
 ## Review and manuscript
 
 All three internal reviews were repeated. The fit, eligibility, direction, training omission and resolution experiments address the major concerns. The Field interval exceeded the upper calibration limit. Neither the global remedy nor a validated reassessment of published calls is supported. All six figures and all 27 PDF pages were inspected. The 38 tests passed in a clean environment. A separate checkout reproduced the benchmark and the region assignments. The first regional replay missed the GEO series file list. Its staging is now manifest-based.
+
+## Release verification
+
+A second clone and a fresh pinned environment reproduced the manuscript, post-review analyses and figures. The comparison covered 122 files. One digest changed only because of Windows line endings in regions/design.md. All other comparisons matched byte for byte. The independent computation used existing, verified raw and processed caches. It did not repeat all historical downloads. See review/REPLAY.md for the exact scope. The three perspectives and two rounds of review are addressed in review/RESPONSE.md. The final assessment retains the original gate failures and the need for human-led research under the proposed journal's policy. No submission or external deposit was made.

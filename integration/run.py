@@ -112,6 +112,7 @@ def main():
     execute("integration/verify.py")
     if args.stage in ["audit", "all"]:
         execute("integration/audit/reconcile.py")
+        execute("integration/audit/provenance.py")
     if args.stage in ["benchmark", "all"]:
         benchmark(args.workers)
     if args.stage in ["regions", "all"]:

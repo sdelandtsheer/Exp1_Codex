@@ -44,7 +44,8 @@ def ledger():
     assert len(bib)==bib.id.nunique()
     refs=read(I/'literature/references.tsv').set_index('id')
     main,back=md.split('## References\n')
-    assert set(int(n) for ns in re.findall(r'\[([0-9, ]+)\]',main) for n in ns.split(','))==set(bib.number)
+    ordered=[int(n) for ns in re.findall(r'\[([0-9, ]+)\]',main) for n in ns.split(',')]
+    assert list(dict.fromkeys(ordered))==bib.number.tolist()==list(range(1,len(bib)+1))
     for b in bib.itertuples():
         assert b.doi==refs.loc[b.id,'doi'] and b.title==refs.loc[b.id,'title']
         assert b.title.rstrip('.') in back and b.url.startswith('http')

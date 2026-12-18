@@ -6,8 +6,15 @@
   "M2": "complete",
   "M3": "complete, including review sensitivity tests",
   "M4": "complete with unresolved validation",
-  "M5": "clean benchmark and regional replay complete, clean release build pending",
+  "M5": "complete, two independent checkouts, 121 exact files and one normalized input digest",
   "literature": "complete, screening and target guidelines in literature/",
   "review": "two rounds, three perspectives",
-  "article": "27 pages, 358 numerical entries, 44 citations"
+  "article": "27 pages, 358 numerical entries, 44 citations",
+  "status": "complete for investigator review",
+  "release_source": "78d5c2f77b03c5a9900253ebe9646c3b54f2cd71",
+  "target": "BMC Bioinformatics, Research article",
+  "submission": "none",
+  "tests": 38,
+  "records": "review/replay.tsv",
+  "decision": "The joint calibration criterion failed. No validated lineage control or claim of overturned discoveries."
 }
