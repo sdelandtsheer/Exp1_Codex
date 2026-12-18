@@ -1,0 +1,41 @@
+source	metric	stratum	value	unit	detail	file
+Claude	score_rejection	Visium	0.3283333333333333	proportion	bootstrap over sections	integration/archive/Exp1_Claude/spaceclones/results/gates/G2.json
+Claude	score_rejection	Xenium	0.2375	proportion	bootstrap over null clones within section	integration/archive/Exp1_Claude/spaceclones/results/gates/G2.json
+Claude	score_rejection	bead array	0.0975	proportion	bootstrap over null clones within section	integration/archive/Exp1_Claude/spaceclones/results/gates/G2.json
+Codex	foreign_rejection	MERFISH/MERSCOPE	0.08733830845771144	proportion	7022/80400 tests, resampling section	spaceclones/results/E3/tables/primary_endpoints.tsv
+Codex	score_rejection	MERFISH/MERSCOPE	0.18435185185185185	proportion	1991/10800 tests, resampling section	spaceclones/results/E3/tables/primary_endpoints.tsv
+Codex	foreign_rejection	Slide-tags	0.009258808050289946	proportion	190/20521 tests, resampling clone	spaceclones/results/E3/tables/primary_endpoints.tsv
+Codex	score_rejection	Slide-tags	0.5200764818355641	proportion	544/1046 tests, resampling clone	spaceclones/results/E3/tables/primary_endpoints.tsv
+Codex	foreign_rejection	Xenium	0.14832570120206068	proportion	4146/27952 tests, resampling section	spaceclones/results/E3/tables/primary_endpoints.tsv
+Codex	score_rejection	Xenium	0.300462962962963	proportion	1298/4320 tests, resampling section	spaceclones/results/E3/tables/primary_endpoints.tsv
+Claude	N3_rejection_min	pooled strata	0.02668190725016329	proportion	reduced grid	integration/archive/Exp1_Claude/spaceclones/results/gates/G3.json
+Claude	N3_rejection_max	pooled strata	0.05391278375149343	proportion	reduced grid	integration/archive/Exp1_Claude/spaceclones/results/gates/G3.json
+Codex	N3_scheduled	platform x scenario	30	count	reflected shifts	spaceclones/results/revision/grid/summary.tsv
+Codex	N3_complete	platform x scenario	17	count	reflected shifts	spaceclones/results/revision/grid/summary.tsv
+Codex	N3_within_target	platform x scenario	5	count	reflected shifts	spaceclones/results/revision/grid/summary.tsv
+Codex	N3_below_broad	platform x scenario	4	count	reflected shifts	spaceclones/results/revision/grid/summary.tsv
+Claude	disc_spot_median	KP phenotype groups	1107.0	genes	source label, unit unresolved	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	disc_lesion_median	KP phenotype groups	0.0	genes	source label, unit unresolved	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	fpr_spot	KP phenotype groups	0.2498017405	proportion	source label, unit unresolved	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	fpr_lesion	KP phenotype groups	0.0504965645	proportion	source label, unit unresolved	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	shuffled_fpr_spot	KP phenotype groups	0.0507254143	proportion	source label, unit unresolved	integration/archive/Exp1_Claude/spaceclones/results/R1/tables/relabel_summary.json
+Claude	fpr_nominal	fpp	0.16233333333333333	proportion	N0z +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	power_nominal	fpp	0.3438833333333333	proportion	N0z +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	power_matched	fpp	0.16691666666666666	proportion	N0z +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	fpr_nominal	fpp	0.032883333333333334	proportion	N3 +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	power_nominal	fpp	0.22418333333333335	proportion	N3 +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	power_matched	fpp	0.2516059829059829	proportion	N3 +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	fpr_nominal	transplant_D6	0.13133333333333333	proportion	N0z +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	power_nominal	transplant_D6	0.28376666666666667	proportion	N0z +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	power_matched	transplant_D6	0.15261666666666668	proportion	N0z +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	fpr_nominal	transplant_D6	0.028766666666666666	proportion	N3 +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	power_nominal	transplant_D6	0.18605	proportion	N3 +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Claude	power_matched	transplant_D6	0.2265245624321181	proportion	N3 +20% experiment	integration/archive/Exp1_Claude/spaceclones/results/R2/tables/matched_power.tsv
+Codex	fpr	pair	0.024122670405209736	proportion	N3 vs N0, 18377 masks, nominal	spaceclones/results/revision/remedy/original_power.tsv
+Codex	n0_fpr	pair	0.06240339687753173	proportion	N3 vs N0, 18377 masks, nominal	spaceclones/results/revision/remedy/original_power.tsv
+Codex	detection	pair	0.06659084725472057	proportion	N3 vs N0, 18377 masks, nominal	spaceclones/results/revision/remedy/original_power.tsv
+Codex	n0_detection	pair	0.1618033411329379	proportion	N3 vs N0, 18377 masks, nominal	spaceclones/results/revision/remedy/original_power.tsv
+Codex	fpr	all_five	0.01910212339977013	proportion	N3 vs N0, 1602 masks, nominal	spaceclones/results/revision/remedy/original_power.tsv
+Codex	n0_fpr	all_five	0.1648005042346174	proportion	N3 vs N0, 1602 masks, nominal	spaceclones/results/revision/remedy/original_power.tsv
+Codex	detection	all_five	0.05131086142322097	proportion	N3 vs N0, 1602 masks, nominal	spaceclones/results/revision/remedy/original_power.tsv
+Codex	n0_detection	all_five	0.2682147315855181	proportion	N3 vs N0, 1602 masks, nominal	spaceclones/results/revision/remedy/original_power.tsv

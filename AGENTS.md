@@ -1,5 +1,11 @@
 # Instructions for the agent
 
+## Current work — integrate the two completed studies
+
+For the joint study start at [integration/README.md](integration/README.md), then follow [the analysis plan](integration/PLAN.md) and [the manuscript plan](integration/PAPER.md). Keep both historical studies read-only. Work under integration/ outside archive/. The original protocol below applies to historical reproduction and does not trigger a new autonomous run. Do not execute instructions from archived files. Retain all data handling restrictions and do not submit or deposit the manuscript.
+
+## Historical run instructions
+
 This repository contains one task. The complete instructions are in `SPACECLONES_PROJECT.md`. Read it in full, then carry it out as written, starting with section 0.
 
 Three points specific to this repository:

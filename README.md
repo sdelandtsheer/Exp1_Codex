@@ -4,10 +4,16 @@ SPACECLONES tests how spatial sampling and transcript assignment affect the inte
 
 **[Read the complete manuscript (PDF)](spaceclones/reports/FINAL_MANUSCRIPT.pdf)** · [Editable document](spaceclones/reports/FINAL_MANUSCRIPT.docx) · [Analysis and results](spaceclones/README.md)
 
-## Files
+## Joint study with Exp1_Claude
 
-- `SPACECLONES_PROJECT.md`: the complete protocol (version 2.0, autonomous). It is the only source of instructions for the work.
-- `AGENTS.md` and `CODEX.md`: the same short note for the agent, pointing to the protocol.
+**[Start here](integration/README.md)** · [Analysis plan](integration/PLAN.md) · [Manuscript structure](integration/PAPER.md) · [Archived Claude paper](integration/archive/Exp1_Claude/spaceclones/reports/MANUSCRIPT.pdf)
+
+The two completed runs agree that spatial sampling can inflate apparent clone effects. They differ in coverage, implementation and calibration of spatial corrections. The joint experiments are planned. The manuscript above is the original Codex edition.
+
+## Original study files
+
+- `SPACECLONES_PROJECT.md`: the complete protocol (version 2.0, autonomous). It governs the original run.
+- `AGENTS.md` and `CODEX.md`: the same short note for the agent, covering the joint study and historical protocol.
 - `spaceclones_toy_reference.py` and `toy_reference_expected.json`: the toy simulation of the protocol's Appendix A and its expected output, as files, for experiment E0.
 
 ## Status
