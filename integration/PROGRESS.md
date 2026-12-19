@@ -21,3 +21,7 @@ All three internal reviews were repeated. The fit, eligibility, direction, train
 ## Release verification
 
 A second clone and a fresh pinned environment reproduced the manuscript, post-review analyses and figures. The comparison covered 122 files. One digest changed only because of Windows line endings in regions/design.md. All other comparisons matched byte for byte. The independent computation used existing, verified raw and processed caches. It did not repeat all historical downloads. See review/REPLAY.md for the exact scope. The three perspectives and two rounds of review are addressed in review/RESPONSE.md. The final assessment retains the original gate failures and the need for human-led research under the proposed journal's policy. No submission or external deposit was made.
+
+## 19 December 2026 ? Editorial revision
+
+Rewrote the full article and supplement. The patient example, paired evidence and detection analysis now develop one argument. Figure order, source references, assay terminology and the unit of the fixed-budget simulation were checked against the data. The numerical source tables and original acceptance criteria remain unchanged. The new manuscript cites two additional primary studies of breast tumour organization. The 35-page PDF was inspected after rendering, and all 38 tests passed. A clean checkout of b9ce336 reproduced all 38 article, source and verification files byte for byte. See review/WRITING.md and review/REPLAY.md.

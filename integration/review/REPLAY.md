@@ -1,6 +1,16 @@
-# Release verification, 18 December 2026
+# Release verification
 
-**Result.** In two separate local clones, 121 of 122 comparisons were byte-identical. The remaining file recorded a different hash of a Markdown input with Windows line endings. Its other fields agreed. No numerical tolerance was needed. The [comparison manifest](replay.tsv) records both SHA-256 digests and the source revision of every comparison. The [article checks](../paper/checks.json) contain the hashes of the distributable documents.
+## Revised manuscript, 19 December 2026
+
+The [revised article comparison](article_replay.tsv) records matching SHA-256 digests for 38 files. A clean local clone at `b9ce336` rebuilt the documents and figures with `python integration/run.py paper` in the pinned environment. The comparison includes 30 figure and source files, the summary table, three manuscript formats, the bibliography, the ledger, the supplementary ZIP and the check report. This was an offline rebuild of the revised paper from the previous computational results. The full computational replay is documented separately below.
+
+Commit `b9ce336` contains the [editorial revision](WRITING.md). Its [article checks](../paper/checks.json) cover 35 PDF pages, 982 numbered lines, six figures, six tables, 393 numerical entries from 28 source tables and 46 references. The 38 automated tests passed. The PDF was inspected page by page after the last changes. The independent document check compared the editable text with the PDF. Word pagination remains application dependent.
+
+The revision reordered the displays and changed their labels. All twelve figure CSVs matched their original bytes after mapping the original figure numbers 4, 5 and 6 to 6, 4 and 5, respectively. All 6980 source rows passed the figure data checks. The ZIP contains 104 files and supplies the reindexed CSVs. No computational result table changed from the earlier release.
+
+## Computational and original manuscript verification, 18 December 2026
+
+In two separate local clones, 121 of 122 comparisons were byte-identical. The remaining file recorded a different hash of a Markdown input with Windows line endings. Its other fields agreed. No numerical tolerance was needed. The [original comparison manifest](replay.tsv) records both SHA-256 digests and the source revision of every comparison. The article and figure rows in that manifest refer to the 18 December edition.
 
 ## Independent execution
 
