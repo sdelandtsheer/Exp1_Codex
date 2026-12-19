@@ -1,5 +1,7 @@
 # Internal review and revisions
 
+This record covers the two review rounds of 18 December 2026. The [19 December editorial revision](WRITING.md) reorganized the article and added two biological background references. The current [bibliography](../paper/bibliography.tsv) and [checks](../paper/checks.json) supersede the counts in these earlier reports.
+
 The assessments below are internal AI reviews. The reviewers had access to the project, and some participated in its analysis. No editor or independent human reviewer was involved.
 
 | Perspective | First assessment | Reassessment |

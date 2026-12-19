@@ -374,7 +374,7 @@ z
       </g>
      </g>
      <g id="text_18">
-      <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1e3442" x="385.434" y="149.818219" transform="rotate(-0 385.434 149.818219)">Proxy</text>
+      <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1e3442" x="385.434" y="149.818219" transform="rotate(-0 385.434 149.818219)">EPCAM/KRT8</text>
      </g>
     </g>
     <g id="xtick_8">
@@ -673,15 +673,15 @@ L 459.648 274.104
    </g>
    <g id="legend_1">
     <g id="patch_21">
-     <path d="M 334.861938 303.469613 
-L 350.061937 303.469613 
-L 350.061937 298.149613 
-L 334.861938 298.149613 
+     <path d="M 321.065562 303.469613 
+L 336.265562 303.469613 
+L 336.265562 298.149613 
+L 321.065562 298.149613 
 z
 " style="fill: #116b83"/>
     </g>
     <g id="text_35">
-     <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1e3442" x="356.141938" y="303.469613" transform="rotate(-0 356.141938 303.469613)">Rep 1</text>
+     <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1e3442" x="342.345563" y="303.469613" transform="rotate(-0 342.345563 303.469613)">Section 1</text>
     </g>
     <g id="patch_22">
      <path d="M 393.034 303.469613 
@@ -692,7 +692,7 @@ z
 " style="fill: #bb4b27"/>
     </g>
     <g id="text_36">
-     <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1e3442" x="414.314" y="303.469613" transform="rotate(-0 414.314 303.469613)">Rep 2</text>
+     <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1e3442" x="414.314" y="303.469613" transform="rotate(-0 414.314 303.469613)">Section 2</text>
     </g>
    </g>
   </g>

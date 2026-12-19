@@ -88,9 +88,10 @@ def figures():
     cnt=0
     mappings={'1':R/'map.tsv','2ab':R/'paired_sections.tsv','2c':I/'audit/reconciliation.tsv',
               '3a':R/'geometry.tsv','3b':R/'m1.tsv','3c':R/'m1.tsv',
-              '4ab':I/'regions/tables/annotated_splits.tsv','4c':I/'regions/tables/split_summary.tsv',
-              '4d':I/'regions/tables/r3_budget.tsv','5':R/'coverage.tsv','6ab':R/'performance.tsv',
-              '6c':R/'roc.tsv'}
+              '4':R/'coverage.tsv','5ab':R/'performance.tsv','5c':R/'roc.tsv',
+              '6ab':I/'regions/tables/annotated_splits.tsv','6c':I/'regions/tables/split_summary.tsv',
+              '6d':I/'regions/tables/r3_budget.tsv'}
+    assert {path.stem for path in (directory/'source').glob('*.csv')}==set(mappings)
     for key,source in mappings.items():
         frame=pd.read_csv(directory/'source'/f'{key}.csv',dtype=str,keep_default_na=False)
         original=pd.read_csv(source,sep='\t')

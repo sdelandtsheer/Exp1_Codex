@@ -91,11 +91,12 @@ def fig2():
     a=fig.add_axes([.09,.4,.36,.48])
     b=fig.add_axes([.655,.4,.32,.48])
     paired(a,x,x.donor)
-    paired(b,z,[{'GSM7780153':'S2 rep 1','GSM7780154':'S2 rep 2'}.get(r.section.split('/')[-1],
-         r.assay+' '+r.donor if r.assay=='Xenium' else r.section.split('/')[-1] if r.assay=='Beads' else r.assay)
+    paired(b,z,[{'GSM7780153':'S2 sec. 1','GSM7780154':'S2 sec. 2'}.get(r.section.split('/')[-1],
+         r.assay+' '+r.donor if r.assay=='Xenium' else r.section.split('/')[-1] if r.assay=='Beads'
+         else 'S3000' if r.assay=='Bins' else r.assay)
           for r in z.itertuples()])
     a.set_title('A   Held-out breast sections')
-    b.set_title('B   Context sections')
+    b.set_title('B   Other sections')
     fig.legend(*a.get_legend_handles_labels(),loc='upper center',ncol=2,bbox_to_anchor=(.5,1.007))
     h=read('reconciliation',I/'audit')
     h=source(h[h.metric.isin(['score_rejection','foreign_rejection'])],'2c')
@@ -105,7 +106,7 @@ def fig2():
         c.bar(np.arange(6)+.34*j,q.estimate*100,.33,color=[INK,'#82b3bb'][j],label=['Marker sum','Single genes'][j])
         if j==0:
             labs=[('A  ' if r.study=='Codex' else 'B  ')+{'bead array':'Beads','MERFISH/MERSCOPE':'MERFISH'}.get(r.stratum,r.stratum) for r in q.itertuples()]
-    c.set_title('C   Historical endpoints',pad=4)
+    c.set_title('C   Earlier studies',pad=4)
     c.set(xticks=np.arange(6)+.17,xticklabels=labs,yticks=[0,25,50],ylabel='Rejection (%)')
     c.legend(loc='lower right',bbox_to_anchor=(1,.99),ncol=2,fontsize=7.5)
     c.axhline(5,lw=.8,ls='--',color=GRAY)
@@ -135,7 +136,7 @@ def fig3():
     for j,k in enumerate(['GSM7780153','GSM7780154']):
         v=s[s.section.str.endswith(k)].set_index('rule').loc[['base','epithelial','expanded']]
         b.bar(np.arange(3)+j*.34,100*v.rate,width=.32,color=[BLUE,RED][j])
-    b.set(xticks=[.17,1.17,2.17],xticklabels=['Malignant','Proxy','All'],ylim=(0,85),ylabel='Rejection (%)')
+    b.set(xticks=[.17,1.17,2.17],xticklabels=['Malignant','EPCAM/KRT8','All'],ylim=(0,85),ylabel='Rejection (%)')
     b.set_title('B   Eligibility in one biopsy')
     tidy(b)
     c=fig.add_axes([.65,.19,.31,.225])
@@ -143,7 +144,7 @@ def fig3():
              (q.generator=='compact')&q.feature.isin(['panel','nuclear'])],'3c')
     for j,k in enumerate(['GSM7780153','GSM7780154']):
         v=w[w.section.str.endswith(k)].set_index('feature').loc[['panel','nuclear']]
-        c.bar(np.arange(2)+j*.34,v.rate*100,width=.32,color=[BLUE,RED][j],label=f'Rep {j+1}')
+        c.bar(np.arange(2)+j*.34,v.rate*100,width=.32,color=[BLUE,RED][j],label=f'Section {j+1}')
     c.set(xticks=[.17,1.17],xticklabels=['Assigned','Nuclear'],ylabel='Rejection (%)')
     c.set_title('C   Counting compartment')
     tidy(c)
@@ -151,12 +152,12 @@ def fig3():
     export(fig,3)
 
 
-def fig4():
+def fig6():
     fig,ax=plt.subplots(2,2,figsize=(6.65,4.82))
     fig.subplots_adjust(left=.1,bottom=.115,right=.965,top=.92,wspace=.39,hspace=.61)
-    z=source(read('annotated_splits',T),'4ab')
-    q=source(read('split_summary',T).query("family=='all' and assignments=='all'"),'4c')
-    u=source(read('r3_budget',T).query("platform=='Xenium' and unit=='clone'"),'4d')
+    z=source(read('annotated_splits',T),'6ab')
+    q=source(read('split_summary',T).query("family=='all' and assignments=='all'"),'6c')
+    u=source(read('r3_budget',T).query("platform=='Xenium' and unit=='clone'"),'6d')
     for j,test in enumerate(['section_rank','region_welch','pseudobulk_blocked']):
         col=[RED,BLUE,INK][j]
         label=['Spot ranks','Region means','Blocked totals'][j]
@@ -166,7 +167,7 @@ def fig4():
             a.step(x,np.arange(1,len(x)+1)/len(x),color=col,label=label,where='post')
             tidy(a)
     ax[0,0].axvline(5,color=GRAY,lw=.8,ls='--')
-    ax[0,0].set(xlabel='Genes rejected (%)',ylabel='Fraction of splits')
+    ax[0,0].set(xlabel='Significant genes (%)',ylabel='Fraction of splits')
     ax[0,0].set_title('A   Nominal tests')
     ax[0,1].set_xscale('symlog',linthresh=1)
     ax[0,1].set(xticks=[0,1,10,100,1000],xticklabels=['0','1','10','100','1000'],xlabel='Discoveries per split')
@@ -184,23 +185,23 @@ def fig4():
     sel=u[u.budget==2000].sort_values('effect')
     for j,k in enumerate(['many_rate','few_rate']):
         d.plot(100*sel.effect,100*sel[k],marker='o',ms=4,color=[BLUE,GOLD][j],label=['20 × 100','5 × 400'][j])
-    d.set(xlabel='Injected increase (%)',ylabel='Detection (%)',xticks=[0,20,40],ylim=(0,50))
+    d.set(xlabel='Added expression (%)',ylabel='Significant tests (%)',xticks=[0,20,40],ylim=(0,50))
     d.legend(loc='upper left',fontsize=7.2)
-    d.set_title('D   Fixed cell budget')
+    d.set_title('D   Cells per group')
     tidy(d)
-    export(fig,4)
+    export(fig,6)
 
 
-def fig5():
-    q=source(read('coverage').query("split=='test' and rule=='base' and generator=='compact' and method in @METHODS"),'5')
+def fig4():
+    q=source(read('coverage').query("split=='test' and rule=='base' and generator=='compact' and method in @METHODS"),'4')
     ids=['B'+str(i) for i in [1,2,3,4,5,6,7,8,9,10,11,12,13]]
     a=q.pivot(index='donor',columns='method',values='rate').loc[ids,METHODS]
     u=q.pivot(index='donor',columns='method',values='coverage').loc[ids,'Field']
     fig=plt.figure(figsize=(6.65,4.65))
     ax=fig.add_axes([.075,.125,.655,.758])
     b=fig.add_axes([.773,.125,.19,.758])
-    ax.set_title('A   Rejection at nominal 5%')
-    b.set_title('B   Field fit')
+    ax.set_title('A   Significant groups at nominal 5%')
+    b.set_title('B   Field coverage')
     for i,donor in enumerate(ids):
         for j,method in enumerate(METHODS):
             v=a.loc[donor,method]
@@ -220,12 +221,12 @@ def fig5():
     b.set(ylim=(12.5,-.5),xlim=(0,130),xticks=[0,50,100],yticks=[],xlabel='Usable (%)')
     b.spines['left'].set_visible(False)
     fig.text(.075,.025,'Blue <3%     Green 3–7%     Orange >7%     Dark >15%     * Fit below 90%     — No complete test',size=7.4)
-    export(fig,5)
+    export(fig,4)
 
 
-def fig6():
-    u=source(read('performance').query("feature=='panel' and arm=='method' and scope=='available' and method in @METHODS"),'6ab')
-    v=source(read('roc').query("method in @METHODS"),'6c')
+def fig5():
+    u=source(read('performance').query("feature=='panel' and arm=='method' and scope=='available' and method in @METHODS"),'5ab')
+    v=source(read('roc').query("method in @METHODS"),'5c')
     fig,ax=plt.subplots(1,3,figsize=(6.65,3.8))
     fig.subplots_adjust(left=.11,right=.96,bottom=.315,top=.83,wspace=.43)
     for j,(m,c) in enumerate(zip(METHODS,COLORS)):
@@ -247,11 +248,11 @@ def fig6():
     ax[2].plot([0,20],[0,20],ls=':',lw=.85,color=GRAY)
     ax[2].set(xlabel='Matched error (%)',ylabel='Detection (%)',xlim=(0,20),xticks=[0,10,20])
     tidy(ax[2])
-    for a,l in zip(ax,['A   Nominal','B   Transferred','C   Common masks']):
+    for a,l in zip(ax,['A   Nominal','B   Transferred','C   Shared groups']):
         a.set_title(l,fontsize=8.7)
     fig.legend(*ax[2].get_legend_handles_labels(),ncol=4,loc='lower center',bbox_to_anchor=(.5,.025),fontsize=7.5)
-    fig.text(.5,.957,'Circles show baseline rejection. Diamonds show detection after a 20% increase.',ha='center',size=7.6)
-    export(fig,6)
+    fig.text(.5,.957,'Circles show baseline rejection. Diamonds show detection after adding transcripts.',ha='center',size=7.6)
+    export(fig,5)
 
 
 if __name__=='__main__':

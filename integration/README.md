@@ -1,12 +1,14 @@
 # SPACECLONES | Joint study
 
-## Benchmarking spatial randomization for apparent lineage effects in spatial transcriptomics
+## How shared location can mimic a lineage effect in spatial transcriptomics
 
-**18 December 2026 · Completed computational study and anonymous manuscript for investigator review.** The two historical studies and their protocol decisions remain frozen. No submission or external deposit has been made.
+**19 December 2026 · Revised anonymous manuscript for investigator review.** The [editorial record](review/WRITING.md) explains the revised argument, its sources and the corrections to assay and outcome labels. The historical studies and the original decisions remain frozen.
 
 [Read the PDF](paper/SPACECLONES.pdf) · [Edit in Word](paper/SPACECLONES.docx) · [Read Markdown](paper/SPACECLONES.md) · [Download additional tables](paper/Additional_file_1.zip)
 
-In 13 held-out patients, uniform label tests rejected 48.2% of compact synthetic groups and 4.4% of scattered groups at nominal 5%. Two single-group shifts reduced mean rejection to approximately 4.5% in this setting. They rarely detected a modest added signal. The field method tested just 51.6% of planned targets. All three methods had to meet the predeclared coverage and calibration limits together. **That joint criterion failed.** Spatial association alone cannot identify an inherited effect.
+Cells in a tumour clone often occupy a single neighbourhood. To find out how much that location matters, we assigned group labels to cells in real tissue while preserving their measured expression. Across 13 evaluation patients, a conventional test flagged 48.2% of compact groups and 4.4% of scattered groups. Most significant compact groups had fewer immune-marker transcripts than expected. Adding transcripts could therefore make an apparent difference disappear.
+
+Comparing a compact group with other locations for its shape brought the average rejection rate close to 5%, although modest changes remained difficult to detect. Requiring two groups to move together left only 51.6% of pairs testable. **The three methods failed the joint criterion for calibration and coverage.** The [final assessment](review/READINESS.md) explains what these results can establish about ancestry and what still requires independent biological evidence.
 
 | Purpose | Start here |
 |---|---|
